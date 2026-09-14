@@ -1,0 +1,30 @@
+TÀI KHOẢN MẶC ĐỊNH — DRIVEGUARD
+Web quản lý: http://localhost:5173
+
+QUẢN TRỊ VIÊN
+  admin@driveguard.vn      / Admin@123
+
+QUẢN LÝ ĐỘI XE
+  quanly@driveguard.vn     / Quanly@123
+  quanly2@driveguard.vn    / Quanly@123
+
+TÀI XẾ
+  taixe01@driveguard.vn    / Taixe@123
+  taixe02@driveguard.vn    / Taixe@123
+  taixe03@driveguard.vn    / Taixe@123
+  taixe04@driveguard.vn    / Taixe@123
+  taixe05@driveguard.vn    / Taixe@123
+  taixe06@driveguard.vn    / Taixe@123
+  taixe07@driveguard.vn    / Taixe@123
+  taixe08@driveguard.vn    / Taixe@123
+
+KHÓA THIẾT BỊ BIÊN (edge client, header X-Device-Key)
+  DG-EDGE-001  /  dgk_demo_001
+  DG-EDGE-002  /  dgk_demo_002
+  DG-EDGE-003  /  dgk_demo_003
+  DG-EDGE-004  /  dgk_demo_004
+  DG-EDGE-005  /  dgk_demo_005
+  DG-EDGE-006  /  dgk_demo_006
+
+CƠ SỞ DỮ LIỆU
+  MySQL: localhost:3306 / database driveguard / root / root
