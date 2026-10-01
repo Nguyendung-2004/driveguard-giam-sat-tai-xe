@@ -1,0 +1,14 @@
+numpy==1.26.4
+pandas==2.2.0
+pyarrow==20.0.0
+requests
+opencv-contrib-python-headless==4.13.0.92
+mediapipe==0.10.21
+protobuf==4.25.9
+torch==2.5.1
+torchvision==0.20.1
+onnx==1.17.0
+onnxruntime==1.24.4
+scikit-learn==1.4.2
+matplotlib==3.8.2
+huggingface-hub==0.35.3
