@@ -1,0 +1,38 @@
+{
+  "name": "eye_state",
+  "task": "classification",
+  "version": "1.0.0",
+  "architecture": "mobilenet_v3_small",
+  "onnx_fp32": "eye_state_fp32.onnx",
+  "onnx_int8": "eye_state_int8.onnx",
+  "input_name": "input",
+  "output_name": "logits",
+  "input_crop": "eye",
+  "input_size": [
+    64,
+    64
+  ],
+  "color": "gray",
+  "mean": [
+    0.5
+  ],
+  "std": [
+    0.5
+  ],
+  "classes": [
+    "closed",
+    "open"
+  ],
+  "class_to_signal": {
+    "closed": "eye_closed"
+  },
+  "run_every_n_frames": 1,
+  "dataset": "MichalMlodawski/closed-open-eyes (HuggingFace)",
+  "metrics": {
+    "accuracy": 0.995453,
+    "precision_macro": 0.995456,
+    "recall_macro": 0.995452,
+    "f1_macro": 0.995453
+  },
+  "trained_at": "2026-09-14T17:52:18"
+}
