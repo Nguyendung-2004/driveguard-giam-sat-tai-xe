@@ -1,0 +1,406 @@
+{
+  "task": "yawn",
+  "note": "Ảnh gốc chưa cắt, lấy ngẫu nhiên (seed cố định) chỉ từ tập test, đều phát hiện được khuôn mặt bằng FaceLandmarker(static_image_mode=True).",
+  "images": [
+    {
+      "file": "no_yawn/yp_00171224-624c-47ed-8fe9-612e148d57e7.png",
+      "label": "no_yawn",
+      "uid": "yp_00171224-624c-47ed-8fe9-612e148d57e7",
+      "source": "data/raw/yawning_people/images/notyawning/00171224-624c-47ed-8fe9-612e148d57e7.png",
+      "ear": 0.3289,
+      "mar": 0.0127
+    },
+    {
+      "file": "no_yawn/yp_31da3c51-66f0-400b-b8ea-95ba27321ab1.png",
+      "label": "no_yawn",
+      "uid": "yp_31da3c51-66f0-400b-b8ea-95ba27321ab1",
+      "source": "data/raw/yawning_people/images/notyawning/31da3c51-66f0-400b-b8ea-95ba27321ab1.png",
+      "ear": 0.3754,
+      "mar": 0.0032
+    },
+    {
+      "file": "no_yawn/yp_3a0fe87e-dac4-4cc9-9a2a-9d2f679dd7aa.png",
+      "label": "no_yawn",
+      "uid": "yp_3a0fe87e-dac4-4cc9-9a2a-9d2f679dd7aa",
+      "source": "data/raw/yawning_people/images/notyawning/3a0fe87e-dac4-4cc9-9a2a-9d2f679dd7aa.png",
+      "ear": 0.2673,
+      "mar": 0.1851
+    },
+    {
+      "file": "no_yawn/yp_49192274-ff39-4022-a93a-3bfc538fa590.png",
+      "label": "no_yawn",
+      "uid": "yp_49192274-ff39-4022-a93a-3bfc538fa590",
+      "source": "data/raw/yawning_people/images/notyawning/49192274-ff39-4022-a93a-3bfc538fa590.png",
+      "ear": 0.0824,
+      "mar": 0.0018
+    },
+    {
+      "file": "no_yawn/yp_4a7740cf-fef7-4a39-ac4f-10acbac58b20.png",
+      "label": "no_yawn",
+      "uid": "yp_4a7740cf-fef7-4a39-ac4f-10acbac58b20",
+      "source": "data/raw/yawning_people/images/notyawning/4a7740cf-fef7-4a39-ac4f-10acbac58b20.png",
+      "ear": 0.2947,
+      "mar": 0.0042
+    },
+    {
+      "file": "no_yawn/yp_4f38043f-e54a-4785-8eeb-23ffbe8a614f.png",
+      "label": "no_yawn",
+      "uid": "yp_4f38043f-e54a-4785-8eeb-23ffbe8a614f",
+      "source": "data/raw/yawning_people/images/notyawning/4f38043f-e54a-4785-8eeb-23ffbe8a614f.png",
+      "ear": 0.3099,
+      "mar": 0.0022
+    },
+    {
+      "file": "no_yawn/yp_52ec68db-47fe-4fd5-b653-c0279e503913.png",
+      "label": "no_yawn",
+      "uid": "yp_52ec68db-47fe-4fd5-b653-c0279e503913",
+      "source": "data/raw/yawning_people/images/notyawning/52ec68db-47fe-4fd5-b653-c0279e503913.png",
+      "ear": 0.0841,
+      "mar": 0.0021
+    },
+    {
+      "file": "no_yawn/yp_5361cce1-ba40-4653-933c-45834fd2cb8b.png",
+      "label": "no_yawn",
+      "uid": "yp_5361cce1-ba40-4653-933c-45834fd2cb8b",
+      "source": "data/raw/yawning_people/images/notyawning/5361cce1-ba40-4653-933c-45834fd2cb8b.png",
+      "ear": 0.4396,
+      "mar": 0.4109
+    },
+    {
+      "file": "no_yawn/yp_70d9c51e-c9d4-4e3f-b315-e8714d0bb371.png",
+      "label": "no_yawn",
+      "uid": "yp_70d9c51e-c9d4-4e3f-b315-e8714d0bb371",
+      "source": "data/raw/yawning_people/images/notyawning/70d9c51e-c9d4-4e3f-b315-e8714d0bb371.png",
+      "ear": 0.1291,
+      "mar": 0.0057
+    },
+    {
+      "file": "no_yawn/yp_777cb723-7e12-4374-b6d6-9c44527ec503.png",
+      "label": "no_yawn",
+      "uid": "yp_777cb723-7e12-4374-b6d6-9c44527ec503",
+      "source": "data/raw/yawning_people/images/notyawning/777cb723-7e12-4374-b6d6-9c44527ec503.png",
+      "ear": 0.3582,
+      "mar": 0.0014
+    },
+    {
+      "file": "no_yawn/yp_8d831248-ea87-47b0-a9d2-825733c70511.png",
+      "label": "no_yawn",
+      "uid": "yp_8d831248-ea87-47b0-a9d2-825733c70511",
+      "source": "data/raw/yawning_people/images/notyawning/8d831248-ea87-47b0-a9d2-825733c70511.png",
+      "ear": 0.2284,
+      "mar": 0.0017
+    },
+    {
+      "file": "no_yawn/yp_96fbd13e-5860-4a23-a657-b91c5605d29d.png",
+      "label": "no_yawn",
+      "uid": "yp_96fbd13e-5860-4a23-a657-b91c5605d29d",
+      "source": "data/raw/yawning_people/images/notyawning/96fbd13e-5860-4a23-a657-b91c5605d29d.png",
+      "ear": 0.2956,
+      "mar": 0.0012
+    },
+    {
+      "file": "no_yawn/yp_a1523c7d-2e66-4d47-97d2-52d725efd493.png",
+      "label": "no_yawn",
+      "uid": "yp_a1523c7d-2e66-4d47-97d2-52d725efd493",
+      "source": "data/raw/yawning_people/images/notyawning/a1523c7d-2e66-4d47-97d2-52d725efd493.png",
+      "ear": 0.2486,
+      "mar": 0.0006
+    },
+    {
+      "file": "no_yawn/yp_a27ba424-de57-4fed-97c0-64885c2cd9f8.png",
+      "label": "no_yawn",
+      "uid": "yp_a27ba424-de57-4fed-97c0-64885c2cd9f8",
+      "source": "data/raw/yawning_people/images/notyawning/a27ba424-de57-4fed-97c0-64885c2cd9f8.png",
+      "ear": 0.4359,
+      "mar": 0.0026
+    },
+    {
+      "file": "no_yawn/yp_a6cd1dd4-30df-4cdc-9f16-37674fbdace3.png",
+      "label": "no_yawn",
+      "uid": "yp_a6cd1dd4-30df-4cdc-9f16-37674fbdace3",
+      "source": "data/raw/yawning_people/images/notyawning/a6cd1dd4-30df-4cdc-9f16-37674fbdace3.png",
+      "ear": 0.2886,
+      "mar": 0.0045
+    },
+    {
+      "file": "no_yawn/yp_a8d217df-cfa1-4905-943a-2a7d383433a3.png",
+      "label": "no_yawn",
+      "uid": "yp_a8d217df-cfa1-4905-943a-2a7d383433a3",
+      "source": "data/raw/yawning_people/images/notyawning/a8d217df-cfa1-4905-943a-2a7d383433a3.png",
+      "ear": 0.5285,
+      "mar": 0.004
+    },
+    {
+      "file": "no_yawn/yp_b5e019cf-c0c1-4a4c-add6-d5d66aacc57f.png",
+      "label": "no_yawn",
+      "uid": "yp_b5e019cf-c0c1-4a4c-add6-d5d66aacc57f",
+      "source": "data/raw/yawning_people/images/notyawning/b5e019cf-c0c1-4a4c-add6-d5d66aacc57f.png",
+      "ear": 0.3259,
+      "mar": 0.0039
+    },
+    {
+      "file": "no_yawn/yp_c024f9e2-4c49-40cc-ba40-1ee043e7a1fa.png",
+      "label": "no_yawn",
+      "uid": "yp_c024f9e2-4c49-40cc-ba40-1ee043e7a1fa",
+      "source": "data/raw/yawning_people/images/notyawning/c024f9e2-4c49-40cc-ba40-1ee043e7a1fa.png",
+      "ear": 0.4257,
+      "mar": 0.0021
+    },
+    {
+      "file": "no_yawn/yp_c180194b-1fc2-429f-899a-328ad3425c91.png",
+      "label": "no_yawn",
+      "uid": "yp_c180194b-1fc2-429f-899a-328ad3425c91",
+      "source": "data/raw/yawning_people/images/notyawning/c180194b-1fc2-429f-899a-328ad3425c91.png",
+      "ear": 0.3711,
+      "mar": 0.004
+    },
+    {
+      "file": "no_yawn/yp_cbe74d08-6ae4-4bed-832f-432e32057a08.png",
+      "label": "no_yawn",
+      "uid": "yp_cbe74d08-6ae4-4bed-832f-432e32057a08",
+      "source": "data/raw/yawning_people/images/notyawning/cbe74d08-6ae4-4bed-832f-432e32057a08.png",
+      "ear": 0.3161,
+      "mar": 0.0038
+    },
+    {
+      "file": "no_yawn/yp_cf09fe27-0ede-4bdc-9dee-ad79c4c9ed0b.png",
+      "label": "no_yawn",
+      "uid": "yp_cf09fe27-0ede-4bdc-9dee-ad79c4c9ed0b",
+      "source": "data/raw/yawning_people/images/notyawning/cf09fe27-0ede-4bdc-9dee-ad79c4c9ed0b.png",
+      "ear": 0.5068,
+      "mar": 0.772
+    },
+    {
+      "file": "no_yawn/yp_d12579aa-c8f1-414d-b7f3-58a801c60683.png",
+      "label": "no_yawn",
+      "uid": "yp_d12579aa-c8f1-414d-b7f3-58a801c60683",
+      "source": "data/raw/yawning_people/images/notyawning/d12579aa-c8f1-414d-b7f3-58a801c60683.png",
+      "ear": 0.3405,
+      "mar": 0.0011
+    },
+    {
+      "file": "no_yawn/yp_d1de4d3c-484a-4ed0-a824-5b4ba52f1785.png",
+      "label": "no_yawn",
+      "uid": "yp_d1de4d3c-484a-4ed0-a824-5b4ba52f1785",
+      "source": "data/raw/yawning_people/images/notyawning/d1de4d3c-484a-4ed0-a824-5b4ba52f1785.png",
+      "ear": 0.2613,
+      "mar": 0.0024
+    },
+    {
+      "file": "no_yawn/yp_e04115ae-30a7-44cd-86ab-f5ca96c20104.png",
+      "label": "no_yawn",
+      "uid": "yp_e04115ae-30a7-44cd-86ab-f5ca96c20104",
+      "source": "data/raw/yawning_people/images/notyawning/e04115ae-30a7-44cd-86ab-f5ca96c20104.png",
+      "ear": 0.3642,
+      "mar": 0.3266
+    },
+    {
+      "file": "no_yawn/yp_e6159d32-80b8-4abf-846a-ee70376d79fe.png",
+      "label": "no_yawn",
+      "uid": "yp_e6159d32-80b8-4abf-846a-ee70376d79fe",
+      "source": "data/raw/yawning_people/images/notyawning/e6159d32-80b8-4abf-846a-ee70376d79fe.png",
+      "ear": 0.4414,
+      "mar": 0.0047
+    },
+    {
+      "file": "yawn/yp_1ff3406c-2a09-4489-8a2b-214278baf92b.png",
+      "label": "yawn",
+      "uid": "yp_1ff3406c-2a09-4489-8a2b-214278baf92b",
+      "source": "data/raw/yawning_people/images/yawning/1ff3406c-2a09-4489-8a2b-214278baf92b.png",
+      "ear": 0.2576,
+      "mar": 0.8323
+    },
+    {
+      "file": "yawn/yp_2adba65c-845c-42e8-8046-9728c5ea7d06.png",
+      "label": "yawn",
+      "uid": "yp_2adba65c-845c-42e8-8046-9728c5ea7d06",
+      "source": "data/raw/yawning_people/images/yawning/2adba65c-845c-42e8-8046-9728c5ea7d06.png",
+      "ear": 0.3812,
+      "mar": 0.9768
+    },
+    {
+      "file": "yawn/yp_2e094e84-6a35-46de-8af3-51b161d9592b.png",
+      "label": "yawn",
+      "uid": "yp_2e094e84-6a35-46de-8af3-51b161d9592b",
+      "source": "data/raw/yawning_people/images/yawning/2e094e84-6a35-46de-8af3-51b161d9592b.png",
+      "ear": 0.2218,
+      "mar": 1.0155
+    },
+    {
+      "file": "yawn/yp_32474861-c8db-4d9d-af5c-55563e1c8bae.png",
+      "label": "yawn",
+      "uid": "yp_32474861-c8db-4d9d-af5c-55563e1c8bae",
+      "source": "data/raw/yawning_people/images/yawning/32474861-c8db-4d9d-af5c-55563e1c8bae.png",
+      "ear": 0.0453,
+      "mar": 0.2379
+    },
+    {
+      "file": "yawn/yp_43077969-d56d-49f4-8106-69b8ddd5b3aa.png",
+      "label": "yawn",
+      "uid": "yp_43077969-d56d-49f4-8106-69b8ddd5b3aa",
+      "source": "data/raw/yawning_people/images/yawning/43077969-d56d-49f4-8106-69b8ddd5b3aa.png",
+      "ear": 0.1341,
+      "mar": 0.927
+    },
+    {
+      "file": "yawn/yp_45656f21-7c1a-4ff3-8037-952e257cc834.png",
+      "label": "yawn",
+      "uid": "yp_45656f21-7c1a-4ff3-8037-952e257cc834",
+      "source": "data/raw/yawning_people/images/yawning/45656f21-7c1a-4ff3-8037-952e257cc834.png",
+      "ear": 0.281,
+      "mar": 1.1187
+    },
+    {
+      "file": "yawn/yp_468ae0a9-4b92-49c6-84f1-25e6b2ab249a.png",
+      "label": "yawn",
+      "uid": "yp_468ae0a9-4b92-49c6-84f1-25e6b2ab249a",
+      "source": "data/raw/yawning_people/images/yawning/468ae0a9-4b92-49c6-84f1-25e6b2ab249a.png",
+      "ear": 0.1793,
+      "mar": 1.0704
+    },
+    {
+      "file": "yawn/yp_4cbc247a-44cc-4876-918a-3916a3cbfbf9.png",
+      "label": "yawn",
+      "uid": "yp_4cbc247a-44cc-4876-918a-3916a3cbfbf9",
+      "source": "data/raw/yawning_people/images/yawning/4cbc247a-44cc-4876-918a-3916a3cbfbf9.png",
+      "ear": 0.0455,
+      "mar": 1.2067
+    },
+    {
+      "file": "yawn/yp_50d739df-21a6-42a5-9cf1-9969ff76feae.png",
+      "label": "yawn",
+      "uid": "yp_50d739df-21a6-42a5-9cf1-9969ff76feae",
+      "source": "data/raw/yawning_people/images/yawning/50d739df-21a6-42a5-9cf1-9969ff76feae.png",
+      "ear": 0.3533,
+      "mar": 0.5132
+    },
+    {
+      "file": "yawn/yp_558a44f8-c0c2-4853-a6cc-2b7784297b03.png",
+      "label": "yawn",
+      "uid": "yp_558a44f8-c0c2-4853-a6cc-2b7784297b03",
+      "source": "data/raw/yawning_people/images/yawning/558a44f8-c0c2-4853-a6cc-2b7784297b03.png",
+      "ear": 0.1804,
+      "mar": 1.1658
+    },
+    {
+      "file": "yawn/yp_6d7a0bae-e7f4-4524-9abf-ac9a8691818d.png",
+      "label": "yawn",
+      "uid": "yp_6d7a0bae-e7f4-4524-9abf-ac9a8691818d",
+      "source": "data/raw/yawning_people/images/yawning/6d7a0bae-e7f4-4524-9abf-ac9a8691818d.png",
+      "ear": 0.375,
+      "mar": 0.8297
+    },
+    {
+      "file": "yawn/yp_7434b244-1ed4-4604-9435-9726bc217758.png",
+      "label": "yawn",
+      "uid": "yp_7434b244-1ed4-4604-9435-9726bc217758",
+      "source": "data/raw/yawning_people/images/yawning/7434b244-1ed4-4604-9435-9726bc217758.png",
+      "ear": 0.167,
+      "mar": 0.4717
+    },
+    {
+      "file": "yawn/yp_746dfa5e-3be4-4dad-ba08-0aeeb0bfbccf.png",
+      "label": "yawn",
+      "uid": "yp_746dfa5e-3be4-4dad-ba08-0aeeb0bfbccf",
+      "source": "data/raw/yawning_people/images/yawning/746dfa5e-3be4-4dad-ba08-0aeeb0bfbccf.png",
+      "ear": 0.2943,
+      "mar": 0.9871
+    },
+    {
+      "file": "yawn/yp_7bd3fd57-019d-44fa-9380-59d327b34238.png",
+      "label": "yawn",
+      "uid": "yp_7bd3fd57-019d-44fa-9380-59d327b34238",
+      "source": "data/raw/yawning_people/images/yawning/7bd3fd57-019d-44fa-9380-59d327b34238.png",
+      "ear": 0.2188,
+      "mar": 0.9935
+    },
+    {
+      "file": "yawn/yp_7c8f8204-681d-4d83-95d4-5cb718f4e0dc.png",
+      "label": "yawn",
+      "uid": "yp_7c8f8204-681d-4d83-95d4-5cb718f4e0dc",
+      "source": "data/raw/yawning_people/images/yawning/7c8f8204-681d-4d83-95d4-5cb718f4e0dc.png",
+      "ear": 0.3886,
+      "mar": 1.1902
+    },
+    {
+      "file": "yawn/yp_7eb2fc40-55e9-44ac-9623-e8bc74d723b8.png",
+      "label": "yawn",
+      "uid": "yp_7eb2fc40-55e9-44ac-9623-e8bc74d723b8",
+      "source": "data/raw/yawning_people/images/yawning/7eb2fc40-55e9-44ac-9623-e8bc74d723b8.png",
+      "ear": 0.1315,
+      "mar": 0.2539
+    },
+    {
+      "file": "yawn/yp_870b2a66-e231-4aff-9bdc-e635006e51f9.png",
+      "label": "yawn",
+      "uid": "yp_870b2a66-e231-4aff-9bdc-e635006e51f9",
+      "source": "data/raw/yawning_people/images/yawning/870b2a66-e231-4aff-9bdc-e635006e51f9.png",
+      "ear": 0.399,
+      "mar": 1.2034
+    },
+    {
+      "file": "yawn/yp_8f10e61d-06ba-47b3-960f-4427eeb5832f.png",
+      "label": "yawn",
+      "uid": "yp_8f10e61d-06ba-47b3-960f-4427eeb5832f",
+      "source": "data/raw/yawning_people/images/yawning/8f10e61d-06ba-47b3-960f-4427eeb5832f.png",
+      "ear": 0.3691,
+      "mar": 0.8453
+    },
+    {
+      "file": "yawn/yp_aa2031f7-f5dc-4291-b97b-f466a9f7f3be.png",
+      "label": "yawn",
+      "uid": "yp_aa2031f7-f5dc-4291-b97b-f466a9f7f3be",
+      "source": "data/raw/yawning_people/images/yawning/aa2031f7-f5dc-4291-b97b-f466a9f7f3be.png",
+      "ear": 0.2038,
+      "mar": 0.8773
+    },
+    {
+      "file": "yawn/yp_b1797c98-4579-4586-8c15-2dd5574a7e2f.png",
+      "label": "yawn",
+      "uid": "yp_b1797c98-4579-4586-8c15-2dd5574a7e2f",
+      "source": "data/raw/yawning_people/images/yawning/b1797c98-4579-4586-8c15-2dd5574a7e2f.png",
+      "ear": 0.0378,
+      "mar": 0.6252
+    },
+    {
+      "file": "yawn/yp_bad7dd4a-9f53-48ed-93ce-28b43938cc16.png",
+      "label": "yawn",
+      "uid": "yp_bad7dd4a-9f53-48ed-93ce-28b43938cc16",
+      "source": "data/raw/yawning_people/images/yawning/bad7dd4a-9f53-48ed-93ce-28b43938cc16.png",
+      "ear": 0.2566,
+      "mar": 0.3824
+    },
+    {
+      "file": "yawn/yp_bbd0daaf-191f-442f-a461-e18b014ebb86.png",
+      "label": "yawn",
+      "uid": "yp_bbd0daaf-191f-442f-a461-e18b014ebb86",
+      "source": "data/raw/yawning_people/images/yawning/bbd0daaf-191f-442f-a461-e18b014ebb86.png",
+      "ear": 0.1407,
+      "mar": 0.6029
+    },
+    {
+      "file": "yawn/yp_caca6652-3d64-464b-a148-b44c66805840.png",
+      "label": "yawn",
+      "uid": "yp_caca6652-3d64-464b-a148-b44c66805840",
+      "source": "data/raw/yawning_people/images/yawning/caca6652-3d64-464b-a148-b44c66805840.png",
+      "ear": 0.0492,
+      "mar": 0.8963
+    },
+    {
+      "file": "yawn/yp_d94c95b9-b34b-4117-b270-4d3ebd2196a0.png",
+      "label": "yawn",
+      "uid": "yp_d94c95b9-b34b-4117-b270-4d3ebd2196a0",
+      "source": "data/raw/yawning_people/images/yawning/d94c95b9-b34b-4117-b270-4d3ebd2196a0.png",
+      "ear": 0.191,
+      "mar": 0.6879
+    },
+    {
+      "file": "yawn/yp_dfe48c6b-6cea-4f73-abd8-8238cf6a9589.png",
+      "label": "yawn",
+      "uid": "yp_dfe48c6b-6cea-4f73-abd8-8238cf6a9589",
+      "source": "data/raw/yawning_people/images/yawning/dfe48c6b-6cea-4f73-abd8-8238cf6a9589.png",
+      "ear": 0.0645,
+      "mar": 1.3135
+    }
+  ]
+}
