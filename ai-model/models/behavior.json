@@ -1,0 +1,58 @@
+{
+  "name": "behavior",
+  "task": "classification",
+  "version": "1.0.0",
+  "architecture": "resnet18",
+  "onnx_fp32": "behavior_fp32.onnx",
+  "onnx_int8": "behavior_int8.onnx",
+  "input_name": "input",
+  "output_name": "logits",
+  "input_crop": "full_frame",
+  "input_size": [
+    224,
+    224
+  ],
+  "color": "rgb",
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "classes": [
+    "safe_driving",
+    "texting_right",
+    "phone_right",
+    "texting_left",
+    "phone_left",
+    "operating_radio",
+    "drinking",
+    "reaching_behind",
+    "hair_makeup",
+    "talking_to_passenger"
+  ],
+  "class_to_signal": {
+    "texting_right": "phone_usage",
+    "phone_right": "phone_usage",
+    "texting_left": "phone_usage",
+    "phone_left": "phone_usage",
+    "drinking": "drinking",
+    "operating_radio": "hands_off_wheel",
+    "reaching_behind": "hands_off_wheel",
+    "hair_makeup": "hands_off_wheel"
+  },
+  "run_every_n_frames": 3,
+  "dataset": "State Farm Distracted Driver Detection (gymprathap/Driver-Distracted-Dataset, HuggingFace) - chia theo tài xế",
+  "metrics": {
+    "accuracy": 0.8906,
+    "precision_macro": 0.8924,
+    "recall_macro": 0.8861,
+    "f1_macro": 0.8787,
+    "accuracy_int8": 0.8909
+  },
+  "trained_at": "2026-09-14T19:11:45"
+}
