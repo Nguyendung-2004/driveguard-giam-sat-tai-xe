@@ -1,0 +1,2281 @@
+{
+  "created_at": "2026-09-14T19:45:48",
+  "scenario": "edge-client/data/demo/scenario.json",
+  "video": "C:\\Users\\Admin\\Music\\2026\\NgocDung\\edge-client\\data\\demo\\scenario.mp4",
+  "method": "Chạy đúng Pipeline (FaceLandmarker chế độ video → ModelBank ONNX) và TemporalAnalyzer của edge client trên scenario.mp4 với ngưỡng mặc định dgcore.constants.DEFAULT_SETTINGS. Độ trễ mô phỏng = thời điểm (giây mô phỏng = khung/15) của cảnh báo tại chỗ đầu tiên cùng loại trong cửa sổ [bắt đầu hành vi, kết thúc + 2.0 giây] trừ mốc bắt đầu trong scenario.json. Độ trễ thực = đồng hồ perf_counter lúc bộ phân tích phát cảnh báo trừ lúc đọc khung đầu tiên của hành vi, khi phát khung đúng 15 khung/giây như camera thật (--realtime).",
+  "design_note": "Độ trễ tối thiểu theo thiết kế bằng ngưỡng thời gian cấu hình của mức cảnh báo đầu tiên (ví dụ nhắm mắt 1,5 giây mới cảnh báo mức 2); cộng thêm độ trễ làm mượt xác suất (cửa sổ 1 giây, trung bình phải vượt ngưỡng) và run_every_n_frames của mô hình. Với ngáp, lần ngáp chỉ được đếm khi đợt há miệng kết thúc quá episode_gap_tolerance_seconds, nên mốc sớm nhất = kết thúc lần ngáp thứ 2 + 0,7 giây.",
+  "settings_used": {
+    "calibration_seconds": 3.0,
+    "drinking_prob_threshold": 0.6,
+    "drinking_seconds_level1": 2.0,
+    "ear_closed_threshold": 0.21,
+    "episode_gap_tolerance_seconds": 0.7,
+    "event_cooldown_seconds": 10.0,
+    "eye_closed_prob_threshold": 0.5,
+    "eye_closed_seconds_level2": 1.5,
+    "eye_closed_seconds_level3": 3.0,
+    "hands_off_prob_threshold": 0.6,
+    "hands_off_seconds_level2": 2.0,
+    "hands_off_seconds_level3": 5.0,
+    "head_pitch_threshold_deg": 25.0,
+    "head_turn_seconds_level1": 2.0,
+    "head_turn_seconds_level2": 4.0,
+    "head_turn_seconds_level3": 6.0,
+    "head_yaw_threshold_deg": 30.0,
+    "looking_away_prob_threshold": 0.6,
+    "mar_yawn_threshold": 0.5,
+    "no_face_seconds_level1": 5.0,
+    "no_face_seconds_level2": 10.0,
+    "perclos_level1": 0.15,
+    "perclos_level2": 0.3,
+    "perclos_window_seconds": 60.0,
+    "phone_prob_threshold": 0.6,
+    "phone_seconds_level2": 1.5,
+    "phone_seconds_level3": 4.0,
+    "smoking_prob_threshold": 0.6,
+    "smoking_seconds_level1": 2.0,
+    "smoothing_window_seconds": 1.0,
+    "yawn_count_level1": 2.0,
+    "yawn_count_level2": 4.0,
+    "yawn_min_seconds": 1.2,
+    "yawn_prob_threshold": 0.6,
+    "yawn_window_seconds": 300.0
+  },
+  "limitations": [
+    "Video ghép từ ảnh tĩnh của nhiều nguồn khác nhau, không phải video lái xe thật: mỗi ảnh được lặp lại để đủ thời lượng, danh tính người thay đổi giữa các ảnh.",
+    "Ảnh khuôn mặt (MichalMlodawski/closed-open-eyes, c3rl/yawning-people) là ảnh sinh bằng AI chụp chính diện cận mặt; ảnh hành vi State Farm chụp từ camera đặt bên hông xe, góc nhìn và kích thước khuôn mặt khác hẳn.",
+    "Ảnh khuôn mặt và State Farm được đặt vào khung 640×480; ảnh vuông 512×512 được thu nhỏ còn 480×480 và thêm viền tối hai bên.",
+    "Mô hình hành vi (full_frame) vẫn chạy trên các đoạn cận mặt và mô hình khuôn mặt chạy trên ảnh State Farm khi Face Mesh tìm thấy mặt — đây là các tổ hợp không có trong dữ liệu huấn luyện.",
+    "Ảnh quay mặt, ảnh nhắm mắt và ảnh ngáp được lọc thêm theo EAR/MAR/yaw/pitch đo ở chế độ ảnh tĩnh (static_image_mode=True) trong manifest; Face Mesh chế độ video trong edge client có thể cho giá trị khác đôi chút.",
+    "Ảnh mặt ưu tiên lấy từ ai-model/data/demo; khi bộ demo không đủ ảnh thỏa điều kiện (đặc biệt ảnh quay mặt ≥ 38°) thì bổ sung ảnh khác cùng tập test trong manifest, không dùng ảnh train/val.",
+    "Không có đoạn 'không thấy mặt' riêng; các đoạn State Farm có thể làm Face Mesh mất mặt nên sự kiện no_face trong khối hành vi là hệ quả của góc camera, không phải hành vi trong kịch bản."
+  ],
+  "runs": {
+    "fp32": {
+      "precision": "fp32",
+      "models": {
+        "behavior": {
+          "file": "behavior_fp32.onnx",
+          "precision_used": "fp32"
+        },
+        "eye_state": {
+          "file": "eye_state_fp32.onnx",
+          "precision_used": "fp32"
+        },
+        "smoking": {
+          "file": "smoking_fp32.onnx",
+          "precision_used": "fp32"
+        },
+        "yawn": {
+          "file": "yawn_fp32.onnx",
+          "precision_used": "fp32"
+        }
+      },
+      "realtime_pacing": true,
+      "frames": 1530,
+      "wall_seconds": 102.052,
+      "neutral_pose": {
+        "yaw": 0.36,
+        "pitch": 7.54
+      },
+      "frame_processing_ms": {
+        "mean": 34.258,
+        "p50": 6.741,
+        "p95": 158.335,
+        "max": 466.528
+      },
+      "summary": {
+        "behaviors_total": 7,
+        "behaviors_detected": 6,
+        "behaviors_reached_expected_level": 6,
+        "unexpected_alerts": 9,
+        "unexpected_events": 6
+      },
+      "behaviors": [
+        {
+          "name": "eyes_closed",
+          "event_type": "drowsiness",
+          "event_label": "Buồn ngủ",
+          "start_seconds": 10.0,
+          "end_seconds": 15.0,
+          "behavior_duration_seconds": 5.0,
+          "expected_max_level": 3,
+          "design_first_level": 2,
+          "design_minimum_latency_seconds": 1.5,
+          "design_rule": "eye_closed_seconds_level2 (nhắm mắt liên tục)",
+          "detected": true,
+          "first_alert_level": 2,
+          "first_alert_t": 12.0667,
+          "latency_simulated_seconds": 2.067,
+          "latency_over_design_seconds": 0.567,
+          "latency_wall_seconds": 2.124,
+          "alert_frame_processing_ms": 5.26,
+          "max_alert_level": 3,
+          "alert_levels_timeline": [
+            {
+              "level": 2,
+              "t": 12.0667,
+              "latency_simulated_seconds": 2.067
+            },
+            {
+              "level": 3,
+              "t": 13.5333,
+              "latency_simulated_seconds": 3.533
+            }
+          ],
+          "reached_expected_level": true,
+          "events": [
+            {
+              "event_type": "drowsiness",
+              "level": 3,
+              "confidence": 0.9364,
+              "started_t": 10.5333,
+              "emitted_t": 13.5333,
+              "duration_seconds": 3.0
+            }
+          ]
+        },
+        {
+          "name": "yawning_series",
+          "event_type": "yawning",
+          "event_label": "Ngáp nhiều lần",
+          "start_seconds": 21.0,
+          "end_seconds": 41.0,
+          "behavior_duration_seconds": 20.0,
+          "expected_max_level": 2,
+          "design_first_level": 1,
+          "design_minimum_latency_seconds": 8.633,
+          "design_rule": "yawn_count_level1 × yawn_min_seconds + episode_gap_tolerance_seconds (lần ngáp chỉ được đếm khi đợt há miệng kết thúc); thực tế tính từ đầu chuỗi phụ thuộc khoảng cách giữa hai lần ngáp",
+          "detected": true,
+          "first_alert_level": 1,
+          "first_alert_t": 30.1333,
+          "latency_simulated_seconds": 9.133,
+          "latency_over_design_seconds": 0.5,
+          "latency_wall_seconds": 8.871,
+          "alert_frame_processing_ms": 6.53,
+          "max_alert_level": 2,
+          "alert_levels_timeline": [
+            {
+              "level": 1,
+              "t": 30.1333,
+              "latency_simulated_seconds": 9.133
+            },
+            {
+              "level": 2,
+              "t": 42.0667,
+              "latency_simulated_seconds": 21.067
+            }
+          ],
+          "reached_expected_level": true,
+          "events": [
+            {
+              "event_type": "yawning",
+              "level": 1,
+              "confidence": 0.8808,
+              "started_t": 21.6667,
+              "emitted_t": 30.1333,
+              "duration_seconds": 7.733
+            },
+            {
+              "event_type": "yawning",
+              "level": 2,
+              "confidence": 0.8882,
+              "started_t": 21.6667,
+              "emitted_t": 42.0667,
+              "duration_seconds": 19.667
+            }
+          ]
+        },
+        {
+          "name": "head_turned",
+          "event_type": "head_turned",
+          "event_label": "Quay mặt khỏi hướng đường",
+          "start_seconds": 45.0,
+          "end_seconds": 52.0,
+          "behavior_duration_seconds": 7.0,
+          "expected_max_level": 3,
+          "design_first_level": 1,
+          "design_minimum_latency_seconds": 2.0,
+          "design_rule": "head_turn_seconds_level1",
+          "detected": true,
+          "first_alert_level": 1,
+          "first_alert_t": 47.0667,
+          "latency_simulated_seconds": 2.067,
+          "latency_over_design_seconds": 0.067,
+          "latency_wall_seconds": 2.116,
+          "alert_frame_processing_ms": 17.3,
+          "max_alert_level": 3,
+          "alert_levels_timeline": [
+            {
+              "level": 1,
+              "t": 47.0667,
+              "latency_simulated_seconds": 2.067
+            },
+            {
+              "level": 2,
+              "t": 49.0667,
+              "latency_simulated_seconds": 4.067
+            },
+            {
+              "level": 3,
+              "t": 51.0667,
+              "latency_simulated_seconds": 6.067
+            }
+          ],
+          "reached_expected_level": true,
+          "events": [
+            {
+              "event_type": "head_turned",
+              "level": 3,
+              "confidence": 0.7205,
+              "started_t": 45.0667,
+              "emitted_t": 51.0667,
+              "duration_seconds": 6.0
+            }
+          ]
+        },
+        {
+          "name": "phone_usage",
+          "event_type": "phone_usage",
+          "event_label": "Sử dụng điện thoại",
+          "start_seconds": 61.0,
+          "end_seconds": 67.0,
+          "behavior_duration_seconds": 6.0,
+          "expected_max_level": 3,
+          "design_first_level": 2,
+          "design_minimum_latency_seconds": 1.5,
+          "design_rule": "phone_seconds_level2 (không có mức 1)",
+          "detected": true,
+          "first_alert_level": 2,
+          "first_alert_t": 63.4,
+          "latency_simulated_seconds": 2.4,
+          "latency_over_design_seconds": 0.9,
+          "latency_wall_seconds": 2.361,
+          "alert_frame_processing_ms": 8.29,
+          "max_alert_level": 3,
+          "alert_levels_timeline": [
+            {
+              "level": 2,
+              "t": 63.4,
+              "latency_simulated_seconds": 2.4
+            },
+            {
+              "level": 3,
+              "t": 65.8667,
+              "latency_simulated_seconds": 4.867
+            }
+          ],
+          "reached_expected_level": true,
+          "events": [
+            {
+              "event_type": "phone_usage",
+              "level": 3,
+              "confidence": 0.9085,
+              "started_t": 61.8667,
+              "emitted_t": 65.8667,
+              "duration_seconds": 4.0
+            }
+          ]
+        },
+        {
+          "name": "drinking",
+          "event_type": "drinking",
+          "event_label": "Ăn uống khi lái xe",
+          "start_seconds": 71.0,
+          "end_seconds": 76.0,
+          "behavior_duration_seconds": 5.0,
+          "expected_max_level": 1,
+          "design_first_level": 1,
+          "design_minimum_latency_seconds": 2.0,
+          "design_rule": "drinking_seconds_level1",
+          "detected": true,
+          "first_alert_level": 1,
+          "first_alert_t": 73.6667,
+          "latency_simulated_seconds": 2.667,
+          "latency_over_design_seconds": 0.667,
+          "latency_wall_seconds": 2.738,
+          "alert_frame_processing_ms": 71.2,
+          "max_alert_level": 1,
+          "alert_levels_timeline": [
+            {
+              "level": 1,
+              "t": 73.6667,
+              "latency_simulated_seconds": 2.667
+            }
+          ],
+          "reached_expected_level": true,
+          "events": [
+            {
+              "event_type": "drinking",
+              "level": 1,
+              "confidence": 0.8559,
+              "started_t": 71.6667,
+              "emitted_t": 73.6667,
+              "duration_seconds": 2.0
+            }
+          ]
+        },
+        {
+          "name": "reaching_behind",
+          "event_type": "hands_off_wheel",
+          "event_label": "Rời tay khỏi vô lăng",
+          "start_seconds": 80.0,
+          "end_seconds": 87.0,
+          "behavior_duration_seconds": 7.0,
+          "expected_max_level": 3,
+          "design_first_level": 2,
+          "design_minimum_latency_seconds": 2.0,
+          "design_rule": "hands_off_seconds_level2 (không có mức 1)",
+          "detected": true,
+          "first_alert_level": 2,
+          "first_alert_t": 82.5333,
+          "latency_simulated_seconds": 2.533,
+          "latency_over_design_seconds": 0.533,
+          "latency_wall_seconds": 2.536,
+          "alert_frame_processing_ms": 2.93,
+          "max_alert_level": 3,
+          "alert_levels_timeline": [
+            {
+              "level": 2,
+              "t": 82.5333,
+              "latency_simulated_seconds": 2.533
+            },
+            {
+              "level": 3,
+              "t": 85.5333,
+              "latency_simulated_seconds": 5.533
+            }
+          ],
+          "reached_expected_level": true,
+          "events": [
+            {
+              "event_type": "hands_off_wheel",
+              "level": 3,
+              "confidence": 0.8958,
+              "started_t": 80.5333,
+              "emitted_t": 85.5333,
+              "duration_seconds": 5.0
+            }
+          ]
+        },
+        {
+          "name": "smoking",
+          "event_type": "smoking",
+          "event_label": "Hút thuốc",
+          "start_seconds": 91.0,
+          "end_seconds": 96.0,
+          "behavior_duration_seconds": 5.0,
+          "expected_max_level": 1,
+          "design_first_level": 1,
+          "design_minimum_latency_seconds": 2.0,
+          "design_rule": "smoking_seconds_level1",
+          "detected": false,
+          "first_alert_level": null,
+          "latency_simulated_seconds": null,
+          "latency_wall_seconds": null,
+          "max_alert_level": 0,
+          "reached_expected_level": false,
+          "events": []
+        }
+      ],
+      "unexpected_alerts": [
+        {
+          "event_type": "drowsiness",
+          "level": 1,
+          "t": 30.0,
+          "frame": 450,
+          "wall_seconds": 30.1262,
+          "frame_processing_ms": 90.87,
+          "segment": "yawn_gap_2"
+        },
+        {
+          "event_type": "hands_off_wheel",
+          "level": 2,
+          "t": 41.4667,
+          "frame": 622,
+          "wall_seconds": 41.6301,
+          "frame_processing_ms": 6.59,
+          "segment": "yawn_gap_4"
+        },
+        {
+          "event_type": "hands_off_wheel",
+          "level": 2,
+          "t": 49.2,
+          "frame": 738,
+          "wall_seconds": 49.2819,
+          "frame_processing_ms": 21.39,
+          "segment": "head_turned"
+        },
+        {
+          "event_type": "drowsiness",
+          "level": 1,
+          "t": 62.4,
+          "frame": 936,
+          "wall_seconds": 62.5077,
+          "frame_processing_ms": 107.28,
+          "segment": "phone_usage"
+        },
+        {
+          "event_type": "no_face",
+          "level": 1,
+          "t": 66.0,
+          "frame": 990,
+          "wall_seconds": 66.0093,
+          "frame_processing_ms": 8.7,
+          "segment": "phone_usage"
+        },
+        {
+          "event_type": "drowsiness",
+          "level": 1,
+          "t": 66.8667,
+          "frame": 1003,
+          "wall_seconds": 66.8882,
+          "frame_processing_ms": 21.21,
+          "segment": "phone_usage"
+        },
+        {
+          "event_type": "no_face",
+          "level": 2,
+          "t": 71.0,
+          "frame": 1065,
+          "wall_seconds": 71.0116,
+          "frame_processing_ms": 11.18,
+          "segment": "drinking"
+        },
+        {
+          "event_type": "drowsiness",
+          "level": 1,
+          "t": 88.6667,
+          "frame": 1330,
+          "wall_seconds": 88.7238,
+          "frame_processing_ms": 6.48,
+          "segment": "behavior_safe_4"
+        },
+        {
+          "event_type": "drowsiness",
+          "level": 1,
+          "t": 91.0,
+          "frame": 1365,
+          "wall_seconds": 91.0766,
+          "frame_processing_ms": 75.93,
+          "segment": "smoking"
+        }
+      ],
+      "unexpected_events": [
+        {
+          "event_type": "drowsiness",
+          "level": 1,
+          "confidence": 0.5416,
+          "started_t": 30.0,
+          "emitted_t": 41.8667,
+          "duration_seconds": 11.133,
+          "segment": "yawn_gap_2"
+        },
+        {
+          "event_type": "hands_off_wheel",
+          "level": 2,
+          "confidence": 0.7865,
+          "started_t": 39.4667,
+          "emitted_t": 42.4667,
+          "duration_seconds": 2.267,
+          "segment": "yawn_4"
+        },
+        {
+          "event_type": "drowsiness",
+          "level": 1,
+          "confidence": 0.7729,
+          "started_t": 62.3333,
+          "emitted_t": 63.2667,
+          "duration_seconds": 0.2,
+          "segment": "phone_usage"
+        },
+        {
+          "event_type": "no_face",
+          "level": 2,
+          "confidence": 1.0,
+          "started_t": 61.0,
+          "emitted_t": 71.0,
+          "duration_seconds": 10.0,
+          "segment": "phone_usage"
+        },
+        {
+          "event_type": "drowsiness",
+          "level": 1,
+          "confidence": 0.7103,
+          "started_t": 88.0667,
+          "emitted_t": 89.8,
+          "duration_seconds": 1.0,
+          "segment": "behavior_safe_4"
+        },
+        {
+          "event_type": "drowsiness",
+          "level": 1,
+          "confidence": 0.8205,
+          "started_t": 91.0,
+          "emitted_t": 101.9333,
+          "duration_seconds": 10.933,
+          "segment": "smoking"
+        }
+      ],
+      "segments": [
+        {
+          "segment": "normal_face_calibration",
+          "start_seconds": 0.0,
+          "end_seconds": 10.0,
+          "expected_event": null,
+          "face_detection_rate": 0.973,
+          "mean_smoothed_probability": {
+            "eye_closed": 0.027,
+            "yawn": 0.026,
+            "phone_usage": 0.184,
+            "drinking": 0.027,
+            "hands_off_wheel": 0.542,
+            "smoking": 0.069
+          },
+          "condition_active_ratio": {
+            "eye_closed": 0.0,
+            "yawn_open": 0.0,
+            "head_turned": 0.0,
+            "no_face": 0.027,
+            "phone_usage": 0.0,
+            "drinking": 0.0,
+            "hands_off_wheel": 0.333,
+            "smoking": 0.007
+          },
+          "yaw_median": 0.58,
+          "pitch_median": 6.39
+        },
+        {
+          "segment": "eyes_closed",
+          "start_seconds": 10.0,
+          "end_seconds": 15.0,
+          "expected_event": "drowsiness",
+          "face_detection_rate": 0.987,
+          "mean_smoothed_probability": {
+            "eye_closed": 0.887,
+            "yawn": 0.024,
+            "phone_usage": 0.211,
+            "drinking": 0.033,
+            "hands_off_wheel": 0.499,
+            "smoking": 0.374
+          },
+          "condition_active_ratio": {
+            "eye_closed": 0.893,
+            "yawn_open": 0.0,
+            "head_turned": 0.0,
+            "no_face": 0.013,
+            "phone_usage": 0.0,
+            "drinking": 0.0,
+            "hands_off_wheel": 0.067,
+            "smoking": 0.267
+          },
+          "yaw_median": 1.03,
+          "pitch_median": -1.33
+        },
+        {
+          "segment": "normal_face_after_eyes",
+          "start_seconds": 15.0,
+          "end_seconds": 21.0,
+          "expected_event": null,
+          "face_detection_rate": 0.989,
+          "mean_smoothed_probability": {
+            "eye_closed": 0.115,
+            "yawn": 0.026,
+            "phone_usage": 0.175,
+            "drinking": 0.032,
+            "hands_off_wheel": 0.465,
+            "smoking": 0.098
+          },
+          "condition_active_ratio": {
+            "eye_closed": 0.089,
+            "yawn_open": 0.0,
+            "head_turned": 0.0,
+            "no_face": 0.011,
+            "phone_usage": 0.0,
+            "drinking": 0.0,
+            "hands_off_wheel": 0.189,
+            "smoking": 0.0
+          },
+          "yaw_median": 0.26,
+          "pitch_median": 6.45
+        },
+        {
+          "segment": "yawn_1",
+          "start_seconds": 21.0,
+          "end_seconds": 23.0,
+          "expected_event": "yawning",
+          "face_detection_rate": 1.0,
+          "mean_smoothed_probability": {
+            "eye_closed": 0.025,
+            "yawn": 0.701,
+            "phone_usage": 0.156,
+            "drinking": 0.026,
+            "hands_off_wheel": 0.566,
+            "smoking": 0.142
+          },
+          "condition_active_ratio": {
+            "eye_closed": 0.0,
+            "yawn_open": 0.667,
+            "head_turned": 0.0,
+            "no_face": 0.0,
+            "phone_usage": 0.0,
+            "drinking": 0.0,
+            "hands_off_wheel": 0.233,
+            "smoking": 0.0
+          },
+          "yaw_median": -3.08,
+          "pitch_median": -3.72
+        },
+        {
+          "segment": "yawn_gap_1",
+          "start_seconds": 23.0,
+          "end_seconds": 27.0,
+          "expected_event": null,
+          "face_detection_rate": 0.983,
+          "mean_smoothed_probability": {
+            "eye_closed": 0.024,
+            "yawn": 0.137,
+            "phone_usage": 0.174,
+            "drinking": 0.024,
+            "hands_off_wheel": 0.522,
+            "smoking": 0.108
+          },
+          "condition_active_ratio": {
+            "eye_closed": 0.0,
+            "yawn_open": 0.083,
+            "head_turned": 0.0,
+            "no_face": 0.017,
+            "phone_usage": 0.0,
+            "drinking": 0.0,
+            "hands_off_wheel": 0.367,
+            "smoking": 0.0
+          },
+          "yaw_median": -0.3,
+          "pitch_median": 8.37
+        },
+        {
+          "segment": "yawn_2",
+          "start_seconds": 27.0,
+          "end_seconds": 29.0,
+          "expected_event": "yawning",
+          "face_detection_rate": 1.0,
+          "mean_smoothed_probability": {
+            "eye_closed": 0.034,
+            "yawn": 0.703,
+            "phone_usage": 0.151,
+            "drinking": 0.034,
+            "hands_off_wheel": 0.238,
+            "smoking": 0.109
+          },
+          "condition_active_ratio": {
+            "eye_closed": 0.0,
+            "yawn_open": 0.667,
+            "head_turned": 0.0,
+            "no_face": 0.0,
+            "phone_usage": 0.0,
+            "drinking": 0.0,
+            "hands_off_wheel": 0.0,
+            "smoking": 0.0
+          },
+          "yaw_median": 11.18,
+          "pitch_median": -5.64
+        },
+        {
+          "segment": "yawn_gap_2",
+          "start_seconds": 29.0,
+          "end_seconds": 33.0,
+          "expected_event": null,
+          "face_detection_rate": 1.0,
+          "mean_smoothed_probability": {
+            "eye_closed": 0.025,
+            "yawn": 0.159,
+            "phone_usage": 0.185,
+            "drinking": 0.029,
+            "hands_off_wheel": 0.477,
+            "smoking": 0.08
+          },
+          "condition_active_ratio": {
+            "eye_closed": 0.0,
+            "yawn_open": 0.117,
+            "head_turned": 0.0,
+            "no_face": 0.0,
+            "phone_usage": 0.0,
+            "drinking": 0.0,
+            "hands_off_wheel": 0.2,
+            "smoking": 0.0
+          },
+          "yaw_median": 0.48,
+          "pitch_median": 6.36
+        },
+        {
+          "segment": "yawn_3",
+          "start_seconds": 33.0,
+          "end_seconds": 35.0,
+          "expected_event": "yawning",
+          "face_detection_rate": 0.967,
+          "mean_smoothed_probability": {
+            "eye_closed": 0.421,
+            "yawn": 0.742,
+            "phone_usage": 0.245,
+            "drinking": 0.028,
+            "hands_off_wheel": 0.45,
+            "smoking": 0.06
+          },
+          "condition_active_ratio": {
+            "eye_closed": 0.533,
+            "yawn_open": 0.667,
+            "head_turned": 0.0,
+            "no_face": 0.033,
+            "phone_usage": 0.0,
+            "drinking": 0.0,
+            "hands_off_wheel": 0.0,
+            "smoking": 0.0
+          },
+          "yaw_median": -4.32,
+          "pitch_median": -7.46
+        },
+        {
+          "segment": "yawn_gap_3",
+          "start_seconds": 35.0,
+          "end_seconds": 39.0,
+          "expected_event": null,
+          "face_detection_rate": 0.967,
+          "mean_smoothed_probability": {
+            "eye_closed": 0.087,
+            "yawn": 0.138,
+            "phone_usage": 0.232,
+            "drinking": 0.036,
+            "hands_off_wheel": 0.495,
+            "smoking": 0.045
+          },
+          "condition_active_ratio": {
+            "eye_closed": 0.0,
+            "yawn_open": 0.083,
+            "head_turned": 0.0,
+            "no_face": 0.033,
+            "phone_usage": 0.0,
+            "drinking": 0.0,
+            "hands_off_wheel": 0.0,
+            "smoking": 0.0
+          },
+          "yaw_median": -1.59,
+          "pitch_median": 6.02
+        },
+        {
+          "segment": "yawn_4",
+          "start_seconds": 39.0,
+          "end_seconds": 41.0,
+          "expected_event": "yawning",
+          "face_detection_rate": 0.967,
+          "mean_smoothed_probability": {
+            "eye_closed": 0.031,
+            "yawn": 0.744,
+            "phone_usage": 0.101,
+            "drinking": 0.023,
+            "hands_off_wheel": 0.737,
+            "smoking": 0.032
+          },
+          "condition_active_ratio": {
+            "eye_closed": 0.0,
+            "yawn_open": 0.667,
+            "head_turned": 0.0,
+            "no_face": 0.033,
+            "phone_usage": 0.0,
+            "drinking": 0.0,
+            "hands_off_wheel": 0.767,
+            "smoking": 0.0
+          },
+          "yaw_median": -5.28,
+          "pitch_median": -7.13
+        },
+        {
+          "segment": "yawn_gap_4",
+          "start_seconds": 41.0,
+          "end_seconds": 45.0,
+          "expected_event": null,
+          "face_detection_rate": 0.95,
+          "mean_smoothed_probability": {
+            "eye_closed": 0.026,
+            "yawn": 0.14,
+            "phone_usage": 0.177,
+            "drinking": 0.035,
+            "hands_off_wheel": 0.495,
+            "smoking": 0.119
+          },
+          "condition_active_ratio": {
+            "eye_closed": 0.0,
+            "yawn_open": 0.083,
+            "head_turned": 0.0,
+            "no_face": 0.05,
+            "phone_usage": 0.0,
+            "drinking": 0.0,
+            "hands_off_wheel": 0.2,
+            "smoking": 0.0
+          },
+          "yaw_median": -0.43,
+          "pitch_median": 5.25
+        },
+        {
+          "segment": "head_turned",
+          "start_seconds": 45.0,
+          "end_seconds": 52.0,
+          "expected_event": "head_turned",
+          "face_detection_rate": 0.943,
+          "mean_smoothed_probability": {
+            "eye_closed": 0.246,
+            "yawn": 0.038,
+            "phone_usage": 0.229,
+            "drinking": 0.033,
+            "hands_off_wheel": 0.536,
+            "smoking": 0.309
+          },
+          "condition_active_ratio": {
+            "eye_closed": 0.133,
+            "yawn_open": 0.0,
+            "head_turned": 0.943,
+            "no_face": 0.057,
+            "phone_usage": 0.0,
+            "drinking": 0.0,
+            "hands_off_wheel": 0.457,
+            "smoking": 0.105
+          },
+          "yaw_median": 39.17,
+          "pitch_median": -3.22
+        },
+        {
+          "segment": "normal_face_before_behavior",
+          "start_seconds": 52.0,
+          "end_seconds": 56.0,
+          "expected_event": null,
+          "face_detection_rate": 0.983,
+          "mean_smoothed_probability": {
+            "eye_closed": 0.094,
+            "yawn": 0.021,
+            "phone_usage": 0.176,
+            "drinking": 0.026,
+            "hands_off_wheel": 0.604,
+            "smoking": 0.332
+          },
+          "condition_active_ratio": {
+            "eye_closed": 0.0,
+            "yawn_open": 0.0,
+            "head_turned": 0.0,
+            "no_face": 0.017,
+            "phone_usage": 0.0,
+            "drinking": 0.0,
+            "hands_off_wheel": 0.233,
+            "smoking": 0.283
+          },
+          "yaw_median": -0.15,
+          "pitch_median": 6.34
+        },
+        {
+          "segment": "behavior_safe_1",
+          "start_seconds": 56.0,
+          "end_seconds": 61.0,
+          "expected_event": null,
+          "face_detection_rate": 0.147,
+          "mean_smoothed_probability": {
+            "eye_closed": 0.77,
+            "yawn": 0.032,
+            "phone_usage": 0.085,
+            "drinking": 0.021,
+            "hands_off_wheel": 0.209,
+            "smoking": 0.535
+          },
+          "condition_active_ratio": {
+            "eye_closed": 0.147,
+            "yawn_open": 0.0,
+            "head_turned": 0.147,
+            "no_face": 0.853,
+            "phone_usage": 0.0,
+            "drinking": 0.0,
+            "hands_off_wheel": 0.08,
+            "smoking": 0.0
+          },
+          "yaw_median": -54.57,
+          "pitch_median": -24.32
+        },
+        {
+          "segment": "phone_usage",
+          "start_seconds": 61.0,
+          "end_seconds": 67.0,
+          "expected_event": "phone_usage",
+          "face_detection_rate": 0.189,
+          "mean_smoothed_probability": {
+            "eye_closed": 0.594,
+            "yawn": 0.089,
+            "phone_usage": 0.824,
+            "drinking": 0.014,
+            "hands_off_wheel": 0.061,
+            "smoking": 0.462
+          },
+          "condition_active_ratio": {
+            "eye_closed": 0.111,
+            "yawn_open": 0.0,
+            "head_turned": 0.111,
+            "no_face": 0.811,
+            "phone_usage": 0.856,
+            "drinking": 0.0,
+            "hands_off_wheel": 0.0,
+            "smoking": 0.0
+          },
+          "yaw_median": -49.26,
+          "pitch_median": -13.42
+        },
+        {
+          "segment": "behavior_safe_2",
+          "start_seconds": 67.0,
+          "end_seconds": 71.0,
+          "expected_event": null,
+          "face_detection_rate": 0.0,
+          "mean_smoothed_probability": {
+            "eye_closed": null,
+            "yawn": null,
+            "phone_usage": 0.172,
+            "drinking": 0.017,
+            "hands_off_wheel": 0.179,
+            "smoking": null
+          },
+          "condition_active_ratio": {
+            "eye_closed": 0.0,
+            "yawn_open": 0.0,
+            "head_turned": 0.0,
+            "no_face": 1.0,
+            "phone_usage": 0.1,
+            "drinking": 0.0,
+            "hands_off_wheel": 0.0,
+            "smoking": 0.0
+          },
+          "yaw_median": null,
+          "pitch_median": null
+        },
+        {
+          "segment": "drinking",
+          "start_seconds": 71.0,
+          "end_seconds": 76.0,
+          "expected_event": "drinking",
+          "face_detection_rate": 0.107,
+          "mean_smoothed_probability": {
+            "eye_closed": 0.181,
+            "yawn": 0.021,
+            "phone_usage": 0.056,
+            "drinking": 0.796,
+            "hands_off_wheel": 0.046,
+            "smoking": 0.753
+          },
+          "condition_active_ratio": {
+            "eye_closed": 0.0,
+            "yawn_open": 0.0,
+            "head_turned": 0.107,
+            "no_face": 0.893,
+            "phone_usage": 0.0,
+            "drinking": 0.867,
+            "hands_off_wheel": 0.0,
+            "smoking": 0.107
+          },
+          "yaw_median": -35.92,
+          "pitch_median": -4.0
+        },
+        {
+          "segment": "behavior_safe_3",
+          "start_seconds": 76.0,
+          "end_seconds": 80.0,
+          "expected_event": null,
+          "face_detection_rate": 0.133,
+          "mean_smoothed_probability": {
+            "eye_closed": 0.13,
+            "yawn": 0.202,
+            "phone_usage": 0.089,
+            "drinking": 0.127,
+            "hands_off_wheel": 0.181,
+            "smoking": 0.453
+          },
+          "condition_active_ratio": {
+            "eye_closed": 0.0,
+            "yawn_open": 0.0,
+            "head_turned": 0.117,
+            "no_face": 0.867,
+            "phone_usage": 0.0,
+            "drinking": 0.083,
+            "hands_off_wheel": 0.0,
+            "smoking": 0.0
+          },
+          "yaw_median": -30.09,
+          "pitch_median": -12.29
+        },
+        {
+          "segment": "reaching_behind",
+          "start_seconds": 80.0,
+          "end_seconds": 87.0,
+          "expected_event": "hands_off_wheel",
+          "face_detection_rate": 0.076,
+          "mean_smoothed_probability": {
+            "eye_closed": 0.951,
+            "yawn": 0.029,
+            "phone_usage": 0.055,
+            "drinking": 0.014,
+            "hands_off_wheel": 0.865,
+            "smoking": 0.721
+          },
+          "condition_active_ratio": {
+            "eye_closed": 0.076,
+            "yawn_open": 0.0,
+            "head_turned": 0.076,
+            "no_face": 0.924,
+            "phone_usage": 0.0,
+            "drinking": 0.0,
+            "hands_off_wheel": 0.924,
+            "smoking": 0.076
+          },
+          "yaw_median": -8.33,
+          "pitch_median": 36.42
+        },
+        {
+          "segment": "behavior_safe_4",
+          "start_seconds": 87.0,
+          "end_seconds": 91.0,
+          "expected_event": null,
+          "face_detection_rate": 0.267,
+          "mean_smoothed_probability": {
+            "eye_closed": 0.71,
+            "yawn": 0.048,
+            "phone_usage": 0.054,
+            "drinking": 0.017,
+            "hands_off_wheel": 0.285,
+            "smoking": 0.669
+          },
+          "condition_active_ratio": {
+            "eye_closed": 0.267,
+            "yawn_open": 0.0,
+            "head_turned": 0.267,
+            "no_face": 0.733,
+            "phone_usage": 0.0,
+            "drinking": 0.0,
+            "hands_off_wheel": 0.083,
+            "smoking": 0.267
+          },
+          "yaw_median": -48.39,
+          "pitch_median": -18.74
+        },
+        {
+          "segment": "smoking",
+          "start_seconds": 91.0,
+          "end_seconds": 96.0,
+          "expected_event": "smoking",
+          "face_detection_rate": 0.947,
+          "mean_smoothed_probability": {
+            "eye_closed": 0.306,
+            "yawn": 0.048,
+            "phone_usage": 0.233,
+            "drinking": 0.058,
+            "hands_off_wheel": 0.461,
+            "smoking": 0.424
+          },
+          "condition_active_ratio": {
+            "eye_closed": 0.253,
+            "yawn_open": 0.0,
+            "head_turned": 0.32,
+            "no_face": 0.053,
+            "phone_usage": 0.0,
+            "drinking": 0.0,
+            "hands_off_wheel": 0.24,
+            "smoking": 0.267
+          },
+          "yaw_median": -7.3,
+          "pitch_median": -5.88
+        },
+        {
+          "segment": "normal_face_end",
+          "start_seconds": 96.0,
+          "end_seconds": 102.0,
+          "expected_event": null,
+          "face_detection_rate": 0.967,
+          "mean_smoothed_probability": {
+            "eye_closed": 0.028,
+            "yawn": 0.046,
+            "phone_usage": 0.23,
+            "drinking": 0.034,
+            "hands_off_wheel": 0.407,
+            "smoking": 0.152
+          },
+          "condition_active_ratio": {
+            "eye_closed": 0.0,
+            "yawn_open": 0.0,
+            "head_turned": 0.0,
+            "no_face": 0.033,
+            "phone_usage": 0.0,
+            "drinking": 0.0,
+            "hands_off_wheel": 0.133,
+            "smoking": 0.044
+          },
+          "yaw_median": 0.08,
+          "pitch_median": 8.04
+        }
+      ]
+    },
+    "int8": {
+      "precision": "int8",
+      "models": {
+        "behavior": {
+          "file": "behavior_int8.onnx",
+          "precision_used": "int8"
+        },
+        "eye_state": {
+          "file": "eye_state_int8.onnx",
+          "precision_used": "int8"
+        },
+        "smoking": {
+          "file": "smoking_int8.onnx",
+          "precision_used": "int8"
+        },
+        "yawn": {
+          "file": "yawn_int8.onnx",
+          "precision_used": "int8"
+        }
+      },
+      "realtime_pacing": true,
+      "frames": 1530,
+      "wall_seconds": 102.025,
+      "neutral_pose": {
+        "yaw": 0.36,
+        "pitch": 7.54
+      },
+      "frame_processing_ms": {
+        "mean": 18.271,
+        "p50": 6.409,
+        "p95": 90.676,
+        "max": 379.138
+      },
+      "summary": {
+        "behaviors_total": 7,
+        "behaviors_detected": 7,
+        "behaviors_reached_expected_level": 7,
+        "unexpected_alerts": 15,
+        "unexpected_events": 9
+      },
+      "behaviors": [
+        {
+          "name": "eyes_closed",
+          "event_type": "drowsiness",
+          "event_label": "Buồn ngủ",
+          "start_seconds": 10.0,
+          "end_seconds": 15.0,
+          "behavior_duration_seconds": 5.0,
+          "expected_max_level": 3,
+          "design_first_level": 2,
+          "design_minimum_latency_seconds": 1.5,
+          "design_rule": "eye_closed_seconds_level2 (nhắm mắt liên tục)",
+          "detected": true,
+          "first_alert_level": 2,
+          "first_alert_t": 12.0667,
+          "latency_simulated_seconds": 2.067,
+          "latency_over_design_seconds": 0.567,
+          "latency_wall_seconds": 2.155,
+          "alert_frame_processing_ms": 5.46,
+          "max_alert_level": 3,
+          "alert_levels_timeline": [
+            {
+              "level": 2,
+              "t": 12.0667,
+              "latency_simulated_seconds": 2.067
+            },
+            {
+              "level": 3,
+              "t": 13.5333,
+              "latency_simulated_seconds": 3.533
+            }
+          ],
+          "reached_expected_level": true,
+          "events": [
+            {
+              "event_type": "drowsiness",
+              "level": 3,
+              "confidence": 0.9243,
+              "started_t": 10.5333,
+              "emitted_t": 13.5333,
+              "duration_seconds": 3.0
+            }
+          ]
+        },
+        {
+          "name": "yawning_series",
+          "event_type": "yawning",
+          "event_label": "Ngáp nhiều lần",
+          "start_seconds": 21.0,
+          "end_seconds": 41.0,
+          "behavior_duration_seconds": 20.0,
+          "expected_max_level": 2,
+          "design_first_level": 1,
+          "design_minimum_latency_seconds": 8.633,
+          "design_rule": "yawn_count_level1 × yawn_min_seconds + episode_gap_tolerance_seconds (lần ngáp chỉ được đếm khi đợt há miệng kết thúc); thực tế tính từ đầu chuỗi phụ thuộc khoảng cách giữa hai lần ngáp",
+          "detected": true,
+          "first_alert_level": 1,
+          "first_alert_t": 30.1333,
+          "latency_simulated_seconds": 9.133,
+          "latency_over_design_seconds": 0.5,
+          "latency_wall_seconds": 9.062,
+          "alert_frame_processing_ms": 6.33,
+          "max_alert_level": 2,
+          "alert_levels_timeline": [
+            {
+              "level": 1,
+              "t": 30.1333,
+              "latency_simulated_seconds": 9.133
+            },
+            {
+              "level": 2,
+              "t": 42.0667,
+              "latency_simulated_seconds": 21.067
+            }
+          ],
+          "reached_expected_level": true,
+          "events": [
+            {
+              "event_type": "yawning",
+              "level": 1,
+              "confidence": 0.8828,
+              "started_t": 21.6667,
+              "emitted_t": 30.1333,
+              "duration_seconds": 7.733
+            },
+            {
+              "event_type": "yawning",
+              "level": 2,
+              "confidence": 0.8913,
+              "started_t": 21.6667,
+              "emitted_t": 42.0667,
+              "duration_seconds": 19.667
+            }
+          ]
+        },
+        {
+          "name": "head_turned",
+          "event_type": "head_turned",
+          "event_label": "Quay mặt khỏi hướng đường",
+          "start_seconds": 45.0,
+          "end_seconds": 52.0,
+          "behavior_duration_seconds": 7.0,
+          "expected_max_level": 3,
+          "design_first_level": 1,
+          "design_minimum_latency_seconds": 2.0,
+          "design_rule": "head_turn_seconds_level1",
+          "detected": true,
+          "first_alert_level": 1,
+          "first_alert_t": 47.0667,
+          "latency_simulated_seconds": 2.067,
+          "latency_over_design_seconds": 0.067,
+          "latency_wall_seconds": 2.112,
+          "alert_frame_processing_ms": 22.06,
+          "max_alert_level": 3,
+          "alert_levels_timeline": [
+            {
+              "level": 1,
+              "t": 47.0667,
+              "latency_simulated_seconds": 2.067
+            },
+            {
+              "level": 2,
+              "t": 49.0667,
+              "latency_simulated_seconds": 4.067
+            },
+            {
+              "level": 3,
+              "t": 51.0667,
+              "latency_simulated_seconds": 6.067
+            }
+          ],
+          "reached_expected_level": true,
+          "events": [
+            {
+              "event_type": "head_turned",
+              "level": 3,
+              "confidence": 0.7205,
+              "started_t": 45.0667,
+              "emitted_t": 51.0667,
+              "duration_seconds": 6.0
+            }
+          ]
+        },
+        {
+          "name": "phone_usage",
+          "event_type": "phone_usage",
+          "event_label": "Sử dụng điện thoại",
+          "start_seconds": 61.0,
+          "end_seconds": 67.0,
+          "behavior_duration_seconds": 6.0,
+          "expected_max_level": 3,
+          "design_first_level": 2,
+          "design_minimum_latency_seconds": 1.5,
+          "design_rule": "phone_seconds_level2 (không có mức 1)",
+          "detected": true,
+          "first_alert_level": 2,
+          "first_alert_t": 63.4,
+          "latency_simulated_seconds": 2.4,
+          "latency_over_design_seconds": 0.9,
+          "latency_wall_seconds": 2.387,
+          "alert_frame_processing_ms": 6.54,
+          "max_alert_level": 3,
+          "alert_levels_timeline": [
+            {
+              "level": 2,
+              "t": 63.4,
+              "latency_simulated_seconds": 2.4
+            },
+            {
+              "level": 3,
+              "t": 65.8667,
+              "latency_simulated_seconds": 4.867
+            }
+          ],
+          "reached_expected_level": true,
+          "events": [
+            {
+              "event_type": "phone_usage",
+              "level": 3,
+              "confidence": 0.9077,
+              "started_t": 61.8667,
+              "emitted_t": 65.8667,
+              "duration_seconds": 4.0
+            }
+          ]
+        },
+        {
+          "name": "drinking",
+          "event_type": "drinking",
+          "event_label": "Ăn uống khi lái xe",
+          "start_seconds": 71.0,
+          "end_seconds": 76.0,
+          "behavior_duration_seconds": 5.0,
+          "expected_max_level": 1,
+          "design_first_level": 1,
+          "design_minimum_latency_seconds": 2.0,
+          "design_rule": "drinking_seconds_level1",
+          "detected": true,
+          "first_alert_level": 1,
+          "first_alert_t": 73.6667,
+          "latency_simulated_seconds": 2.667,
+          "latency_over_design_seconds": 0.667,
+          "latency_wall_seconds": 2.688,
+          "alert_frame_processing_ms": 21.86,
+          "max_alert_level": 1,
+          "alert_levels_timeline": [
+            {
+              "level": 1,
+              "t": 73.6667,
+              "latency_simulated_seconds": 2.667
+            }
+          ],
+          "reached_expected_level": true,
+          "events": [
+            {
+              "event_type": "drinking",
+              "level": 1,
+              "confidence": 0.8546,
+              "started_t": 71.6667,
+              "emitted_t": 73.6667,
+              "duration_seconds": 2.0
+            }
+          ]
+        },
+        {
+          "name": "reaching_behind",
+          "event_type": "hands_off_wheel",
+          "event_label": "Rời tay khỏi vô lăng",
+          "start_seconds": 80.0,
+          "end_seconds": 87.0,
+          "behavior_duration_seconds": 7.0,
+          "expected_max_level": 3,
+          "design_first_level": 2,
+          "design_minimum_latency_seconds": 2.0,
+          "design_rule": "hands_off_seconds_level2 (không có mức 1)",
+          "detected": true,
+          "first_alert_level": 2,
+          "first_alert_t": 82.5333,
+          "latency_simulated_seconds": 2.533,
+          "latency_over_design_seconds": 0.533,
+          "latency_wall_seconds": 2.536,
+          "alert_frame_processing_ms": 1.93,
+          "max_alert_level": 3,
+          "alert_levels_timeline": [
+            {
+              "level": 2,
+              "t": 82.5333,
+              "latency_simulated_seconds": 2.533
+            },
+            {
+              "level": 3,
+              "t": 85.5333,
+              "latency_simulated_seconds": 5.533
+            }
+          ],
+          "reached_expected_level": true,
+          "events": [
+            {
+              "event_type": "hands_off_wheel",
+              "level": 3,
+              "confidence": 0.8964,
+              "started_t": 80.5333,
+              "emitted_t": 85.5333,
+              "duration_seconds": 5.0
+            }
+          ]
+        },
+        {
+          "name": "smoking",
+          "event_type": "smoking",
+          "event_label": "Hút thuốc",
+          "start_seconds": 91.0,
+          "end_seconds": 96.0,
+          "behavior_duration_seconds": 5.0,
+          "expected_max_level": 1,
+          "design_first_level": 1,
+          "design_minimum_latency_seconds": 2.0,
+          "design_rule": "smoking_seconds_level1",
+          "detected": true,
+          "first_alert_level": 1,
+          "first_alert_t": 96.1333,
+          "latency_simulated_seconds": 5.133,
+          "latency_over_design_seconds": 3.133,
+          "latency_wall_seconds": 5.288,
+          "alert_frame_processing_ms": 6.58,
+          "max_alert_level": 1,
+          "alert_levels_timeline": [
+            {
+              "level": 1,
+              "t": 96.1333,
+              "latency_simulated_seconds": 5.133
+            }
+          ],
+          "reached_expected_level": true,
+          "events": [
+            {
+              "event_type": "smoking",
+              "level": 1,
+              "confidence": 0.8193,
+              "started_t": 94.1333,
+              "emitted_t": 96.1333,
+              "duration_seconds": 2.0
+            }
+          ]
+        }
+      ],
+      "unexpected_alerts": [
+        {
+          "event_type": "smoking",
+          "level": 1,
+          "t": 23.7333,
+          "frame": 356,
+          "wall_seconds": 23.7849,
+          "frame_processing_ms": 6.31,
+          "segment": "yawn_gap_1"
+        },
+        {
+          "event_type": "drowsiness",
+          "level": 1,
+          "t": 30.0,
+          "frame": 450,
+          "wall_seconds": 30.0569,
+          "frame_processing_ms": 30.33,
+          "segment": "yawn_gap_2"
+        },
+        {
+          "event_type": "drowsiness",
+          "level": 2,
+          "t": 35.2,
+          "frame": 528,
+          "wall_seconds": 35.339,
+          "frame_processing_ms": 99.27,
+          "segment": "yawn_gap_3"
+        },
+        {
+          "event_type": "hands_off_wheel",
+          "level": 2,
+          "t": 41.4667,
+          "frame": 622,
+          "wall_seconds": 41.4733,
+          "frame_processing_ms": 6.31,
+          "segment": "yawn_gap_4"
+        },
+        {
+          "event_type": "smoking",
+          "level": 1,
+          "t": 48.2,
+          "frame": 723,
+          "wall_seconds": 48.3892,
+          "frame_processing_ms": 147.88,
+          "segment": "head_turned"
+        },
+        {
+          "event_type": "hands_off_wheel",
+          "level": 2,
+          "t": 49.2,
+          "frame": 738,
+          "wall_seconds": 49.2671,
+          "frame_processing_ms": 29.67,
+          "segment": "head_turned"
+        },
+        {
+          "event_type": "drowsiness",
+          "level": 1,
+          "t": 60.2667,
+          "frame": 904,
+          "wall_seconds": 60.3057,
+          "frame_processing_ms": 38.3,
+          "segment": "behavior_safe_1"
+        },
+        {
+          "event_type": "smoking",
+          "level": 1,
+          "t": 62.2667,
+          "frame": 934,
+          "wall_seconds": 62.3304,
+          "frame_processing_ms": 6.52,
+          "segment": "phone_usage"
+        },
+        {
+          "event_type": "no_face",
+          "level": 1,
+          "t": 66.0,
+          "frame": 990,
+          "wall_seconds": 66.0066,
+          "frame_processing_ms": 6.04,
+          "segment": "phone_usage"
+        },
+        {
+          "event_type": "drowsiness",
+          "level": 1,
+          "t": 66.8667,
+          "frame": 1003,
+          "wall_seconds": 66.883,
+          "frame_processing_ms": 15.92,
+          "segment": "phone_usage"
+        },
+        {
+          "event_type": "no_face",
+          "level": 2,
+          "t": 71.0,
+          "frame": 1065,
+          "wall_seconds": 71.0094,
+          "frame_processing_ms": 8.62,
+          "segment": "drinking"
+        },
+        {
+          "event_type": "drowsiness",
+          "level": 1,
+          "t": 73.6667,
+          "frame": 1105,
+          "wall_seconds": 73.689,
+          "frame_processing_ms": 21.86,
+          "segment": "drinking"
+        },
+        {
+          "event_type": "drowsiness",
+          "level": 1,
+          "t": 88.0667,
+          "frame": 1321,
+          "wall_seconds": 88.0901,
+          "frame_processing_ms": 22.53,
+          "segment": "behavior_safe_4"
+        },
+        {
+          "event_type": "drowsiness",
+          "level": 1,
+          "t": 91.0,
+          "frame": 1365,
+          "wall_seconds": 91.0259,
+          "frame_processing_ms": 25.61,
+          "segment": "smoking"
+        },
+        {
+          "event_type": "drowsiness",
+          "level": 2,
+          "t": 95.3333,
+          "frame": 1430,
+          "wall_seconds": 95.34,
+          "frame_processing_ms": 6.2,
+          "segment": "smoking"
+        }
+      ],
+      "unexpected_events": [
+        {
+          "event_type": "smoking",
+          "level": 1,
+          "confidence": 0.7524,
+          "started_t": 21.7333,
+          "emitted_t": 23.7333,
+          "duration_seconds": 2.0,
+          "segment": "yawn_1"
+        },
+        {
+          "event_type": "hands_off_wheel",
+          "level": 2,
+          "confidence": 0.7855,
+          "started_t": 39.4667,
+          "emitted_t": 42.4,
+          "duration_seconds": 2.2,
+          "segment": "yawn_4"
+        },
+        {
+          "event_type": "smoking",
+          "level": 1,
+          "confidence": 0.7117,
+          "started_t": 45.6667,
+          "emitted_t": 48.2,
+          "duration_seconds": 2.533,
+          "segment": "head_turned"
+        },
+        {
+          "event_type": "drowsiness",
+          "level": 2,
+          "confidence": 0.6894,
+          "started_t": 30.0,
+          "emitted_t": 56.6667,
+          "duration_seconds": 25.933,
+          "segment": "yawn_gap_2"
+        },
+        {
+          "event_type": "smoking",
+          "level": 1,
+          "confidence": 0.7371,
+          "started_t": 60.2667,
+          "emitted_t": 62.2667,
+          "duration_seconds": 2.0,
+          "segment": "behavior_safe_1"
+        },
+        {
+          "event_type": "drowsiness",
+          "level": 1,
+          "confidence": 0.6994,
+          "started_t": 66.8667,
+          "emitted_t": 67.6667,
+          "duration_seconds": 0.067,
+          "segment": "phone_usage"
+        },
+        {
+          "event_type": "no_face",
+          "level": 2,
+          "confidence": 1.0,
+          "started_t": 61.0,
+          "emitted_t": 71.0,
+          "duration_seconds": 10.0,
+          "segment": "phone_usage"
+        },
+        {
+          "event_type": "drowsiness",
+          "level": 1,
+          "confidence": 0.5779,
+          "started_t": 88.0667,
+          "emitted_t": 89.8,
+          "duration_seconds": 1.0,
+          "segment": "behavior_safe_4"
+        },
+        {
+          "event_type": "drowsiness",
+          "level": 2,
+          "confidence": 0.6232,
+          "started_t": 91.0,
+          "emitted_t": 101.9333,
+          "duration_seconds": 10.933,
+          "segment": "smoking"
+        }
+      ],
+      "segments": [
+        {
+          "segment": "normal_face_calibration",
+          "start_seconds": 0.0,
+          "end_seconds": 10.0,
+          "expected_event": null,
+          "face_detection_rate": 0.973,
+          "mean_smoothed_probability": {
+            "eye_closed": 0.055,
+            "yawn": 0.039,
+            "phone_usage": 0.185,
+            "drinking": 0.027,
+            "hands_off_wheel": 0.545,
+            "smoking": 0.189
+          },
+          "condition_active_ratio": {
+            "eye_closed": 0.0,
+            "yawn_open": 0.0,
+            "head_turned": 0.0,
+            "no_face": 0.027,
+            "phone_usage": 0.0,
+            "drinking": 0.0,
+            "hands_off_wheel": 0.267,
+            "smoking": 0.033
+          },
+          "yaw_median": 0.58,
+          "pitch_median": 6.39
+        },
+        {
+          "segment": "eyes_closed",
+          "start_seconds": 10.0,
+          "end_seconds": 15.0,
+          "expected_event": "drowsiness",
+          "face_detection_rate": 0.987,
+          "mean_smoothed_probability": {
+            "eye_closed": 0.875,
+            "yawn": 0.025,
+            "phone_usage": 0.21,
+            "drinking": 0.034,
+            "hands_off_wheel": 0.504,
+            "smoking": 0.397
+          },
+          "condition_active_ratio": {
+            "eye_closed": 0.893,
+            "yawn_open": 0.0,
+            "head_turned": 0.0,
+            "no_face": 0.013,
+            "phone_usage": 0.0,
+            "drinking": 0.0,
+            "hands_off_wheel": 0.067,
+            "smoking": 0.32
+          },
+          "yaw_median": 1.03,
+          "pitch_median": -1.33
+        },
+        {
+          "segment": "normal_face_after_eyes",
+          "start_seconds": 15.0,
+          "end_seconds": 21.0,
+          "expected_event": null,
+          "face_detection_rate": 0.989,
+          "mean_smoothed_probability": {
+            "eye_closed": 0.326,
+            "yawn": 0.027,
+            "phone_usage": 0.176,
+            "drinking": 0.033,
+            "hands_off_wheel": 0.473,
+            "smoking": 0.128
+          },
+          "condition_active_ratio": {
+            "eye_closed": 0.233,
+            "yawn_open": 0.0,
+            "head_turned": 0.0,
+            "no_face": 0.011,
+            "phone_usage": 0.0,
+            "drinking": 0.0,
+            "hands_off_wheel": 0.2,
+            "smoking": 0.044
+          },
+          "yaw_median": 0.26,
+          "pitch_median": 6.45
+        },
+        {
+          "segment": "yawn_1",
+          "start_seconds": 21.0,
+          "end_seconds": 23.0,
+          "expected_event": "yawning",
+          "face_detection_rate": 1.0,
+          "mean_smoothed_probability": {
+            "eye_closed": 0.092,
+            "yawn": 0.706,
+            "phone_usage": 0.155,
+            "drinking": 0.026,
+            "hands_off_wheel": 0.584,
+            "smoking": 0.606
+          },
+          "condition_active_ratio": {
+            "eye_closed": 0.0,
+            "yawn_open": 0.667,
+            "head_turned": 0.0,
+            "no_face": 0.0,
+            "phone_usage": 0.0,
+            "drinking": 0.0,
+            "hands_off_wheel": 0.333,
+            "smoking": 0.633
+          },
+          "yaw_median": -3.08,
+          "pitch_median": -3.72
+        },
+        {
+          "segment": "yawn_gap_1",
+          "start_seconds": 23.0,
+          "end_seconds": 27.0,
+          "expected_event": null,
+          "face_detection_rate": 0.983,
+          "mean_smoothed_probability": {
+            "eye_closed": 0.062,
+            "yawn": 0.146,
+            "phone_usage": 0.175,
+            "drinking": 0.024,
+            "hands_off_wheel": 0.534,
+            "smoking": 0.352
+          },
+          "condition_active_ratio": {
+            "eye_closed": 0.0,
+            "yawn_open": 0.1,
+            "head_turned": 0.0,
+            "no_face": 0.017,
+            "phone_usage": 0.0,
+            "drinking": 0.0,
+            "hands_off_wheel": 0.417,
+            "smoking": 0.283
+          },
+          "yaw_median": -0.3,
+          "pitch_median": 8.37
+        },
+        {
+          "segment": "yawn_2",
+          "start_seconds": 27.0,
+          "end_seconds": 29.0,
+          "expected_event": "yawning",
+          "face_detection_rate": 1.0,
+          "mean_smoothed_probability": {
+            "eye_closed": 0.31,
+            "yawn": 0.713,
+            "phone_usage": 0.149,
+            "drinking": 0.034,
+            "hands_off_wheel": 0.242,
+            "smoking": 0.433
+          },
+          "condition_active_ratio": {
+            "eye_closed": 0.0,
+            "yawn_open": 0.667,
+            "head_turned": 0.0,
+            "no_face": 0.0,
+            "phone_usage": 0.0,
+            "drinking": 0.0,
+            "hands_off_wheel": 0.0,
+            "smoking": 0.167
+          },
+          "yaw_median": 11.18,
+          "pitch_median": -5.64
+        },
+        {
+          "segment": "yawn_gap_2",
+          "start_seconds": 29.0,
+          "end_seconds": 33.0,
+          "expected_event": null,
+          "face_detection_rate": 1.0,
+          "mean_smoothed_probability": {
+            "eye_closed": 0.113,
+            "yawn": 0.164,
+            "phone_usage": 0.185,
+            "drinking": 0.029,
+            "hands_off_wheel": 0.479,
+            "smoking": 0.206
+          },
+          "condition_active_ratio": {
+            "eye_closed": 0.0,
+            "yawn_open": 0.117,
+            "head_turned": 0.0,
+            "no_face": 0.0,
+            "phone_usage": 0.0,
+            "drinking": 0.0,
+            "hands_off_wheel": 0.217,
+            "smoking": 0.0
+          },
+          "yaw_median": 0.48,
+          "pitch_median": 6.36
+        },
+        {
+          "segment": "yawn_3",
+          "start_seconds": 33.0,
+          "end_seconds": 35.0,
+          "expected_event": "yawning",
+          "face_detection_rate": 0.967,
+          "mean_smoothed_probability": {
+            "eye_closed": 0.594,
+            "yawn": 0.749,
+            "phone_usage": 0.252,
+            "drinking": 0.029,
+            "hands_off_wheel": 0.432,
+            "smoking": 0.248
+          },
+          "condition_active_ratio": {
+            "eye_closed": 0.667,
+            "yawn_open": 0.667,
+            "head_turned": 0.0,
+            "no_face": 0.033,
+            "phone_usage": 0.0,
+            "drinking": 0.0,
+            "hands_off_wheel": 0.0,
+            "smoking": 0.0
+          },
+          "yaw_median": -4.32,
+          "pitch_median": -7.46
+        },
+        {
+          "segment": "yawn_gap_3",
+          "start_seconds": 35.0,
+          "end_seconds": 39.0,
+          "expected_event": null,
+          "face_detection_rate": 0.967,
+          "mean_smoothed_probability": {
+            "eye_closed": 0.127,
+            "yawn": 0.14,
+            "phone_usage": 0.231,
+            "drinking": 0.036,
+            "hands_off_wheel": 0.488,
+            "smoking": 0.103
+          },
+          "condition_active_ratio": {
+            "eye_closed": 0.067,
+            "yawn_open": 0.083,
+            "head_turned": 0.0,
+            "no_face": 0.033,
+            "phone_usage": 0.0,
+            "drinking": 0.0,
+            "hands_off_wheel": 0.0,
+            "smoking": 0.0
+          },
+          "yaw_median": -1.59,
+          "pitch_median": 6.02
+        },
+        {
+          "segment": "yawn_4",
+          "start_seconds": 39.0,
+          "end_seconds": 41.0,
+          "expected_event": "yawning",
+          "face_detection_rate": 0.967,
+          "mean_smoothed_probability": {
+            "eye_closed": 0.064,
+            "yawn": 0.743,
+            "phone_usage": 0.103,
+            "drinking": 0.024,
+            "hands_off_wheel": 0.734,
+            "smoking": 0.241
+          },
+          "condition_active_ratio": {
+            "eye_closed": 0.0,
+            "yawn_open": 0.667,
+            "head_turned": 0.0,
+            "no_face": 0.033,
+            "phone_usage": 0.0,
+            "drinking": 0.0,
+            "hands_off_wheel": 0.767,
+            "smoking": 0.0
+          },
+          "yaw_median": -5.28,
+          "pitch_median": -7.13
+        },
+        {
+          "segment": "yawn_gap_4",
+          "start_seconds": 41.0,
+          "end_seconds": 45.0,
+          "expected_event": null,
+          "face_detection_rate": 0.95,
+          "mean_smoothed_probability": {
+            "eye_closed": 0.057,
+            "yawn": 0.143,
+            "phone_usage": 0.177,
+            "drinking": 0.035,
+            "hands_off_wheel": 0.491,
+            "smoking": 0.207
+          },
+          "condition_active_ratio": {
+            "eye_closed": 0.0,
+            "yawn_open": 0.083,
+            "head_turned": 0.0,
+            "no_face": 0.05,
+            "phone_usage": 0.0,
+            "drinking": 0.0,
+            "hands_off_wheel": 0.183,
+            "smoking": 0.0
+          },
+          "yaw_median": -0.43,
+          "pitch_median": 5.25
+        },
+        {
+          "segment": "head_turned",
+          "start_seconds": 45.0,
+          "end_seconds": 52.0,
+          "expected_event": "head_turned",
+          "face_detection_rate": 0.943,
+          "mean_smoothed_probability": {
+            "eye_closed": 0.328,
+            "yawn": 0.03,
+            "phone_usage": 0.229,
+            "drinking": 0.033,
+            "hands_off_wheel": 0.538,
+            "smoking": 0.67
+          },
+          "condition_active_ratio": {
+            "eye_closed": 0.171,
+            "yawn_open": 0.0,
+            "head_turned": 0.943,
+            "no_face": 0.057,
+            "phone_usage": 0.0,
+            "drinking": 0.0,
+            "hands_off_wheel": 0.457,
+            "smoking": 0.752
+          },
+          "yaw_median": 39.17,
+          "pitch_median": -3.22
+        },
+        {
+          "segment": "normal_face_before_behavior",
+          "start_seconds": 52.0,
+          "end_seconds": 56.0,
+          "expected_event": null,
+          "face_detection_rate": 0.983,
+          "mean_smoothed_probability": {
+            "eye_closed": 0.185,
+            "yawn": 0.027,
+            "phone_usage": 0.175,
+            "drinking": 0.026,
+            "hands_off_wheel": 0.602,
+            "smoking": 0.385
+          },
+          "condition_active_ratio": {
+            "eye_closed": 0.0,
+            "yawn_open": 0.0,
+            "head_turned": 0.0,
+            "no_face": 0.017,
+            "phone_usage": 0.0,
+            "drinking": 0.0,
+            "hands_off_wheel": 0.233,
+            "smoking": 0.233
+          },
+          "yaw_median": -0.15,
+          "pitch_median": 6.34
+        },
+        {
+          "segment": "behavior_safe_1",
+          "start_seconds": 56.0,
+          "end_seconds": 61.0,
+          "expected_event": null,
+          "face_detection_rate": 0.147,
+          "mean_smoothed_probability": {
+            "eye_closed": 0.668,
+            "yawn": 0.026,
+            "phone_usage": 0.086,
+            "drinking": 0.021,
+            "hands_off_wheel": 0.218,
+            "smoking": 0.77
+          },
+          "condition_active_ratio": {
+            "eye_closed": 0.147,
+            "yawn_open": 0.0,
+            "head_turned": 0.147,
+            "no_face": 0.853,
+            "phone_usage": 0.0,
+            "drinking": 0.0,
+            "hands_off_wheel": 0.08,
+            "smoking": 0.147
+          },
+          "yaw_median": -54.57,
+          "pitch_median": -24.32
+        },
+        {
+          "segment": "phone_usage",
+          "start_seconds": 61.0,
+          "end_seconds": 67.0,
+          "expected_event": "phone_usage",
+          "face_detection_rate": 0.189,
+          "mean_smoothed_probability": {
+            "eye_closed": 0.569,
+            "yawn": 0.077,
+            "phone_usage": 0.823,
+            "drinking": 0.015,
+            "hands_off_wheel": 0.062,
+            "smoking": 0.701
+          },
+          "condition_active_ratio": {
+            "eye_closed": 0.133,
+            "yawn_open": 0.0,
+            "head_turned": 0.111,
+            "no_face": 0.811,
+            "phone_usage": 0.856,
+            "drinking": 0.0,
+            "hands_off_wheel": 0.0,
+            "smoking": 0.189
+          },
+          "yaw_median": -49.26,
+          "pitch_median": -13.42
+        },
+        {
+          "segment": "behavior_safe_2",
+          "start_seconds": 67.0,
+          "end_seconds": 71.0,
+          "expected_event": null,
+          "face_detection_rate": 0.0,
+          "mean_smoothed_probability": {
+            "eye_closed": null,
+            "yawn": null,
+            "phone_usage": 0.172,
+            "drinking": 0.017,
+            "hands_off_wheel": 0.182,
+            "smoking": null
+          },
+          "condition_active_ratio": {
+            "eye_closed": 0.0,
+            "yawn_open": 0.0,
+            "head_turned": 0.0,
+            "no_face": 1.0,
+            "phone_usage": 0.1,
+            "drinking": 0.0,
+            "hands_off_wheel": 0.0,
+            "smoking": 0.0
+          },
+          "yaw_median": null,
+          "pitch_median": null
+        },
+        {
+          "segment": "drinking",
+          "start_seconds": 71.0,
+          "end_seconds": 76.0,
+          "expected_event": "drinking",
+          "face_detection_rate": 0.107,
+          "mean_smoothed_probability": {
+            "eye_closed": 0.052,
+            "yawn": 0.045,
+            "phone_usage": 0.057,
+            "drinking": 0.796,
+            "hands_off_wheel": 0.048,
+            "smoking": 0.828
+          },
+          "condition_active_ratio": {
+            "eye_closed": 0.0,
+            "yawn_open": 0.0,
+            "head_turned": 0.107,
+            "no_face": 0.893,
+            "phone_usage": 0.0,
+            "drinking": 0.867,
+            "hands_off_wheel": 0.0,
+            "smoking": 0.107
+          },
+          "yaw_median": -35.92,
+          "pitch_median": -4.0
+        },
+        {
+          "segment": "behavior_safe_3",
+          "start_seconds": 76.0,
+          "end_seconds": 80.0,
+          "expected_event": null,
+          "face_detection_rate": 0.133,
+          "mean_smoothed_probability": {
+            "eye_closed": 0.351,
+            "yawn": 0.029,
+            "phone_usage": 0.092,
+            "drinking": 0.127,
+            "hands_off_wheel": 0.183,
+            "smoking": 0.642
+          },
+          "condition_active_ratio": {
+            "eye_closed": 0.0,
+            "yawn_open": 0.0,
+            "head_turned": 0.117,
+            "no_face": 0.867,
+            "phone_usage": 0.0,
+            "drinking": 0.083,
+            "hands_off_wheel": 0.0,
+            "smoking": 0.083
+          },
+          "yaw_median": -30.09,
+          "pitch_median": -12.29
+        },
+        {
+          "segment": "reaching_behind",
+          "start_seconds": 80.0,
+          "end_seconds": 87.0,
+          "expected_event": "hands_off_wheel",
+          "face_detection_rate": 0.076,
+          "mean_smoothed_probability": {
+            "eye_closed": 0.481,
+            "yawn": 0.027,
+            "phone_usage": 0.055,
+            "drinking": 0.014,
+            "hands_off_wheel": 0.867,
+            "smoking": 0.761
+          },
+          "condition_active_ratio": {
+            "eye_closed": 0.029,
+            "yawn_open": 0.0,
+            "head_turned": 0.076,
+            "no_face": 0.924,
+            "phone_usage": 0.0,
+            "drinking": 0.0,
+            "hands_off_wheel": 0.924,
+            "smoking": 0.076
+          },
+          "yaw_median": -8.33,
+          "pitch_median": 36.42
+        },
+        {
+          "segment": "behavior_safe_4",
+          "start_seconds": 87.0,
+          "end_seconds": 91.0,
+          "expected_event": null,
+          "face_detection_rate": 0.267,
+          "mean_smoothed_probability": {
+            "eye_closed": 0.578,
+            "yawn": 0.033,
+            "phone_usage": 0.055,
+            "drinking": 0.017,
+            "hands_off_wheel": 0.285,
+            "smoking": 0.785
+          },
+          "condition_active_ratio": {
+            "eye_closed": 0.267,
+            "yawn_open": 0.0,
+            "head_turned": 0.267,
+            "no_face": 0.733,
+            "phone_usage": 0.0,
+            "drinking": 0.0,
+            "hands_off_wheel": 0.083,
+            "smoking": 0.267
+          },
+          "yaw_median": -48.39,
+          "pitch_median": -18.74
+        },
+        {
+          "segment": "smoking",
+          "start_seconds": 91.0,
+          "end_seconds": 96.0,
+          "expected_event": "smoking",
+          "face_detection_rate": 0.947,
+          "mean_smoothed_probability": {
+            "eye_closed": 0.537,
+            "yawn": 0.049,
+            "phone_usage": 0.232,
+            "drinking": 0.057,
+            "hands_off_wheel": 0.464,
+            "smoking": 0.473
+          },
+          "condition_active_ratio": {
+            "eye_closed": 0.533,
+            "yawn_open": 0.0,
+            "head_turned": 0.32,
+            "no_face": 0.053,
+            "phone_usage": 0.0,
+            "drinking": 0.0,
+            "hands_off_wheel": 0.227,
+            "smoking": 0.36
+          },
+          "yaw_median": -7.3,
+          "pitch_median": -5.88
+        },
+        {
+          "segment": "normal_face_end",
+          "start_seconds": 96.0,
+          "end_seconds": 102.0,
+          "expected_event": null,
+          "face_detection_rate": 0.967,
+          "mean_smoothed_probability": {
+            "eye_closed": 0.182,
+            "yawn": 0.035,
+            "phone_usage": 0.231,
+            "drinking": 0.034,
+            "hands_off_wheel": 0.415,
+            "smoking": 0.286
+          },
+          "condition_active_ratio": {
+            "eye_closed": 0.033,
+            "yawn_open": 0.0,
+            "head_turned": 0.0,
+            "no_face": 0.033,
+            "phone_usage": 0.0,
+            "drinking": 0.0,
+            "hands_off_wheel": 0.156,
+            "smoking": 0.056
+          },
+          "yaw_median": 0.08,
+          "pitch_median": 8.04
+        }
+      ]
+    }
+  }
+}
