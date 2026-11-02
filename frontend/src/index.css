@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+  --color-asphalt: #16202A;
+  --color-ink: #1F2A36;
+  --color-slate: #5B6875;
+  --color-line: #D8DEE5;
+  --color-mist: #EEF1F4;
+  --color-paper: #FFFFFF;
+  --color-signal: #1D5FA8;
+  --color-signal-soft: #E4EDF7;
+  --color-safe: #2E7D4F;
+  --color-safe-soft: #E3F1E8;
+  --color-amber: #B7791F;
+  --color-amber-soft: #FBF1DC;
+  --color-orange: #C4551A;
+  --color-orange-soft: #FBE8DC;
+  --color-red: #B42318;
+  --color-red-soft: #FBE5E3;
+  --color-offline: #8A94A0;
+  --color-white: #FFFFFF;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --font-sans: "Be Vietnam Pro", system-ui, sans-serif;
+  --shadow-float: 0 8px 24px rgba(22, 32, 42, 0.14);
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-mist);
+  color: var(--color-ink);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 2px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.group-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-slate);
+}
+
+.recharts-wrapper *:focus {
+  outline: none;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.toast-enter {
+  animation: toast-in 200ms ease-out;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.live-dot {
+  animation: pulse-dot 1.6s ease-in-out infinite;
+}
