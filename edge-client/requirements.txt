@@ -1,0 +1,11 @@
+numpy==1.26.4
+opencv-python>=4.9
+mediapipe==0.10.21
+protobuf==4.25.9
+onnxruntime>=1.17
+requests>=2.31
+python-dotenv>=1.0
+pillow>=10.0
+pytest>=7.4
+torch>=2.1
+onnx>=1.15

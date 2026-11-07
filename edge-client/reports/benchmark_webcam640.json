@@ -1,0 +1,225 @@
+{
+  "created_at": "2026-09-15T08:23:10",
+  "source": "0",
+  "models_dir": "C:\\Users\\Admin\\Music\\2026\\NgocDung\\ai-model\\models",
+  "max_frames": 300,
+  "warmup": 15,
+  "environment": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "cpu_count": 20,
+    "python": "3.12.0",
+    "onnxruntime": "1.24.4",
+    "opencv": "4.13.0",
+    "mediapipe": "0.10.21",
+    "edge_client": "1.0.0"
+  },
+  "results": {
+    "fp32": {
+      "precision_requested": "fp32",
+      "geometry_only": false,
+      "model_version": "1.0.0/2.0.0",
+      "models": [
+        {
+          "name": "dms_objects",
+          "version": "1.0.0",
+          "precision_used": "fp32",
+          "file": "dms_objects_fp32.onnx",
+          "input_crop": "full_frame",
+          "run_every_n_frames": 4,
+          "runs": 79
+        },
+        {
+          "name": "eye_state",
+          "version": "2.0.0",
+          "precision_used": "fp32",
+          "file": "eye_state_fp32.onnx",
+          "input_crop": "eye",
+          "run_every_n_frames": 1,
+          "runs": 308
+        },
+        {
+          "name": "yawn",
+          "version": "2.0.0",
+          "precision_used": "fp32",
+          "file": "yawn_fp32.onnx",
+          "input_crop": "mouth",
+          "run_every_n_frames": 2,
+          "runs": 156
+        }
+      ],
+      "warnings": [],
+      "frames_measured": 300,
+      "face_detection_rate": 0.9933,
+      "elapsed_seconds": 24.164,
+      "fps_mean": 12.42,
+      "stages_ms": {
+        "read_ms": {
+          "mean": 5.918,
+          "p50": 0.109,
+          "p95": 33.191
+        },
+        "resize_ms": {
+          "mean": 0.005,
+          "p50": 0.003,
+          "p95": 0.006
+        },
+        "landmark_ms": {
+          "mean": 4.726,
+          "p50": 3.942,
+          "p95": 5.796
+        },
+        "features_ms": {
+          "mean": 0.1,
+          "p50": 0.097,
+          "p95": 0.115
+        },
+        "preprocess_ms": {
+          "mean": 3.365,
+          "p50": 0.253,
+          "p95": 15.853
+        },
+        "inference_ms": {
+          "mean": 66.144,
+          "p50": 28.848,
+          "p95": 240.027
+        },
+        "models_ms": {
+          "mean": 69.728,
+          "p50": 29.391,
+          "p95": 255.875
+        },
+        "analyzer_ms": {
+          "mean": 0.077,
+          "p50": 0.074,
+          "p95": 0.087
+        },
+        "total_ms": {
+          "mean": 80.554,
+          "p50": 36.095,
+          "p95": 268.293
+        }
+      },
+      "per_model_ms": {
+        "dms_objects": {
+          "mean": 46.465,
+          "p50": 0.0,
+          "p95": 221.97
+        },
+        "eye_state": {
+          "mean": 20.508,
+          "p50": 18.758,
+          "p95": 58.827
+        },
+        "yawn": {
+          "mean": 2.537,
+          "p50": 0.29,
+          "p95": 19.025
+        }
+      }
+    },
+    "int8": {
+      "precision_requested": "int8",
+      "geometry_only": false,
+      "model_version": "1.0.0/2.0.0",
+      "models": [
+        {
+          "name": "dms_objects",
+          "version": "1.0.0",
+          "precision_used": "int8",
+          "file": "dms_objects_int8.onnx",
+          "input_crop": "full_frame",
+          "run_every_n_frames": 4,
+          "runs": 79
+        },
+        {
+          "name": "eye_state",
+          "version": "2.0.0",
+          "precision_used": "int8",
+          "file": "eye_state_int8.onnx",
+          "input_crop": "eye",
+          "run_every_n_frames": 1,
+          "runs": 315
+        },
+        {
+          "name": "yawn",
+          "version": "2.0.0",
+          "precision_used": "int8",
+          "file": "yawn_int8.onnx",
+          "input_crop": "mouth",
+          "run_every_n_frames": 2,
+          "runs": 158
+        }
+      ],
+      "warnings": [],
+      "frames_measured": 300,
+      "face_detection_rate": 1.0,
+      "elapsed_seconds": 17.868,
+      "fps_mean": 16.79,
+      "stages_ms": {
+        "read_ms": {
+          "mean": 12.702,
+          "p50": 7.969,
+          "p95": 39.697
+        },
+        "resize_ms": {
+          "mean": 0.004,
+          "p50": 0.004,
+          "p95": 0.006
+        },
+        "landmark_ms": {
+          "mean": 4.631,
+          "p50": 3.916,
+          "p95": 5.677
+        },
+        "features_ms": {
+          "mean": 0.101,
+          "p50": 0.098,
+          "p95": 0.117
+        },
+        "preprocess_ms": {
+          "mean": 3.244,
+          "p50": 0.227,
+          "p95": 8.803
+        },
+        "inference_ms": {
+          "mean": 38.593,
+          "p50": 2.881,
+          "p95": 160.963
+        },
+        "models_ms": {
+          "mean": 42.094,
+          "p50": 3.149,
+          "p95": 177.05
+        },
+        "analyzer_ms": {
+          "mean": 0.135,
+          "p50": 0.071,
+          "p95": 0.085
+        },
+        "total_ms": {
+          "mean": 59.668,
+          "p50": 31.387,
+          "p95": 210.812
+        }
+      },
+      "per_model_ms": {
+        "dms_objects": {
+          "mean": 33.058,
+          "p50": 0.0,
+          "p95": 163.266
+        },
+        "eye_state": {
+          "mean": 7.199,
+          "p50": 2.725,
+          "p95": 32.702
+        },
+        "yawn": {
+          "mean": 1.581,
+          "p50": 0.207,
+          "p95": 3.027
+        }
+      }
+    }
+  }
+}

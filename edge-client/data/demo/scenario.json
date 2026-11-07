@@ -1,0 +1,1479 @@
+{
+  "created_at": "2026-09-14T19:24:28",
+  "video": "edge-client/data/demo/scenario.mp4",
+  "fps": 15,
+  "width": 640,
+  "height": 480,
+  "total_frames": 1530,
+  "readable_frames": 1530,
+  "duration_seconds": 102.0,
+  "seed": 42,
+  "time_base": "Giây mô phỏng = chỉ số khung / 15 (edge client dùng đúng quy ước này với nguồn video)",
+  "limitations": [
+    "Video ghép từ ảnh tĩnh của nhiều nguồn khác nhau, không phải video lái xe thật: mỗi ảnh được lặp lại để đủ thời lượng, danh tính người thay đổi giữa các ảnh.",
+    "Ảnh khuôn mặt (MichalMlodawski/closed-open-eyes, c3rl/yawning-people) là ảnh sinh bằng AI chụp chính diện cận mặt; ảnh hành vi State Farm chụp từ camera đặt bên hông xe, góc nhìn và kích thước khuôn mặt khác hẳn.",
+    "Ảnh khuôn mặt và State Farm được đặt vào khung 640×480; ảnh vuông 512×512 được thu nhỏ còn 480×480 và thêm viền tối hai bên.",
+    "Mô hình hành vi (full_frame) vẫn chạy trên các đoạn cận mặt và mô hình khuôn mặt chạy trên ảnh State Farm khi Face Mesh tìm thấy mặt — đây là các tổ hợp không có trong dữ liệu huấn luyện.",
+    "Ảnh quay mặt, ảnh nhắm mắt và ảnh ngáp được lọc thêm theo EAR/MAR/yaw/pitch đo ở chế độ ảnh tĩnh (static_image_mode=True) trong manifest; Face Mesh chế độ video trong edge client có thể cho giá trị khác đôi chút.",
+    "Ảnh mặt ưu tiên lấy từ ai-model/data/demo; khi bộ demo không đủ ảnh thỏa điều kiện (đặc biệt ảnh quay mặt ≥ 38°) thì bổ sung ảnh khác cùng tập test trong manifest, không dùng ảnh train/val.",
+    "Không có đoạn 'không thấy mặt' riêng; các đoạn State Farm có thể làm Face Mesh mất mặt nên sự kiện no_face trong khối hành vi là hệ quả của góc camera, không phải hành vi trong kịch bản."
+  ],
+  "design_minimum_latency": {
+    "drowsiness": {
+      "level": 2,
+      "seconds": 1.5,
+      "rule": "eye_closed_seconds_level2 (nhắm mắt liên tục)"
+    },
+    "yawning": {
+      "level": 1,
+      "seconds": 3.0999999999999996,
+      "rule": "yawn_count_level1 × yawn_min_seconds + episode_gap_tolerance_seconds (lần ngáp chỉ được đếm khi đợt há miệng kết thúc); thực tế tính từ đầu chuỗi phụ thuộc khoảng cách giữa hai lần ngáp"
+    },
+    "head_turned": {
+      "level": 1,
+      "seconds": 2.0,
+      "rule": "head_turn_seconds_level1"
+    },
+    "phone_usage": {
+      "level": 2,
+      "seconds": 1.5,
+      "rule": "phone_seconds_level2 (không có mức 1)"
+    },
+    "drinking": {
+      "level": 1,
+      "seconds": 2.0,
+      "rule": "drinking_seconds_level1"
+    },
+    "hands_off_wheel": {
+      "level": 2,
+      "seconds": 2.0,
+      "rule": "hands_off_seconds_level2 (không có mức 1)"
+    },
+    "smoking": {
+      "level": 1,
+      "seconds": 2.0,
+      "rule": "smoking_seconds_level1"
+    },
+    "no_face": {
+      "level": 1,
+      "seconds": 5.0,
+      "rule": "no_face_seconds_level1"
+    }
+  },
+  "behaviors": [
+    {
+      "name": "eyes_closed",
+      "event_type": "drowsiness",
+      "event_label": "Buồn ngủ",
+      "start_seconds": 10.0,
+      "end_seconds": 15.0,
+      "expected_max_level": 3
+    },
+    {
+      "name": "yawning_series",
+      "event_type": "yawning",
+      "event_label": "Ngáp nhiều lần",
+      "start_seconds": 21.0,
+      "end_seconds": 41.0,
+      "expected_max_level": 2,
+      "yawns": [
+        {
+          "start_seconds": 21.0,
+          "end_seconds": 23.0
+        },
+        {
+          "start_seconds": 27.0,
+          "end_seconds": 29.0
+        },
+        {
+          "start_seconds": 33.0,
+          "end_seconds": 35.0
+        },
+        {
+          "start_seconds": 39.0,
+          "end_seconds": 41.0
+        }
+      ]
+    },
+    {
+      "name": "head_turned",
+      "event_type": "head_turned",
+      "event_label": "Quay mặt khỏi hướng đường",
+      "start_seconds": 45.0,
+      "end_seconds": 52.0,
+      "expected_max_level": 3
+    },
+    {
+      "name": "phone_usage",
+      "event_type": "phone_usage",
+      "event_label": "Sử dụng điện thoại",
+      "start_seconds": 61.0,
+      "end_seconds": 67.0,
+      "expected_max_level": 3
+    },
+    {
+      "name": "drinking",
+      "event_type": "drinking",
+      "event_label": "Ăn uống khi lái xe",
+      "start_seconds": 71.0,
+      "end_seconds": 76.0,
+      "expected_max_level": 1
+    },
+    {
+      "name": "reaching_behind",
+      "event_type": "hands_off_wheel",
+      "event_label": "Rời tay khỏi vô lăng",
+      "start_seconds": 80.0,
+      "end_seconds": 87.0,
+      "expected_max_level": 3
+    },
+    {
+      "name": "smoking",
+      "event_type": "smoking",
+      "event_label": "Hút thuốc",
+      "start_seconds": 91.0,
+      "end_seconds": 96.0,
+      "expected_max_level": 1
+    }
+  ],
+  "segments": [
+    {
+      "name": "normal_face_calibration",
+      "kind": "face_normal",
+      "start_seconds": 0.0,
+      "end_seconds": 10.0,
+      "start_frame": 0,
+      "end_frame": 150,
+      "hold_seconds": 1.0,
+      "expected_event": null,
+      "expected_level": null,
+      "note": "Mắt mở, miệng khép, nhìn thẳng; 3 giây đầu là hiệu chỉnh tư thế trung tính",
+      "images": [
+        {
+          "path": "edge-client/ai-model/data/raw/yawning_people/images/notyawning/c16bc988-b14a-4496-9f71-80593cf72cc5.png",
+          "uid": "yp_c16bc988-b14a-4496-9f71-80593cf72cc5",
+          "label": "no_yawn",
+          "from_demo": false,
+          "static_yaw": 0.47,
+          "static_pitch": 6.27,
+          "static_ear": 0.412,
+          "static_mar": 0.001
+        },
+        {
+          "path": "edge-client/ai-model/data/raw/closed_open_eyes/images/open_eyes/106979.jpg",
+          "uid": "coe_106979",
+          "label": "open",
+          "from_demo": true,
+          "static_yaw": -1.9,
+          "static_pitch": 7.73,
+          "static_ear": 0.343,
+          "static_mar": 0.017
+        },
+        {
+          "path": "ai-model/data/raw/closed_open_eyes/images/open_eyes/84186.jpg",
+          "uid": "coe_84186",
+          "label": "open",
+          "from_demo": false,
+          "static_yaw": 0.08,
+          "static_pitch": 4.02,
+          "static_ear": 0.303,
+          "static_mar": 0.008
+        },
+        {
+          "path": "ai-model/data/raw/closed_open_eyes/images/open_eyes/86593.jpg",
+          "uid": "coe_86593",
+          "label": "open",
+          "from_demo": false,
+          "static_yaw": 5.08,
+          "static_pitch": 7.4,
+          "static_ear": 0.346,
+          "static_mar": 0.024
+        },
+        {
+          "path": "ai-model/data/raw/yawning_people/images/notyawning/e82b2e72-786b-4d27-abff-7802e82fffd1.png",
+          "uid": "yp_e82b2e72-786b-4d27-abff-7802e82fffd1",
+          "label": "no_yawn",
+          "from_demo": false,
+          "static_yaw": -0.33,
+          "static_pitch": 6.49,
+          "static_ear": 0.421,
+          "static_mar": 0.003
+        },
+        {
+          "path": "ai-model/data/raw/yawning_people/images/notyawning/8d0a4e66-9865-475e-9e7d-814d36221dbf.png",
+          "uid": "yp_8d0a4e66-9865-475e-9e7d-814d36221dbf",
+          "label": "no_yawn",
+          "from_demo": false,
+          "static_yaw": 1.84,
+          "static_pitch": 6.11,
+          "static_ear": 0.35,
+          "static_mar": 0.005
+        },
+        {
+          "path": "ai-model/data/raw/closed_open_eyes/images/open_eyes/121328.jpg",
+          "uid": "coe_121328",
+          "label": "open",
+          "from_demo": false,
+          "static_yaw": 1.64,
+          "static_pitch": 7.63,
+          "static_ear": 0.306,
+          "static_mar": 0.002
+        },
+        {
+          "path": "ai-model/data/raw/closed_open_eyes/images/open_eyes/98496.jpg",
+          "uid": "coe_98496",
+          "label": "open",
+          "from_demo": false,
+          "static_yaw": -0.92,
+          "static_pitch": 6.25,
+          "static_ear": 0.328,
+          "static_mar": 0.002
+        },
+        {
+          "path": "ai-model/data/raw/closed_open_eyes/images/open_eyes/111379.jpg",
+          "uid": "coe_111379",
+          "label": "open",
+          "from_demo": false,
+          "static_yaw": -0.18,
+          "static_pitch": 5.67,
+          "static_ear": 0.314,
+          "static_mar": 0.016
+        },
+        {
+          "path": "ai-model/data/raw/closed_open_eyes/images/open_eyes/92628.jpg",
+          "uid": "coe_92628",
+          "label": "open",
+          "from_demo": false,
+          "static_yaw": 0.47,
+          "static_pitch": 1.49,
+          "static_ear": 0.376,
+          "static_mar": 0.006
+        }
+      ]
+    },
+    {
+      "name": "eyes_closed",
+      "kind": "behavior",
+      "start_seconds": 10.0,
+      "end_seconds": 15.0,
+      "start_frame": 150,
+      "end_frame": 225,
+      "hold_seconds": 1.0,
+      "expected_event": "drowsiness",
+      "expected_level": 3,
+      "note": "Nhắm mắt liên tục 5 giây",
+      "images": [
+        {
+          "path": "ai-model/data/raw/closed_open_eyes/images/closed_eyes/19859.jpg",
+          "uid": "coe_19859",
+          "label": "closed",
+          "from_demo": true,
+          "static_yaw": -0.34,
+          "static_pitch": -2.72,
+          "static_ear": 0.036,
+          "static_mar": 0.088
+        },
+        {
+          "path": "ai-model/data/raw/closed_open_eyes/images/closed_eyes/31382.jpg",
+          "uid": "coe_31382",
+          "label": "closed",
+          "from_demo": true,
+          "static_yaw": 0.35,
+          "static_pitch": -2.73,
+          "static_ear": 0.037,
+          "static_mar": 0.021
+        },
+        {
+          "path": "ai-model/data/raw/closed_open_eyes/images/closed_eyes/29842.jpg",
+          "uid": "coe_29842",
+          "label": "closed",
+          "from_demo": true,
+          "static_yaw": 7.72,
+          "static_pitch": 1.04,
+          "static_ear": 0.061,
+          "static_mar": 0.035
+        },
+        {
+          "path": "ai-model/data/raw/closed_open_eyes/images/closed_eyes/31362.jpg",
+          "uid": "coe_31362",
+          "label": "closed",
+          "from_demo": true,
+          "static_yaw": 1.97,
+          "static_pitch": 7.39,
+          "static_ear": 0.038,
+          "static_mar": 0.077
+        },
+        {
+          "path": "ai-model/data/raw/closed_open_eyes/images/closed_eyes/50570.jpg",
+          "uid": "coe_50570",
+          "label": "closed",
+          "from_demo": true,
+          "static_yaw": -1.73,
+          "static_pitch": 2.85,
+          "static_ear": 0.044,
+          "static_mar": 0.031
+        }
+      ]
+    },
+    {
+      "name": "normal_face_after_eyes",
+      "kind": "face_normal",
+      "start_seconds": 15.0,
+      "end_seconds": 21.0,
+      "start_frame": 225,
+      "end_frame": 315,
+      "hold_seconds": 1.0,
+      "expected_event": null,
+      "expected_level": null,
+      "note": null,
+      "images": [
+        {
+          "path": "ai-model/data/raw/closed_open_eyes/images/open_eyes/94886.jpg",
+          "uid": "coe_94886",
+          "label": "open",
+          "from_demo": false,
+          "static_yaw": -0.46,
+          "static_pitch": 8.84,
+          "static_ear": 0.313,
+          "static_mar": 0.007
+        },
+        {
+          "path": "ai-model/data/raw/closed_open_eyes/images/open_eyes/113953.jpg",
+          "uid": "coe_113953",
+          "label": "open",
+          "from_demo": false,
+          "static_yaw": -1.58,
+          "static_pitch": 3.4,
+          "static_ear": 0.277,
+          "static_mar": 0.008
+        },
+        {
+          "path": "ai-model/data/raw/closed_open_eyes/images/open_eyes/89189.jpg",
+          "uid": "coe_89189",
+          "label": "open",
+          "from_demo": false,
+          "static_yaw": -0.06,
+          "static_pitch": 4.49,
+          "static_ear": 0.432,
+          "static_mar": 0.012
+        },
+        {
+          "path": "ai-model/data/raw/yawning_people/images/notyawning/5bed4021-3f8d-4bd5-8f51-4eec8607459c.png",
+          "uid": "yp_5bed4021-3f8d-4bd5-8f51-4eec8607459c",
+          "label": "no_yawn",
+          "from_demo": false,
+          "static_yaw": 0.43,
+          "static_pitch": 6.97,
+          "static_ear": 0.303,
+          "static_mar": 0.002
+        },
+        {
+          "path": "ai-model/data/raw/yawning_people/images/notyawning/0c96dc00-3378-4adf-a795-fdeaa5c8e162.png",
+          "uid": "yp_0c96dc00-3378-4adf-a795-fdeaa5c8e162",
+          "label": "no_yawn",
+          "from_demo": false,
+          "static_yaw": 0.56,
+          "static_pitch": 8.72,
+          "static_ear": 0.362,
+          "static_mar": 0.002
+        },
+        {
+          "path": "ai-model/data/raw/yawning_people/images/notyawning/b5e019cf-c0c1-4a4c-add6-d5d66aacc57f.png",
+          "uid": "yp_b5e019cf-c0c1-4a4c-add6-d5d66aacc57f",
+          "label": "no_yawn",
+          "from_demo": true,
+          "static_yaw": 1.16,
+          "static_pitch": 2.06,
+          "static_ear": 0.326,
+          "static_mar": 0.004
+        }
+      ]
+    },
+    {
+      "name": "yawn_1",
+      "kind": "behavior",
+      "start_seconds": 21.0,
+      "end_seconds": 23.0,
+      "start_frame": 315,
+      "end_frame": 345,
+      "hold_seconds": 2.0,
+      "expected_event": "yawning",
+      "expected_level": 1,
+      "note": "Một lần ngáp 2 giây",
+      "images": [
+        {
+          "path": "ai-model/data/raw/yawning_people/images/yawning/2adba65c-845c-42e8-8046-9728c5ea7d06.png",
+          "uid": "yp_2adba65c-845c-42e8-8046-9728c5ea7d06",
+          "label": "yawn",
+          "from_demo": true,
+          "static_yaw": -3.03,
+          "static_pitch": -3.11,
+          "static_ear": 0.381,
+          "static_mar": 0.977
+        }
+      ]
+    },
+    {
+      "name": "yawn_gap_1",
+      "kind": "face_normal",
+      "start_seconds": 23.0,
+      "end_seconds": 27.0,
+      "start_frame": 345,
+      "end_frame": 405,
+      "hold_seconds": 1.0,
+      "expected_event": null,
+      "expected_level": null,
+      "note": null,
+      "images": [
+        {
+          "path": "ai-model/data/raw/closed_open_eyes/images/open_eyes/123164.jpg",
+          "uid": "coe_123164",
+          "label": "open",
+          "from_demo": false,
+          "static_yaw": 0.6,
+          "static_pitch": 5.1,
+          "static_ear": 0.335,
+          "static_mar": 0.012
+        },
+        {
+          "path": "ai-model/data/raw/yawning_people/images/notyawning/d5594308-3fe1-4f59-879d-1d6b1faf6c9e.png",
+          "uid": "yp_d5594308-3fe1-4f59-879d-1d6b1faf6c9e",
+          "label": "no_yawn",
+          "from_demo": false,
+          "static_yaw": 0.2,
+          "static_pitch": 8.58,
+          "static_ear": 0.348,
+          "static_mar": 0.001
+        },
+        {
+          "path": "ai-model/data/raw/closed_open_eyes/images/open_eyes/71483.jpg",
+          "uid": "coe_71483",
+          "label": "open",
+          "from_demo": false,
+          "static_yaw": 2.43,
+          "static_pitch": 8.03,
+          "static_ear": 0.546,
+          "static_mar": 0.069
+        },
+        {
+          "path": "ai-model/data/raw/yawning_people/images/notyawning/a27ba424-de57-4fed-97c0-64885c2cd9f8.png",
+          "uid": "yp_a27ba424-de57-4fed-97c0-64885c2cd9f8",
+          "label": "no_yawn",
+          "from_demo": true,
+          "static_yaw": -0.96,
+          "static_pitch": 3.65,
+          "static_ear": 0.436,
+          "static_mar": 0.003
+        }
+      ]
+    },
+    {
+      "name": "yawn_2",
+      "kind": "behavior",
+      "start_seconds": 27.0,
+      "end_seconds": 29.0,
+      "start_frame": 405,
+      "end_frame": 435,
+      "hold_seconds": 2.0,
+      "expected_event": "yawning",
+      "expected_level": 1,
+      "note": "Một lần ngáp 2 giây",
+      "images": [
+        {
+          "path": "ai-model/data/raw/yawning_people/images/yawning/45656f21-7c1a-4ff3-8037-952e257cc834.png",
+          "uid": "yp_45656f21-7c1a-4ff3-8037-952e257cc834",
+          "label": "yawn",
+          "from_demo": true,
+          "static_yaw": 9.76,
+          "static_pitch": -9.07,
+          "static_ear": 0.281,
+          "static_mar": 1.119
+        }
+      ]
+    },
+    {
+      "name": "yawn_gap_2",
+      "kind": "face_normal",
+      "start_seconds": 29.0,
+      "end_seconds": 33.0,
+      "start_frame": 435,
+      "end_frame": 495,
+      "hold_seconds": 1.0,
+      "expected_event": null,
+      "expected_level": null,
+      "note": null,
+      "images": [
+        {
+          "path": "ai-model/data/raw/yawning_people/images/notyawning/932603af-87c4-4c08-99ad-5f48847ab945.png",
+          "uid": "yp_932603af-87c4-4c08-99ad-5f48847ab945",
+          "label": "no_yawn",
+          "from_demo": false,
+          "static_yaw": 1.19,
+          "static_pitch": 7.01,
+          "static_ear": 0.368,
+          "static_mar": 0.001
+        },
+        {
+          "path": "ai-model/data/raw/closed_open_eyes/images/open_eyes/82803.jpg",
+          "uid": "coe_82803",
+          "label": "open",
+          "from_demo": false,
+          "static_yaw": -0.75,
+          "static_pitch": 3.14,
+          "static_ear": 0.309,
+          "static_mar": 0.076
+        },
+        {
+          "path": "ai-model/data/raw/closed_open_eyes/images/open_eyes/82533.jpg",
+          "uid": "coe_82533",
+          "label": "open",
+          "from_demo": false,
+          "static_yaw": 0.82,
+          "static_pitch": 7.0,
+          "static_ear": 0.367,
+          "static_mar": 0.054
+        },
+        {
+          "path": "ai-model/data/raw/yawning_people/images/notyawning/c342a714-08f5-47ee-98d8-81e437ea087c.png",
+          "uid": "yp_c342a714-08f5-47ee-98d8-81e437ea087c",
+          "label": "no_yawn",
+          "from_demo": false,
+          "static_yaw": 2.38,
+          "static_pitch": 6.46,
+          "static_ear": 0.387,
+          "static_mar": 0.007
+        }
+      ]
+    },
+    {
+      "name": "yawn_3",
+      "kind": "behavior",
+      "start_seconds": 33.0,
+      "end_seconds": 35.0,
+      "start_frame": 495,
+      "end_frame": 525,
+      "hold_seconds": 2.0,
+      "expected_event": "yawning",
+      "expected_level": 1,
+      "note": "Một lần ngáp 2 giây",
+      "images": [
+        {
+          "path": "ai-model/data/raw/yawning_people/images/yawning/64fe279a-61de-49c6-b871-c38cb8f9b506.png",
+          "uid": "yp_64fe279a-61de-49c6-b871-c38cb8f9b506",
+          "label": "yawn",
+          "from_demo": false,
+          "static_yaw": -4.78,
+          "static_pitch": -5.77,
+          "static_ear": 0.253,
+          "static_mar": 0.886
+        }
+      ]
+    },
+    {
+      "name": "yawn_gap_3",
+      "kind": "face_normal",
+      "start_seconds": 35.0,
+      "end_seconds": 39.0,
+      "start_frame": 525,
+      "end_frame": 585,
+      "hold_seconds": 1.0,
+      "expected_event": null,
+      "expected_level": null,
+      "note": null,
+      "images": [
+        {
+          "path": "ai-model/data/raw/yawning_people/images/notyawning/be79e4e3-f6a1-4842-98f2-8ef6b8a30308.png",
+          "uid": "yp_be79e4e3-f6a1-4842-98f2-8ef6b8a30308",
+          "label": "no_yawn",
+          "from_demo": false,
+          "static_yaw": 1.55,
+          "static_pitch": 7.04,
+          "static_ear": 0.325,
+          "static_mar": 0.004
+        },
+        {
+          "path": "ai-model/data/raw/closed_open_eyes/images/open_eyes/74748.jpg",
+          "uid": "coe_74748",
+          "label": "open",
+          "from_demo": false,
+          "static_yaw": -0.89,
+          "static_pitch": 5.74,
+          "static_ear": 0.31,
+          "static_mar": 0.006
+        },
+        {
+          "path": "ai-model/data/raw/closed_open_eyes/images/open_eyes/126392.jpg",
+          "uid": "coe_126392",
+          "label": "open",
+          "from_demo": false,
+          "static_yaw": -6.38,
+          "static_pitch": 4.99,
+          "static_ear": 0.341,
+          "static_mar": 0.003
+        },
+        {
+          "path": "ai-model/data/raw/yawning_people/images/notyawning/5d3bf6ed-d55c-4355-a943-e22bd2071380.png",
+          "uid": "yp_5d3bf6ed-d55c-4355-a943-e22bd2071380",
+          "label": "no_yawn",
+          "from_demo": false,
+          "static_yaw": 1.01,
+          "static_pitch": 3.93,
+          "static_ear": 0.35,
+          "static_mar": 0.067
+        }
+      ]
+    },
+    {
+      "name": "yawn_4",
+      "kind": "behavior",
+      "start_seconds": 39.0,
+      "end_seconds": 41.0,
+      "start_frame": 585,
+      "end_frame": 615,
+      "hold_seconds": 2.0,
+      "expected_event": "yawning",
+      "expected_level": 2,
+      "note": "Một lần ngáp 2 giây",
+      "images": [
+        {
+          "path": "ai-model/data/raw/yawning_people/images/yawning/991804ad-ead2-48a8-9229-56444797a06b.png",
+          "uid": "yp_991804ad-ead2-48a8-9229-56444797a06b",
+          "label": "yawn",
+          "from_demo": false,
+          "static_yaw": -2.85,
+          "static_pitch": -5.21,
+          "static_ear": 0.409,
+          "static_mar": 1.292
+        }
+      ]
+    },
+    {
+      "name": "yawn_gap_4",
+      "kind": "face_normal",
+      "start_seconds": 41.0,
+      "end_seconds": 45.0,
+      "start_frame": 615,
+      "end_frame": 675,
+      "hold_seconds": 1.0,
+      "expected_event": null,
+      "expected_level": null,
+      "note": null,
+      "images": [
+        {
+          "path": "ai-model/data/raw/closed_open_eyes/images/open_eyes/109278.jpg",
+          "uid": "coe_109278",
+          "label": "open",
+          "from_demo": false,
+          "static_yaw": -2.21,
+          "static_pitch": 4.32,
+          "static_ear": 0.332,
+          "static_mar": 0.078
+        },
+        {
+          "path": "ai-model/data/raw/yawning_people/images/notyawning/3cb31983-7c10-4b7a-a5ec-857b2ccc1a92.png",
+          "uid": "yp_3cb31983-7c10-4b7a-a5ec-857b2ccc1a92",
+          "label": "no_yawn",
+          "from_demo": false,
+          "static_yaw": 1.78,
+          "static_pitch": 5.03,
+          "static_ear": 0.324,
+          "static_mar": 0.001
+        },
+        {
+          "path": "ai-model/data/raw/yawning_people/images/notyawning/458cd314-c5ef-43e4-b07c-b556dd334710.png",
+          "uid": "yp_458cd314-c5ef-43e4-b07c-b556dd334710",
+          "label": "no_yawn",
+          "from_demo": false,
+          "static_yaw": -1.6,
+          "static_pitch": 3.73,
+          "static_ear": 0.325,
+          "static_mar": 0.002
+        },
+        {
+          "path": "ai-model/data/raw/yawning_people/images/notyawning/00171224-624c-47ed-8fe9-612e148d57e7.png",
+          "uid": "yp_00171224-624c-47ed-8fe9-612e148d57e7",
+          "label": "no_yawn",
+          "from_demo": true,
+          "static_yaw": 0.85,
+          "static_pitch": 5.76,
+          "static_ear": 0.329,
+          "static_mar": 0.013
+        }
+      ]
+    },
+    {
+      "name": "head_turned",
+      "kind": "behavior",
+      "start_seconds": 45.0,
+      "end_seconds": 52.0,
+      "start_frame": 675,
+      "end_frame": 780,
+      "hold_seconds": 1.0,
+      "expected_event": "head_turned",
+      "expected_level": 3,
+      "note": "Quay mặt ngang |yaw| ≥ 38° trong 7 giây",
+      "images": [
+        {
+          "path": "ai-model/data/raw/closed_open_eyes/images/open_eyes/116641.jpg",
+          "uid": "coe_116641",
+          "label": "open",
+          "from_demo": false,
+          "static_yaw": 54.34,
+          "static_pitch": -6.74,
+          "static_ear": 0.567,
+          "static_mar": 0.036
+        },
+        {
+          "path": "ai-model/data/raw/closed_open_eyes/images/open_eyes/101685.jpg",
+          "uid": "coe_101685",
+          "label": "open",
+          "from_demo": false,
+          "static_yaw": 40.12,
+          "static_pitch": -10.7,
+          "static_ear": 0.447,
+          "static_mar": 0.024
+        },
+        {
+          "path": "ai-model/data/raw/yawning_people/images/notyawning/f234a808-5e8f-44f2-b9d6-1303f5f387ad.png",
+          "uid": "yp_f234a808-5e8f-44f2-b9d6-1303f5f387ad",
+          "label": "no_yawn",
+          "from_demo": false,
+          "static_yaw": -41.37,
+          "static_pitch": -1.7,
+          "static_ear": 0.219,
+          "static_mar": 0.013
+        },
+        {
+          "path": "ai-model/data/raw/closed_open_eyes/images/open_eyes/121790.jpg",
+          "uid": "coe_121790",
+          "label": "open",
+          "from_demo": false,
+          "static_yaw": 46.23,
+          "static_pitch": 6.64,
+          "static_ear": 0.369,
+          "static_mar": 0.004
+        },
+        {
+          "path": "ai-model/data/raw/closed_open_eyes/images/open_eyes/116977.jpg",
+          "uid": "coe_116977",
+          "label": "open",
+          "from_demo": false,
+          "static_yaw": 38.19,
+          "static_pitch": -4.34,
+          "static_ear": 0.37,
+          "static_mar": 0.006
+        },
+        {
+          "path": "ai-model/data/raw/closed_open_eyes/images/open_eyes/106741.jpg",
+          "uid": "coe_106741",
+          "label": "open",
+          "from_demo": false,
+          "static_yaw": -41.97,
+          "static_pitch": -1.15,
+          "static_ear": 0.347,
+          "static_mar": 0.007
+        },
+        {
+          "path": "ai-model/data/raw/closed_open_eyes/images/open_eyes/117075.jpg",
+          "uid": "coe_117075",
+          "label": "open",
+          "from_demo": false,
+          "static_yaw": 39.35,
+          "static_pitch": -1.24,
+          "static_ear": 0.441,
+          "static_mar": 0.041
+        }
+      ]
+    },
+    {
+      "name": "normal_face_before_behavior",
+      "kind": "face_normal",
+      "start_seconds": 52.0,
+      "end_seconds": 56.0,
+      "start_frame": 780,
+      "end_frame": 840,
+      "hold_seconds": 1.0,
+      "expected_event": null,
+      "expected_level": null,
+      "note": null,
+      "images": [
+        {
+          "path": "ai-model/data/raw/yawning_people/images/notyawning/d12579aa-c8f1-414d-b7f3-58a801c60683.png",
+          "uid": "yp_d12579aa-c8f1-414d-b7f3-58a801c60683",
+          "label": "no_yawn",
+          "from_demo": true,
+          "static_yaw": -1.52,
+          "static_pitch": 5.78,
+          "static_ear": 0.34,
+          "static_mar": 0.001
+        },
+        {
+          "path": "ai-model/data/raw/closed_open_eyes/images/open_eyes/98899.jpg",
+          "uid": "coe_98899",
+          "label": "open",
+          "from_demo": false,
+          "static_yaw": 3.91,
+          "static_pitch": 5.21,
+          "static_ear": 0.361,
+          "static_mar": 0.037
+        },
+        {
+          "path": "ai-model/data/raw/yawning_people/images/notyawning/34df7268-1315-4383-96b7-04ea16a56a3a.png",
+          "uid": "yp_34df7268-1315-4383-96b7-04ea16a56a3a",
+          "label": "no_yawn",
+          "from_demo": false,
+          "static_yaw": -0.98,
+          "static_pitch": 1.22,
+          "static_ear": 0.431,
+          "static_mar": 0.002
+        },
+        {
+          "path": "ai-model/data/raw/yawning_people/images/notyawning/c180194b-1fc2-429f-899a-328ad3425c91.png",
+          "uid": "yp_c180194b-1fc2-429f-899a-328ad3425c91",
+          "label": "no_yawn",
+          "from_demo": true,
+          "static_yaw": -0.86,
+          "static_pitch": 6.24,
+          "static_ear": 0.371,
+          "static_mar": 0.004
+        }
+      ]
+    },
+    {
+      "name": "behavior_safe_1",
+      "kind": "behavior_normal",
+      "start_seconds": 56.0,
+      "end_seconds": 61.0,
+      "start_frame": 840,
+      "end_frame": 915,
+      "hold_seconds": 0.5333,
+      "expected_event": null,
+      "expected_level": null,
+      "note": "Ảnh State Farm lớp c0 lái xe an toàn (camera đặt bên hông)",
+      "images": [
+        {
+          "path": "edge-client/ai-model/data/demo/behavior/c0/p050_img_21098.jpg",
+          "uid": "p050_img_21098",
+          "label": "safe_driving",
+          "from_demo": true
+        },
+        {
+          "path": "edge-client/ai-model/data/demo/behavior/c0/p042_img_10570.jpg",
+          "uid": "p042_img_10570",
+          "label": "safe_driving",
+          "from_demo": true
+        },
+        {
+          "path": "edge-client/ai-model/data/demo/behavior/c0/p081_img_59868.jpg",
+          "uid": "p081_img_59868",
+          "label": "safe_driving",
+          "from_demo": true
+        },
+        {
+          "path": "edge-client/ai-model/data/demo/behavior/c0/p035_img_89362.jpg",
+          "uid": "p035_img_89362",
+          "label": "safe_driving",
+          "from_demo": true
+        },
+        {
+          "path": "edge-client/ai-model/data/demo/behavior/c0/p050_img_71740.jpg",
+          "uid": "p050_img_71740",
+          "label": "safe_driving",
+          "from_demo": true
+        },
+        {
+          "path": "edge-client/ai-model/data/demo/behavior/c0/p081_img_7549.jpg",
+          "uid": "p081_img_7549",
+          "label": "safe_driving",
+          "from_demo": true
+        },
+        {
+          "path": "edge-client/ai-model/data/demo/behavior/c0/p035_img_40141.jpg",
+          "uid": "p035_img_40141",
+          "label": "safe_driving",
+          "from_demo": true
+        },
+        {
+          "path": "edge-client/ai-model/data/demo/behavior/c0/p081_img_92814.jpg",
+          "uid": "p081_img_92814",
+          "label": "safe_driving",
+          "from_demo": true
+        },
+        {
+          "path": "edge-client/ai-model/data/demo/behavior/c0/p035_img_38433.jpg",
+          "uid": "p035_img_38433",
+          "label": "safe_driving",
+          "from_demo": true
+        },
+        {
+          "path": "edge-client/ai-model/data/demo/behavior/c0/p042_img_44073.jpg",
+          "uid": "p042_img_44073",
+          "label": "safe_driving",
+          "from_demo": true
+        }
+      ]
+    },
+    {
+      "name": "phone_usage",
+      "kind": "behavior",
+      "start_seconds": 61.0,
+      "end_seconds": 67.0,
+      "start_frame": 915,
+      "end_frame": 1005,
+      "hold_seconds": 0.5333,
+      "expected_event": "phone_usage",
+      "expected_level": 3,
+      "note": "Ảnh State Farm lớp c1–c4",
+      "images": [
+        {
+          "path": "ai-model/data/demo/behavior/c4/p081_img_13613.jpg",
+          "uid": "p081_img_13613",
+          "label": "phone_left",
+          "from_demo": true
+        },
+        {
+          "path": "ai-model/data/demo/behavior/c4/p035_img_31570.jpg",
+          "uid": "p035_img_31570",
+          "label": "phone_left",
+          "from_demo": true
+        },
+        {
+          "path": "ai-model/data/demo/behavior/c1/p035_img_26015.jpg",
+          "uid": "p035_img_26015",
+          "label": "texting_right",
+          "from_demo": true
+        },
+        {
+          "path": "ai-model/data/demo/behavior/c4/p081_img_68224.jpg",
+          "uid": "p081_img_68224",
+          "label": "phone_left",
+          "from_demo": true
+        },
+        {
+          "path": "ai-model/data/demo/behavior/c2/p042_img_64403.jpg",
+          "uid": "p042_img_64403",
+          "label": "phone_right",
+          "from_demo": true
+        },
+        {
+          "path": "ai-model/data/demo/behavior/c3/p035_img_61136.jpg",
+          "uid": "p035_img_61136",
+          "label": "texting_left",
+          "from_demo": true
+        },
+        {
+          "path": "ai-model/data/demo/behavior/c2/p035_img_49115.jpg",
+          "uid": "p035_img_49115",
+          "label": "phone_right",
+          "from_demo": true
+        },
+        {
+          "path": "ai-model/data/demo/behavior/c2/p050_img_43629.jpg",
+          "uid": "p050_img_43629",
+          "label": "phone_right",
+          "from_demo": true
+        },
+        {
+          "path": "ai-model/data/demo/behavior/c1/p035_img_57540.jpg",
+          "uid": "p035_img_57540",
+          "label": "texting_right",
+          "from_demo": true
+        },
+        {
+          "path": "ai-model/data/demo/behavior/c1/p050_img_67359.jpg",
+          "uid": "p050_img_67359",
+          "label": "texting_right",
+          "from_demo": true
+        },
+        {
+          "path": "ai-model/data/demo/behavior/c4/p042_img_41635.jpg",
+          "uid": "p042_img_41635",
+          "label": "phone_left",
+          "from_demo": true
+        },
+        {
+          "path": "ai-model/data/demo/behavior/c1/p035_img_10783.jpg",
+          "uid": "p035_img_10783",
+          "label": "texting_right",
+          "from_demo": true
+        }
+      ]
+    },
+    {
+      "name": "behavior_safe_2",
+      "kind": "behavior_normal",
+      "start_seconds": 67.0,
+      "end_seconds": 71.0,
+      "start_frame": 1005,
+      "end_frame": 1065,
+      "hold_seconds": 0.5333,
+      "expected_event": null,
+      "expected_level": null,
+      "note": null,
+      "images": [
+        {
+          "path": "edge-client/ai-model/data/demo/behavior/c0/p035_img_1197.jpg",
+          "uid": "p035_img_1197",
+          "label": "safe_driving",
+          "from_demo": true
+        },
+        {
+          "path": "edge-client/ai-model/data/demo/behavior/c0/p042_img_83438.jpg",
+          "uid": "p042_img_83438",
+          "label": "safe_driving",
+          "from_demo": true
+        },
+        {
+          "path": "edge-client/ai-model/data/demo/behavior/c0/p050_img_25975.jpg",
+          "uid": "p050_img_25975",
+          "label": "safe_driving",
+          "from_demo": true
+        },
+        {
+          "path": "edge-client/ai-model/data/demo/behavior/c0/p042_img_19303.jpg",
+          "uid": "p042_img_19303",
+          "label": "safe_driving",
+          "from_demo": true
+        },
+        {
+          "path": "ai-model/data/demo/behavior/c0/p081_img_8222.jpg",
+          "uid": "p081_img_8222",
+          "label": "safe_driving",
+          "from_demo": true
+        },
+        {
+          "path": "ai-model/data/demo/behavior/c0/p050_img_11687.jpg",
+          "uid": "p050_img_11687",
+          "label": "safe_driving",
+          "from_demo": true
+        },
+        {
+          "path": "ai-model/data/demo/behavior/c0/p081_img_37676.jpg",
+          "uid": "p081_img_37676",
+          "label": "safe_driving",
+          "from_demo": true
+        },
+        {
+          "path": "ai-model/data/demo/behavior/c0/p050_img_37094.jpg",
+          "uid": "p050_img_37094",
+          "label": "safe_driving",
+          "from_demo": true
+        }
+      ]
+    },
+    {
+      "name": "drinking",
+      "kind": "behavior",
+      "start_seconds": 71.0,
+      "end_seconds": 76.0,
+      "start_frame": 1065,
+      "end_frame": 1140,
+      "hold_seconds": 0.5333,
+      "expected_event": "drinking",
+      "expected_level": 1,
+      "note": "Ảnh State Farm lớp c6",
+      "images": [
+        {
+          "path": "ai-model/data/demo/behavior/c6/p035_img_58204.jpg",
+          "uid": "p035_img_58204",
+          "label": "drinking",
+          "from_demo": true
+        },
+        {
+          "path": "ai-model/data/demo/behavior/c6/p035_img_3368.jpg",
+          "uid": "p035_img_3368",
+          "label": "drinking",
+          "from_demo": true
+        },
+        {
+          "path": "ai-model/data/demo/behavior/c6/p042_img_51139.jpg",
+          "uid": "p042_img_51139",
+          "label": "drinking",
+          "from_demo": true
+        },
+        {
+          "path": "ai-model/data/demo/behavior/c6/p050_img_100241.jpg",
+          "uid": "p050_img_100241",
+          "label": "drinking",
+          "from_demo": true
+        },
+        {
+          "path": "ai-model/data/demo/behavior/c6/p035_img_30299.jpg",
+          "uid": "p035_img_30299",
+          "label": "drinking",
+          "from_demo": true
+        },
+        {
+          "path": "ai-model/data/demo/behavior/c6/p042_img_99780.jpg",
+          "uid": "p042_img_99780",
+          "label": "drinking",
+          "from_demo": true
+        },
+        {
+          "path": "ai-model/data/demo/behavior/c6/p042_img_101075.jpg",
+          "uid": "p042_img_101075",
+          "label": "drinking",
+          "from_demo": true
+        },
+        {
+          "path": "ai-model/data/demo/behavior/c6/p050_img_44971.jpg",
+          "uid": "p050_img_44971",
+          "label": "drinking",
+          "from_demo": true
+        },
+        {
+          "path": "ai-model/data/demo/behavior/c6/p050_img_46996.jpg",
+          "uid": "p050_img_46996",
+          "label": "drinking",
+          "from_demo": true
+        },
+        {
+          "path": "ai-model/data/demo/behavior/c6/p035_img_232.jpg",
+          "uid": "p035_img_232",
+          "label": "drinking",
+          "from_demo": true
+        }
+      ]
+    },
+    {
+      "name": "behavior_safe_3",
+      "kind": "behavior_normal",
+      "start_seconds": 76.0,
+      "end_seconds": 80.0,
+      "start_frame": 1140,
+      "end_frame": 1200,
+      "hold_seconds": 0.5333,
+      "expected_event": null,
+      "expected_level": null,
+      "note": null,
+      "images": [
+        {
+          "path": "ai-model/data/demo/behavior/c0/p050_img_20727.jpg",
+          "uid": "p050_img_20727",
+          "label": "safe_driving",
+          "from_demo": true
+        },
+        {
+          "path": "ai-model/data/demo/behavior/c0/p042_img_18940.jpg",
+          "uid": "p042_img_18940",
+          "label": "safe_driving",
+          "from_demo": true
+        },
+        {
+          "path": "edge-client/ai-model/data/demo/behavior/c0/p050_img_21098.jpg",
+          "uid": "p050_img_21098",
+          "label": "safe_driving",
+          "from_demo": true
+        },
+        {
+          "path": "edge-client/ai-model/data/demo/behavior/c0/p042_img_10570.jpg",
+          "uid": "p042_img_10570",
+          "label": "safe_driving",
+          "from_demo": true
+        },
+        {
+          "path": "edge-client/ai-model/data/demo/behavior/c0/p081_img_59868.jpg",
+          "uid": "p081_img_59868",
+          "label": "safe_driving",
+          "from_demo": true
+        },
+        {
+          "path": "edge-client/ai-model/data/demo/behavior/c0/p035_img_89362.jpg",
+          "uid": "p035_img_89362",
+          "label": "safe_driving",
+          "from_demo": true
+        },
+        {
+          "path": "edge-client/ai-model/data/demo/behavior/c0/p050_img_71740.jpg",
+          "uid": "p050_img_71740",
+          "label": "safe_driving",
+          "from_demo": true
+        },
+        {
+          "path": "edge-client/ai-model/data/demo/behavior/c0/p081_img_7549.jpg",
+          "uid": "p081_img_7549",
+          "label": "safe_driving",
+          "from_demo": true
+        }
+      ]
+    },
+    {
+      "name": "reaching_behind",
+      "kind": "behavior",
+      "start_seconds": 80.0,
+      "end_seconds": 87.0,
+      "start_frame": 1200,
+      "end_frame": 1305,
+      "hold_seconds": 0.5333,
+      "expected_event": "hands_off_wheel",
+      "expected_level": 3,
+      "note": "Ảnh State Farm lớp c7 với tay ra sau",
+      "images": [
+        {
+          "path": "ai-model/data/demo/behavior/c7/p035_img_23625.jpg",
+          "uid": "p035_img_23625",
+          "label": "reaching_behind",
+          "from_demo": true
+        },
+        {
+          "path": "ai-model/data/demo/behavior/c7/p081_img_9144.jpg",
+          "uid": "p081_img_9144",
+          "label": "reaching_behind",
+          "from_demo": true
+        },
+        {
+          "path": "ai-model/data/demo/behavior/c7/p081_img_30892.jpg",
+          "uid": "p081_img_30892",
+          "label": "reaching_behind",
+          "from_demo": true
+        },
+        {
+          "path": "ai-model/data/demo/behavior/c7/p042_img_20804.jpg",
+          "uid": "p042_img_20804",
+          "label": "reaching_behind",
+          "from_demo": true
+        },
+        {
+          "path": "ai-model/data/demo/behavior/c7/p050_img_66553.jpg",
+          "uid": "p050_img_66553",
+          "label": "reaching_behind",
+          "from_demo": true
+        },
+        {
+          "path": "ai-model/data/demo/behavior/c7/p035_img_48001.jpg",
+          "uid": "p035_img_48001",
+          "label": "reaching_behind",
+          "from_demo": true
+        },
+        {
+          "path": "ai-model/data/demo/behavior/c7/p081_img_30031.jpg",
+          "uid": "p081_img_30031",
+          "label": "reaching_behind",
+          "from_demo": true
+        },
+        {
+          "path": "ai-model/data/demo/behavior/c7/p050_img_82681.jpg",
+          "uid": "p050_img_82681",
+          "label": "reaching_behind",
+          "from_demo": true
+        },
+        {
+          "path": "ai-model/data/demo/behavior/c7/p050_img_8281.jpg",
+          "uid": "p050_img_8281",
+          "label": "reaching_behind",
+          "from_demo": true
+        },
+        {
+          "path": "ai-model/data/demo/behavior/c7/p035_img_47445.jpg",
+          "uid": "p035_img_47445",
+          "label": "reaching_behind",
+          "from_demo": true
+        },
+        {
+          "path": "ai-model/data/demo/behavior/c7/p050_img_16717.jpg",
+          "uid": "p050_img_16717",
+          "label": "reaching_behind",
+          "from_demo": true
+        },
+        {
+          "path": "ai-model/data/demo/behavior/c7/p050_img_10693.jpg",
+          "uid": "p050_img_10693",
+          "label": "reaching_behind",
+          "from_demo": true
+        },
+        {
+          "path": "ai-model/data/demo/behavior/c7/p035_img_60119.jpg",
+          "uid": "p035_img_60119",
+          "label": "reaching_behind",
+          "from_demo": true
+        },
+        {
+          "path": "ai-model/data/demo/behavior/c7/p035_img_947.jpg",
+          "uid": "p035_img_947",
+          "label": "reaching_behind",
+          "from_demo": true
+        }
+      ]
+    },
+    {
+      "name": "behavior_safe_4",
+      "kind": "behavior_normal",
+      "start_seconds": 87.0,
+      "end_seconds": 91.0,
+      "start_frame": 1305,
+      "end_frame": 1365,
+      "hold_seconds": 0.5333,
+      "expected_event": null,
+      "expected_level": null,
+      "note": null,
+      "images": [
+        {
+          "path": "edge-client/ai-model/data/demo/behavior/c0/p035_img_40141.jpg",
+          "uid": "p035_img_40141",
+          "label": "safe_driving",
+          "from_demo": true
+        },
+        {
+          "path": "edge-client/ai-model/data/demo/behavior/c0/p081_img_92814.jpg",
+          "uid": "p081_img_92814",
+          "label": "safe_driving",
+          "from_demo": true
+        },
+        {
+          "path": "edge-client/ai-model/data/demo/behavior/c0/p035_img_38433.jpg",
+          "uid": "p035_img_38433",
+          "label": "safe_driving",
+          "from_demo": true
+        },
+        {
+          "path": "edge-client/ai-model/data/demo/behavior/c0/p042_img_44073.jpg",
+          "uid": "p042_img_44073",
+          "label": "safe_driving",
+          "from_demo": true
+        },
+        {
+          "path": "edge-client/ai-model/data/demo/behavior/c0/p035_img_1197.jpg",
+          "uid": "p035_img_1197",
+          "label": "safe_driving",
+          "from_demo": true
+        },
+        {
+          "path": "edge-client/ai-model/data/demo/behavior/c0/p042_img_83438.jpg",
+          "uid": "p042_img_83438",
+          "label": "safe_driving",
+          "from_demo": true
+        },
+        {
+          "path": "edge-client/ai-model/data/demo/behavior/c0/p050_img_25975.jpg",
+          "uid": "p050_img_25975",
+          "label": "safe_driving",
+          "from_demo": true
+        },
+        {
+          "path": "edge-client/ai-model/data/demo/behavior/c0/p042_img_19303.jpg",
+          "uid": "p042_img_19303",
+          "label": "safe_driving",
+          "from_demo": true
+        }
+      ]
+    },
+    {
+      "name": "smoking",
+      "kind": "behavior",
+      "start_seconds": 91.0,
+      "end_seconds": 96.0,
+      "start_frame": 1365,
+      "end_frame": 1440,
+      "hold_seconds": 1.0,
+      "expected_event": "smoking",
+      "expected_level": 1,
+      "note": "Ảnh web lớp smoking, cắt vùng face_wide",
+      "images": [
+        {
+          "path": "ai-model/data/demo/smoking/smoking/qode_smoker__c00157.jpg",
+          "uid": "qode_smoker__c00157",
+          "label": "smoking",
+          "from_demo": true
+        },
+        {
+          "path": "ai-model/data/demo/smoking/smoking/smoking_img_final__smoking_c00333.jpg",
+          "uid": "smoking_img_final__smoking_c00333",
+          "label": "smoking",
+          "from_demo": true
+        },
+        {
+          "path": "ai-model/data/demo/smoking/smoking/smoking_img_final__smoking_000003.jpg",
+          "uid": "smoking_img_final__smoking_000003",
+          "label": "smoking",
+          "from_demo": true
+        },
+        {
+          "path": "ai-model/data/demo/smoking/smoking/smoker_img_new__smoking_0381.jpg",
+          "uid": "smoker_img_new__smoking_0381",
+          "label": "smoking",
+          "from_demo": true
+        },
+        {
+          "path": "ai-model/data/demo/smoking/smoking/qode_smoker__bb0029.jpg",
+          "uid": "qode_smoker__bb0029",
+          "label": "smoking",
+          "from_demo": true
+        }
+      ]
+    },
+    {
+      "name": "normal_face_end",
+      "kind": "face_normal",
+      "start_seconds": 96.0,
+      "end_seconds": 102.0,
+      "start_frame": 1440,
+      "end_frame": 1530,
+      "hold_seconds": 1.0,
+      "expected_event": null,
+      "expected_level": null,
+      "note": null,
+      "images": [
+        {
+          "path": "ai-model/data/raw/closed_open_eyes/images/open_eyes/121740.jpg",
+          "uid": "coe_121740",
+          "label": "open",
+          "from_demo": false,
+          "static_yaw": -0.1,
+          "static_pitch": 4.36,
+          "static_ear": 0.314,
+          "static_mar": 0.005
+        },
+        {
+          "path": "ai-model/data/raw/yawning_people/images/notyawning/adff6baf-1e25-46bc-bf7a-14d6183196fa.png",
+          "uid": "yp_adff6baf-1e25-46bc-bf7a-14d6183196fa",
+          "label": "no_yawn",
+          "from_demo": false,
+          "static_yaw": -2.15,
+          "static_pitch": 8.21,
+          "static_ear": 0.398,
+          "static_mar": 0.011
+        },
+        {
+          "path": "ai-model/data/raw/yawning_people/images/notyawning/5708e78d-0bfd-4f1d-9079-f2f82ca63066.png",
+          "uid": "yp_5708e78d-0bfd-4f1d-9079-f2f82ca63066",
+          "label": "no_yawn",
+          "from_demo": false,
+          "static_yaw": 2.43,
+          "static_pitch": 7.51,
+          "static_ear": 0.486,
+          "static_mar": 0.002
+        },
+        {
+          "path": "ai-model/data/raw/closed_open_eyes/images/open_eyes/87926.jpg",
+          "uid": "coe_87926",
+          "label": "open",
+          "from_demo": true,
+          "static_yaw": 0.3,
+          "static_pitch": 4.84,
+          "static_ear": 0.345,
+          "static_mar": 0.028
+        },
+        {
+          "path": "edge-client/ai-model/data/raw/yawning_people/images/notyawning/c16bc988-b14a-4496-9f71-80593cf72cc5.png",
+          "uid": "yp_c16bc988-b14a-4496-9f71-80593cf72cc5",
+          "label": "no_yawn",
+          "from_demo": false,
+          "static_yaw": 0.47,
+          "static_pitch": 6.27,
+          "static_ear": 0.412,
+          "static_mar": 0.001
+        },
+        {
+          "path": "edge-client/ai-model/data/raw/closed_open_eyes/images/open_eyes/106979.jpg",
+          "uid": "coe_106979",
+          "label": "open",
+          "from_demo": true,
+          "static_yaw": -1.9,
+          "static_pitch": 7.73,
+          "static_ear": 0.343,
+          "static_mar": 0.017
+        }
+      ]
+    }
+  ]
+}
