@@ -1,0 +1,587 @@
+{
+  "version": 2,
+  "created_at": "2026-09-14",
+  "updated_at": "2026-09-15",
+  "description": "Bộ video thật trong xe (Pexels) gán nhãn thủ công bằng mắt người trên ảnh ghép khung mỗi 0,5 giây, làm TRƯỚC khi xem đầu ra mô hình. Ranh giới đoạn ±0,5 giây.",
+  "labeling_rules": {
+    "drowsiness": "Mắt nhắm liên tục ≥ 1 giây hoặc gật gù ngủ gật; không tính cúi nhìn xuống khi mắt vẫn mở nhìn vật",
+    "yawning": "Mỗi lần ngáp một đoạn",
+    "head_turned": "Nhìn/quay mặt khỏi hướng phía trước ≥ 1 giây, kể cả cúi nhìn điện thoại hay cúi châm thuốc lâu",
+    "phone_usage": "Cầm/nghe/nhắn/bấm điện thoại",
+    "smoking": "Cầm/hút/châm thuốc lá, xì gà",
+    "hands_off_wheel": "Tay rời vô lăng để làm việc khác (với đồ, chỉnh thiết bị, dùng bộ đàm); không gán khi cùng lúc đã gán phone_usage/smoking/drinking",
+    "drinking": "Ăn hoặc uống",
+    "ignore": "Đoạn có \"ignore\": true là hành vi có thể có nhưng không kiểm chứng được bằng hình (vd điện thoại khuất khỏi khung): không tính vào recall, cảnh báo cùng loại rơi vào cửa sổ của đoạn này không tính đúng cũng không tính giả",
+    "subject": "Người được giám sát trong clip. Mặc định \"driver\" (tài xế). \"passenger\" = clip chỉ có một hành khách ngồi ghế sau được quay chính diện như camera giám sát tài xế: nhãn gán cho chính người đó như thể là người được giám sát. \"non_vehicle\" = không ở trong xe. Công cụ chấm báo thêm tổng hợp chỉ gồm clip tài xế",
+    "face_visible": "Khoảng thời gian thấy trực tiếp khuôn mặt tài xế/người chính (kể cả mặt nghiêng); ảnh phản chiếu nhỏ trong gương, mặt bị cắt quá nửa khỏi khung hoặc bị lóa che không tính",
+    "no_face": "Suy ra từ phần ngoài face_visible"
+  },
+  "split_policy": "Chia theo nhóm người/series: cùng diễn viên hoặc cùng series của một tác giả chỉ nằm trong một split. Bản 1: val 12 clip, test 20 clip. Bản 2 (2026-09-15, sau rà soát): 5 clip test pexels_9531462, pexels_9531463, pexels_9531464, pexels_3048162, pexels_34279540 đã được dùng để thiết kế và kiểm chứng luật edge (hiệu chỉnh an toàn, lọc mặt giả, cúi đầu ≠ ngủ) trước khi chia split nên chuyển sang split \"dev\" (dữ liệu phát triển, được dùng cùng val khi dò ngưỡng, không bao giờ báo cáo như test). Test còn 15 clip; 7 clip trong đó cùng nhóm người với clip dev (ron_lach_night_driver 4, fauxels_woman_car 2, moody_night_34279 1) nên công cụ chấm báo thêm tập con \"test_group_disjoint\" gồm các clip test có nhóm không xuất hiện ở val/dev.",
+  "revisions": [
+    {"date": "2026-09-15", "change": "Chuyển 5 clip đã dùng phát triển sang split dev", "reason": "Rò rỉ: các clip này được xem HUD và chạy trước/sau khi thiết kế luật (agentb/compare_report.json lúc 23:58, trước khi chia split lúc 00:08)"},
+    {"date": "2026-09-15", "change": "pexels_9531459: đoạn phone_usage 0–23 đánh dấu ignore", "reason": "Xem lại ảnh ghép mỗi 0,5 giây: không khung nào thấy điện thoại, nhãn không kiểm chứng được bằng hình"},
+    {"date": "2026-09-15", "change": "pexels_34279536: drowsiness 14,0–19,5 → 13,0–29,32", "reason": "Xem lại ảnh cắt vùng mắt phóng to mỗi 0,5 giây: mắt nhắm liên tục từ 13,0 giây tới hết clip; 5–12,5 giây mắt cụp nhìn bật lửa khi châm xì gà nên không tính theo luật. Áp dụng đúng luật mắt nhắm ≥ 1 giây dù là nhắm mắt chủ ý khi rít xì gà"},
+    {"date": "2026-09-15", "change": "Thêm trường subject cho 3 clip hành khách ghế sau (pexels_4612796, pexels_3048162, pexels_3048198) và clip ngoài xe pexels_4436481", "reason": "Minh bạch: nhãn gán cho người chính trong khung dù không phải tài xế"}
+  ],
+  "limitations": [
+    "Không tìm được clip ngáp trong xe có giấy phép mở trên Pexels, nên yawning chưa có đoạn nhãn nào",
+    "Đa số là cảnh quay điện ảnh/quảng cáo, không phải camera giám sát gắn cố định; nhiều clip camera bên hông hoặc quay cận tay",
+    "Đã đăng nhập HuggingFace (tài khoản Hung77) và truy cập được 4 bộ bigamma trong cabin, nhưng Readme.txt của cả 4 bộ ghi rõ là video tổng hợp bằng AI (Synthetic video data, VWU AI), clip 6 giây 1920×1080 24 khung/giây, không ghi giấy phép; vì không phải video thật và không rõ giấy phép nên không đưa vào bộ chấm này"
+  ],
+  "clips": [
+    {
+      "file": "pexels_9531462.mp4",
+      "source_url": "https://www.pexels.com/video/a-man-lighting-a-cigarette-while-sitting-in-a-car-9531462/",
+      "title": "A Man Lighting a Cigarette while Sitting in a Car",
+      "author": "Ron Lach",
+      "license": "Pexels License",
+      "split": "dev",
+      "dev_note": "Đã dùng để thiết kế/kiểm chứng luật edge trước khi chia split (bản 1 nằm trong test)",
+      "group": "ron_lach_night_driver",
+      "camera_view": "front",
+      "fps": 25,
+      "duration": 29.8,
+      "face_visible": [[0.0, 29.8]],
+      "segments": [
+        {"type": "head_turned", "start": 0.0, "end": 10.0, "note": "Cúi đầu nhìn xuống châm thuốc"},
+        {"type": "smoking", "start": 1.5, "end": 14.0, "note": "Đưa bật lửa châm thuốc, ngậm thuốc, nhả khói"},
+        {"type": "head_turned", "start": 14.5, "end": 20.5, "note": "Quay mặt nhìn sang trái"},
+        {"type": "smoking", "start": 21.0, "end": 27.0, "note": "Cầm thuốc đưa lên miệng rồi nhả khói"},
+        {"type": "head_turned", "start": 26.5, "end": 29.8, "note": "Nhìn sang trái"}
+      ]
+    },
+    {
+      "file": "pexels_9531463.mp4",
+      "source_url": "https://www.pexels.com/video/a-man-smoking-a-cigarette-while-sitting-in-a-car-9531463/",
+      "title": "A Man Smoking a Cigarette while Sitting in a Car",
+      "author": "Ron Lach",
+      "license": "Pexels License",
+      "split": "dev",
+      "dev_note": "Đã dùng để thiết kế/kiểm chứng luật edge trước khi chia split (bản 1 nằm trong test)",
+      "group": "ron_lach_night_driver",
+      "camera_view": "mirror",
+      "fps": 25,
+      "duration": 24.96,
+      "face_visible": [],
+      "segments": [
+        {"type": "smoking", "start": 0.0, "end": 11.5, "note": "Tay cầm điếu thuốc thò ra cửa sổ, mặt chỉ thấy nhỏ trong gương chiếu hậu"},
+        {"type": "smoking", "start": 17.5, "end": 24.96, "note": "Tay cầm điếu thuốc thò ra cửa sổ"}
+      ]
+    },
+    {
+      "file": "pexels_9531464.mp4",
+      "source_url": "https://www.pexels.com/video/a-tired-man-driving-a-car-9531464/",
+      "title": "A Tired Man Driving a Car",
+      "author": "Ron Lach",
+      "license": "Pexels License",
+      "split": "dev",
+      "dev_note": "Đã dùng để thiết kế/kiểm chứng luật edge trước khi chia split (bản 1 nằm trong test)",
+      "group": "ron_lach_night_driver",
+      "camera_view": "front",
+      "fps": 25,
+      "duration": 33.68,
+      "face_visible": [[0.0, 33.68]],
+      "segments": [
+        {"type": "head_turned", "start": 0.0, "end": 2.5, "note": "Mặt quay sang phải nhìn xuống"},
+        {"type": "drowsiness", "start": 9.0, "end": 12.0, "note": "Đầu ngả lắc sang bên, mắt lim dim rồi nhắm"},
+        {"type": "drowsiness", "start": 32.5, "end": 33.68, "note": "Mắt nhắm dần tới cuối clip"}
+      ]
+    },
+    {
+      "file": "pexels_9531459.mp4",
+      "source_url": "https://www.pexels.com/video/a-man-using-cellphone-while-sitting-inside-a-car-9531459/",
+      "title": "A Man Using Cellphone While Sitting Inside a Car",
+      "author": "Ron Lach",
+      "license": "Pexels License",
+      "split": "test",
+      "group": "ron_lach_night_driver",
+      "camera_view": "front",
+      "fps": 25,
+      "duration": 23.0,
+      "face_visible": [[0.0, 23.0]],
+      "segments": [
+        {"type": "phone_usage", "start": 0.0, "end": 23.0, "ignore": true, "note": "Cúi xem điện thoại dưới vô lăng, mặt được màn hình chiếu sáng; điện thoại khuất dưới khung, không khung nào thấy điện thoại nên không chấm"},
+        {"type": "head_turned", "start": 0.0, "end": 23.0, "note": "Cúi nhìn điện thoại 0–8 và 12,5–23 giây, nhìn sang trái 8–12,5 giây"}
+      ]
+    },
+    {
+      "file": "pexels_9531460.mp4",
+      "source_url": "https://www.pexels.com/video/a-man-smoking-a-cigarette-9531460/",
+      "title": "A Man Smoking a Cigarette",
+      "author": "Ron Lach",
+      "license": "Pexels License",
+      "split": "test",
+      "group": "ron_lach_night_driver",
+      "camera_view": "front",
+      "fps": 25,
+      "duration": 58.2,
+      "face_visible": [[0.0, 58.2]],
+      "segments": [
+        {"type": "head_turned", "start": 0.0, "end": 10.5, "note": "Cúi đầu châm thuốc"},
+        {"type": "smoking", "start": 1.5, "end": 16.5, "note": "Châm thuốc, ngậm thuốc, cầm thuốc, nhả khói"},
+        {"type": "smoking", "start": 21.0, "end": 27.5, "note": "Đưa thuốc lên miệng rồi cầm thuốc ra ngoài"},
+        {"type": "head_turned", "start": 37.0, "end": 38.5, "note": "Quay mặt sang phải"},
+        {"type": "smoking", "start": 41.5, "end": 48.0, "note": "Cầm thuốc hút, nhả khói"},
+        {"type": "drowsiness", "start": 53.0, "end": 54.5, "note": "Đầu gục xuống, mắt nhắm"},
+        {"type": "head_turned", "start": 55.0, "end": 58.2, "note": "Nhìn sang trái"}
+      ]
+    },
+    {
+      "file": "pexels_9530765.mp4",
+      "source_url": "https://www.pexels.com/video/a-man-driving-a-car-9530765/",
+      "title": "A Man Driving a Car",
+      "author": "Ron Lach",
+      "license": "Pexels License",
+      "split": "test",
+      "group": "ron_lach_night_driver",
+      "camera_view": "front",
+      "fps": 25,
+      "duration": 59.76,
+      "face_visible": [[0.0, 33.5], [46.0, 59.76]],
+      "segments": [
+        {"type": "head_turned", "start": 0.0, "end": 8.0, "note": "Quay mặt nhìn ra cửa sổ bên trái"},
+        {"type": "head_turned", "start": 12.0, "end": 13.0, "note": "Quay mặt sang phải"},
+        {"type": "head_turned", "start": 20.5, "end": 25.5, "note": "Nhìn sang trái"},
+        {"type": "hands_off_wheel", "start": 25.0, "end": 27.5, "note": "Tay phải rời vô lăng khua tay"},
+        {"type": "head_turned", "start": 47.0, "end": 48.5, "note": "Nhìn sang phải"}
+      ]
+    },
+    {
+      "file": "pexels_9530761.mp4",
+      "source_url": "https://www.pexels.com/video/man-driving-a-car-9530761/",
+      "title": "Man Driving a Car",
+      "author": "Ron Lach",
+      "license": "Pexels License",
+      "split": "test",
+      "group": "ron_lach_night_driver",
+      "camera_view": "front",
+      "fps": 25,
+      "duration": 35.44,
+      "face_visible": [[0.0, 35.44]],
+      "segments": [
+        {"type": "head_turned", "start": 2.5, "end": 5.0, "note": "Quay đầu nhìn sang trái"},
+        {"type": "head_turned", "start": 9.0, "end": 18.0, "note": "Nhìn sang trái lâu"},
+        {"type": "head_turned", "start": 24.0, "end": 25.5, "note": "Nhìn sang trái"},
+        {"type": "head_turned", "start": 28.0, "end": 30.5, "note": "Nhìn sang trái và xuống"},
+        {"type": "head_turned", "start": 32.0, "end": 34.0, "note": "Cúi nhìn xuống"}
+      ]
+    },
+    {
+      "file": "pexels_4281368.mp4",
+      "source_url": "https://www.pexels.com/video/a-man-inside-the-car-using-his-mobile-phone-4281368/",
+      "title": "A Man Inside the Car Using His Mobile Phone (đoạn 64–120 giây)",
+      "author": "WeStarMoney Rec",
+      "license": "Pexels License",
+      "split": "test",
+      "group": "westarmoney_denim_man",
+      "camera_view": "side",
+      "fps": 25,
+      "duration": 56.0,
+      "face_visible": [[0.0, 41.0]],
+      "segments": [
+        {"type": "phone_usage", "start": 0.0, "end": 56.0, "note": "Nhắn tin trên điện thoại 0–29 giây, nghe điện thoại 29–56 giây"},
+        {"type": "head_turned", "start": 0.0, "end": 29.0, "note": "Cúi nhìn điện thoại"}
+      ]
+    },
+    {
+      "file": "pexels_4281278.mp4",
+      "source_url": "https://www.pexels.com/video/a-close-up-shot-of-a-driver-inside-the-car-4281278/",
+      "title": "A Close-Up Shot of a Driver Inside the Car",
+      "author": "WeStarMoney Rec",
+      "license": "Pexels License",
+      "split": "test",
+      "group": "westarmoney_denim_man",
+      "camera_view": "side",
+      "fps": 25,
+      "duration": 40.64,
+      "face_visible": [[0.0, 40.64]],
+      "segments": [
+        {"type": "head_turned", "start": 0.0, "end": 24.5, "note": "Nhìn xuống ra phía cửa sổ bên phải"},
+        {"type": "head_turned", "start": 28.0, "end": 29.5, "note": "Nhìn xuống ra phía cửa sổ"}
+      ]
+    },
+    {
+      "file": "pexels_4612656.mp4",
+      "source_url": "https://www.pexels.com/video/a-man-and-woman-in-a-car-talking-on-the-phone-4612656/",
+      "title": "A Man and Woman in a Car Talking on the Phone",
+      "author": "cottonbro studio",
+      "license": "Pexels License",
+      "split": "test",
+      "group": "cottonbro_taxi",
+      "camera_view": "front",
+      "fps": 25,
+      "duration": 43.64,
+      "face_visible": [[0.0, 43.64]],
+      "note": "Hành khách phía sau nghe điện thoại; chỉ gán nhãn tài xế",
+      "segments": [
+        {"type": "head_turned", "start": 11.0, "end": 12.5, "note": "Tài xế nhìn sang trái"},
+        {"type": "head_turned", "start": 25.0, "end": 26.0, "note": "Tài xế nhìn sang trái"},
+        {"type": "head_turned", "start": 28.0, "end": 32.0, "note": "Tài xế nhìn sang trái"},
+        {"type": "head_turned", "start": 36.0, "end": 40.0, "note": "Tài xế nhìn sang trái"}
+      ]
+    },
+    {
+      "file": "pexels_4607377.mp4",
+      "source_url": "https://www.pexels.com/video/a-man-driving-a-car-with-a-woman-in-the-passenger-seat-4607377/",
+      "title": "A Man Driving a Car with a Woman in the Passenger Seat",
+      "author": "cottonbro studio",
+      "license": "Pexels License",
+      "split": "test",
+      "group": "cottonbro_taxi",
+      "camera_view": "front",
+      "fps": 25,
+      "duration": 31.56,
+      "face_visible": [[0.0, 31.56]],
+      "note": "Có hành khách phía sau trong khung; chỉ gán nhãn tài xế",
+      "segments": [
+        {"type": "head_turned", "start": 9.5, "end": 23.5, "note": "Tài xế quay mặt xuống phía hành khách bên trái"},
+        {"type": "head_turned", "start": 27.0, "end": 31.56, "note": "Cúi đầu cười, mắt nheo"}
+      ]
+    },
+    {
+      "file": "pexels_4612796.mp4",
+      "source_url": "https://www.pexels.com/video/a-man-sitting-in-a-car-using-his-phone-4612796/",
+      "title": "A Man Sitting in a Car Using His Phone",
+      "author": "cottonbro studio",
+      "license": "Pexels License",
+      "split": "test",
+      "group": "cottonbro_taxi",
+      "camera_view": "front",
+      "fps": 25,
+      "duration": 36.68,
+      "face_visible": [[0.0, 36.68]],
+      "subject": "passenger",
+      "note": "Hành khách ghế sau nhìn thẳng camera, dùng làm mẫu điện thoại",
+      "segments": [
+        {"type": "phone_usage", "start": 0.0, "end": 36.68, "note": "Cầm và bấm điện thoại cả clip"},
+        {"type": "head_turned", "start": 0.0, "end": 36.68, "note": "Cúi nhìn điện thoại"}
+      ]
+    },
+    {
+      "file": "pexels_3048162.mp4",
+      "source_url": "https://www.pexels.com/video/woman-inside-a-car-using-her-phone-3048162/",
+      "title": "Woman Inside a Car Using Her Phone",
+      "author": "fauxels",
+      "license": "Pexels License",
+      "split": "dev",
+      "dev_note": "Đã dùng để thiết kế/kiểm chứng luật edge trước khi chia split (bản 1 nằm trong test)",
+      "group": "fauxels_woman_car",
+      "camera_view": "front",
+      "fps": 24,
+      "duration": 8.083,
+      "face_visible": [[0.0, 8.083]],
+      "subject": "passenger",
+      "note": "Hành khách ngồi ghế sau",
+      "segments": [
+        {"type": "phone_usage", "start": 1.5, "end": 8.083, "note": "Cầm và nhìn điện thoại"},
+        {"type": "head_turned", "start": 0.0, "end": 8.083, "note": "Nhìn lên cửa sổ rồi cúi nhìn điện thoại"}
+      ]
+    },
+    {
+      "file": "pexels_3048167.mp4",
+      "source_url": "https://www.pexels.com/video/woman-on-the-driver-s-seat-of-a-car-smiling-while-texting-3048167/",
+      "title": "Woman on the Driver's Seat of a Car Smiling While Texting",
+      "author": "fauxels",
+      "license": "Pexels License",
+      "split": "test",
+      "group": "fauxels_woman_car",
+      "camera_view": "side",
+      "fps": 25,
+      "duration": 11.76,
+      "face_visible": [[0.0, 11.76]],
+      "segments": [
+        {"type": "phone_usage", "start": 0.0, "end": 11.76, "note": "Nhắn tin trên điện thoại ở ghế lái, ban đêm"},
+        {"type": "head_turned", "start": 0.0, "end": 2.0, "note": "Cúi nhìn điện thoại"},
+        {"type": "head_turned", "start": 4.0, "end": 11.76, "note": "Cúi nhìn điện thoại"}
+      ]
+    },
+    {
+      "file": "pexels_3048198.mp4",
+      "source_url": "https://www.pexels.com/video/woman-having-coffee-inside-a-car-3048198/",
+      "title": "Woman Having Coffee Inside a Car",
+      "author": "fauxels",
+      "license": "Pexels License",
+      "split": "test",
+      "group": "fauxels_woman_car",
+      "camera_view": "side",
+      "fps": 25,
+      "duration": 16.72,
+      "face_visible": [[0.0, 16.72]],
+      "subject": "passenger",
+      "note": "Hành khách ghế sau",
+      "segments": [
+        {"type": "head_turned", "start": 0.0, "end": 5.5, "note": "Nhìn ra cửa sổ"},
+        {"type": "drinking", "start": 7.0, "end": 12.5, "note": "Cầm cốc cà phê uống"},
+        {"type": "head_turned", "start": 12.5, "end": 16.72, "note": "Nhìn ra cửa sổ"}
+      ]
+    },
+    {
+      "file": "pexels_5290305.mp4",
+      "source_url": "https://www.pexels.com/video/man-answering-a-call-while-driving-5290305/",
+      "title": "Man Answering a Call While Driving",
+      "license": "Pexels License",
+      "split": "test",
+      "group": "sunglasses_driver_5290305",
+      "camera_view": "side",
+      "fps": 25,
+      "duration": 13.12,
+      "face_visible": [[0.0, 13.12]],
+      "segments": [
+        {"type": "phone_usage", "start": 0.0, "end": 13.12, "note": "Cầm điện thoại rồi nghe máy khi đang lái"}
+      ]
+    },
+    {
+      "file": "pexels_13278027.mp4",
+      "source_url": "https://www.pexels.com/video/face-of-man-in-car-13278027/",
+      "title": "Face of Man in Car",
+      "license": "Pexels License",
+      "split": "test",
+      "group": "bw_man_13278027",
+      "camera_view": "front",
+      "fps": 25,
+      "duration": 9.24,
+      "face_visible": [[0.0, 9.24]],
+      "segments": [
+        {"type": "head_turned", "start": 2.5, "end": 3.5, "note": "Quay mặt sang bên"},
+        {"type": "head_turned", "start": 5.5, "end": 7.0, "note": "Quay mặt sang bên"}
+      ]
+    },
+    {
+      "file": "pexels_9519998.mp4",
+      "source_url": "https://www.pexels.com/video/a-man-in-a-suit-driving-a-car-9519998/",
+      "title": "A Man in a Suit Driving a Car",
+      "license": "Pexels License",
+      "split": "test",
+      "group": "suit_driver_9519998",
+      "camera_view": "front",
+      "fps": 25,
+      "duration": 21.72,
+      "face_visible": [[0.0, 21.72]],
+      "segments": [
+        {"type": "head_turned", "start": 3.5, "end": 7.0, "note": "Nhìn sang trái"}
+      ]
+    },
+    {
+      "file": "pexels_34279540.mp4",
+      "source_url": "https://www.pexels.com/video/moody-night-drive-with-cigarette-in-hand-34279540/",
+      "title": "Moody Night Drive with Cigarette in Hand",
+      "license": "Pexels License",
+      "split": "dev",
+      "dev_note": "Đã dùng để thiết kế/kiểm chứng luật edge trước khi chia split (bản 1 nằm trong test)",
+      "group": "moody_night_34279",
+      "camera_view": "closeup_hands",
+      "fps": 25,
+      "duration": 10.96,
+      "face_visible": [],
+      "segments": [
+        {"type": "smoking", "start": 0.0, "end": 10.96, "note": "Tay cầm điếu thuốc trên vô lăng, không thấy mặt"}
+      ]
+    },
+    {
+      "file": "pexels_34279536.mp4",
+      "source_url": "https://www.pexels.com/video/moody-nighttime-cigar-in-car-scene-34279536/",
+      "title": "Moody Nighttime Cigar in Car Scene",
+      "license": "Pexels License",
+      "split": "test",
+      "group": "moody_night_34279",
+      "camera_view": "outside_car",
+      "fps": 25,
+      "duration": 29.32,
+      "face_visible": [[0.0, 29.32]],
+      "note": "Đen trắng, quay qua cửa kính rồi cận mặt nghiêng",
+      "segments": [
+        {"type": "smoking", "start": 0.0, "end": 29.32, "note": "Châm xì gà bằng bật lửa rồi hút"},
+        {"type": "drowsiness", "start": 13.0, "end": 29.32, "note": "Mắt nhắm liên tục khi rít xì gà (13,0 giây tới hết clip); trước đó mắt cụp nhìn bật lửa nên không tính"}
+      ]
+    },
+    {
+      "file": "pexels_8388281.mp4",
+      "source_url": "https://www.pexels.com/video/a-man-in-a-car-using-walkie-talkie-8388281/",
+      "title": "A Man in a Car Using Walkie Talkie",
+      "license": "Pexels License",
+      "split": "val",
+      "group": "night_detective_8388",
+      "camera_view": "front",
+      "fps": 25,
+      "duration": 30.96,
+      "face_visible": [[0.0, 30.96]],
+      "segments": [
+        {"type": "hands_off_wheel", "start": 2.0, "end": 24.5, "note": "Cầm bộ đàm nói và nghe (không phải điện thoại)"}
+      ]
+    },
+    {
+      "file": "pexels_8388354.mp4",
+      "source_url": "https://www.pexels.com/video/man-seated-inside-a-car-8388354/",
+      "title": "Man Seated Inside a Car",
+      "license": "Pexels License",
+      "split": "val",
+      "group": "night_detective_8388",
+      "camera_view": "front",
+      "fps": 25,
+      "duration": 15.76,
+      "face_visible": [[0.0, 15.76]],
+      "segments": [
+        {"type": "drowsiness", "start": 0.5, "end": 1.5, "note": "Tựa đầu vào cửa, mắt nhắm"},
+        {"type": "drowsiness", "start": 6.5, "end": 13.0, "note": "Tựa đầu, mắt nhắm ngủ gật"},
+        {"type": "head_turned", "start": 13.5, "end": 15.76, "note": "Cúi đầu, đưa tay dụi mặt"}
+      ]
+    },
+    {
+      "file": "pexels_8387579.mp4",
+      "source_url": "https://www.pexels.com/video/detective-drinking-coffee-and-eating-donut-inside-a-car-8387579/",
+      "title": "Detective Drinking Coffee and Eating Donut Inside a Car (đoạn 0–46 giây)",
+      "license": "Pexels License",
+      "split": "val",
+      "group": "night_detective_8388",
+      "camera_view": "side",
+      "fps": 25,
+      "duration": 46.0,
+      "face_visible": [[0.0, 46.0]],
+      "segments": [
+        {"type": "drinking", "start": 2.5, "end": 9.0, "note": "Uống cà phê"},
+        {"type": "drinking", "start": 13.0, "end": 20.0, "note": "Ăn bánh donut"},
+        {"type": "drinking", "start": 32.5, "end": 39.0, "note": "Uống cà phê"}
+      ]
+    },
+    {
+      "file": "pexels_5043944.mp4",
+      "source_url": "https://www.pexels.com/video/a-man-talking-on-the-phone-while-in-a-vehicle-5043944/",
+      "title": "A Man Talking on the Phone While in a Vehicle",
+      "license": "Pexels License",
+      "split": "val",
+      "group": "delivery_man_5043944",
+      "camera_view": "outside_car",
+      "fps": 25,
+      "duration": 8.88,
+      "face_visible": [[0.0, 8.88]],
+      "segments": [
+        {"type": "phone_usage", "start": 0.0, "end": 8.88, "note": "Cầm điện thoại rồi nghe máy trong buồng lái"},
+        {"type": "head_turned", "start": 0.0, "end": 2.0, "note": "Cúi nhìn điện thoại"}
+      ]
+    },
+    {
+      "file": "pexels_8641688.mp4",
+      "source_url": "https://www.pexels.com/video/close-up-video-of-a-man-smoking-cigarette-8641688/",
+      "title": "Close-up Video of a Man Smoking Cigarette",
+      "author": "cottonbro studio",
+      "license": "Pexels License",
+      "split": "val",
+      "group": "cottonbro_curly_smoker",
+      "camera_view": "side",
+      "fps": 25,
+      "duration": 22.0,
+      "face_visible": [[0.0, 22.0]],
+      "segments": [
+        {"type": "smoking", "start": 0.0, "end": 22.0, "note": "Cận mặt hút thuốc, nhả khói"}
+      ]
+    },
+    {
+      "file": "pexels_7154216.mp4",
+      "source_url": "https://www.pexels.com/video/man-inside-a-car-7154216/",
+      "title": "Man Inside a Car",
+      "license": "Pexels License",
+      "split": "val",
+      "group": "mirror_adjust_7154216",
+      "camera_view": "front",
+      "fps": 25,
+      "duration": 10.12,
+      "face_visible": [[0.0, 10.12]],
+      "segments": [
+        {"type": "hands_off_wheel", "start": 0.0, "end": 3.0, "note": "Chỉnh gương chiếu hậu"},
+        {"type": "head_turned", "start": 4.5, "end": 6.0, "note": "Nhìn sang bên"},
+        {"type": "hands_off_wheel", "start": 5.5, "end": 9.0, "note": "Chỉnh gương chiếu hậu"}
+      ]
+    },
+    {
+      "file": "pexels_9512599.mp4",
+      "source_url": "https://www.pexels.com/video/a-man-driving-a-car-with-his-hands-on-the-steering-wheel-9512599/",
+      "title": "A Man Driving a Car with His Hands on the Steering Wheel",
+      "author": "Oleh Sokolovsky",
+      "license": "Pexels License",
+      "split": "val",
+      "group": "oleh_sokolovsky_driver",
+      "camera_view": "front",
+      "fps": 25,
+      "duration": 22.24,
+      "face_visible": [[0.0, 22.24]],
+      "segments": [
+        {"type": "head_turned", "start": 4.0, "end": 7.0, "note": "Nhìn sang trái"}
+      ]
+    },
+    {
+      "file": "pexels_10466423.mp4",
+      "source_url": "https://www.pexels.com/video/female-police-officer-eating-doughnut-10466423/",
+      "title": "Female Police Officer Eating Doughnut",
+      "license": "Pexels License",
+      "split": "val",
+      "group": "police_woman_10466",
+      "camera_view": "side",
+      "fps": 25,
+      "duration": 19.92,
+      "face_visible": [[0.0, 19.92]],
+      "segments": [
+        {"type": "drinking", "start": 0.0, "end": 3.0, "note": "Ăn bánh donut"},
+        {"type": "hands_off_wheel", "start": 3.0, "end": 11.0, "note": "Vươn tay ra xa với đồ"},
+        {"type": "drinking", "start": 13.0, "end": 15.5, "note": "Đưa tay lên miệng ăn"}
+      ]
+    },
+    {
+      "file": "pexels_13802607.mp4",
+      "source_url": "https://www.pexels.com/video/a-person-driving-a-car-13802607/",
+      "title": "A Person Driving a Car",
+      "license": "Pexels License",
+      "split": "val",
+      "group": "hands_closeup_13802607",
+      "camera_view": "closeup_hands",
+      "fps": 25,
+      "duration": 12.48,
+      "face_visible": [],
+      "segments": []
+    },
+    {
+      "file": "pexels_4975733.mp4",
+      "source_url": "https://www.pexels.com/video/a-woman-driving-a-car-4975733/",
+      "title": "A Woman Driving a Car",
+      "license": "Pexels License",
+      "split": "val",
+      "group": "hands_closeup_4975733",
+      "camera_view": "closeup_hands",
+      "fps": 25,
+      "duration": 15.72,
+      "face_visible": [],
+      "segments": [
+        {"type": "hands_off_wheel", "start": 11.0, "end": 13.5, "note": "Tay trái rời vô lăng"}
+      ]
+    },
+    {
+      "file": "pexels_8630309.mp4",
+      "source_url": "https://www.pexels.com/video/person-driving-a-car-8630309/",
+      "title": "Person Driving a Car",
+      "license": "Pexels License",
+      "split": "val",
+      "group": "hands_closeup_8630309",
+      "camera_view": "closeup_hands",
+      "fps": 25,
+      "duration": 8.2,
+      "face_visible": [],
+      "segments": []
+    },
+    {
+      "file": "pexels_4436481.mp4",
+      "source_url": "https://www.pexels.com/video/4436481/",
+      "title": "Không rõ tiêu đề (clip có sẵn từ lượt trước, cảnh người đàn ông nhắn tin ở bàn)",
+      "license": "Pexels License",
+      "split": "val",
+      "group": "table_man_4436481",
+      "camera_view": "outside_car",
+      "fps": 25,
+      "duration": 8.96,
+      "face_visible": [[3.5, 8.96]],
+      "subject": "non_vehicle",
+      "note": "Không phải trong xe, giữ làm mẫu điện thoại; không có hướng phía trước nên không gán head_turned",
+      "segments": [
+        {"type": "phone_usage", "start": 0.0, "end": 3.0, "note": "Hai tay bấm điện thoại, chưa thấy mặt"}
+      ]
+    }
+  ]
+}
