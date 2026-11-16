@@ -1,0 +1,59 @@
+{
+  "name": "eye_state",
+  "task": "classification",
+  "version": "2.0.0",
+  "architecture": "resnet18",
+  "onnx_fp32": "eye_state_fp32.onnx",
+  "onnx_int8": "eye_state_int8.onnx",
+  "input_name": "input",
+  "output_name": "logits",
+  "input_crop": "eye",
+  "input_size": [
+    64,
+    64
+  ],
+  "color": "gray",
+  "mean": [
+    0.5
+  ],
+  "std": [
+    0.5
+  ],
+  "classes": [
+    "closed",
+    "open"
+  ],
+  "class_to_signal": {
+    "closed": "eye_closed"
+  },
+  "run_every_n_frames": 1,
+  "dataset": "MichalMlodawski/closed-open-eyes (HuggingFace) + MRL Eye Dataset (hồng ngoại thật, chia theo người) + Ezra23/eye_closed_data (HuggingFace, apache-2.0)",
+  "metrics": {
+    "accuracy": 0.993028,
+    "precision_macro": 0.99304,
+    "recall_macro": 0.99303,
+    "f1_macro": 0.993028
+  },
+  "metrics_by_source": {
+    "coe": {
+      "accuracy": 0.993028,
+      "precision_macro": 0.99304,
+      "recall_macro": 0.99303,
+      "f1_macro": 0.993028
+    },
+    "mrl": {
+      "accuracy": 0.982423,
+      "precision_macro": 0.982109,
+      "recall_macro": 0.982661,
+      "f1_macro": 0.982361
+    },
+    "ezra": {
+      "accuracy": 0.990476,
+      "precision_macro": 0.991073,
+      "recall_macro": 0.989642,
+      "f1_macro": 0.990323
+    }
+  },
+  "metrics_note": "metrics = tập test closed-open-eyes (kiểm chứng lại được qua FaceMesh + crop_regions); metrics_by_source.mrl = 9 người MRL chưa thấy khi huấn luyện",
+  "trained_at": "2026-09-15T00:58:39"
+}
