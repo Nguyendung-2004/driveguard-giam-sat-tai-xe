@@ -1,0 +1,53 @@
+{
+  "name": "yawn",
+  "task": "classification",
+  "version": "2.0.0",
+  "architecture": "small_cnn",
+  "onnx_fp32": "yawn_fp32.onnx",
+  "onnx_int8": "yawn_int8.onnx",
+  "input_name": "input",
+  "output_name": "logits",
+  "input_crop": "mouth",
+  "input_size": [
+    96,
+    96
+  ],
+  "color": "gray",
+  "mean": [
+    0.5
+  ],
+  "std": [
+    0.5
+  ],
+  "classes": [
+    "no_yawn",
+    "yawn"
+  ],
+  "class_to_signal": {
+    "yawn": "yawn"
+  },
+  "run_every_n_frames": 2,
+  "dataset": "c3rl/yawning-people (HuggingFace, ảnh AI) + bigamma cabin videos (HuggingFace, video tổng hợp do AI sinh, chia theo nhóm danh tính)",
+  "metrics": {
+    "accuracy": 0.98429,
+    "precision_macro": 0.984301,
+    "recall_macro": 0.984287,
+    "f1_macro": 0.98429
+  },
+  "metrics_by_source": {
+    "yp": {
+      "accuracy": 0.98429,
+      "precision_macro": 0.984301,
+      "recall_macro": 0.984287,
+      "f1_macro": 0.98429
+    },
+    "bigamma": {
+      "accuracy": 1.0,
+      "precision_macro": 1.0,
+      "recall_macro": 1.0,
+      "f1_macro": 1.0
+    }
+  },
+  "metrics_note": "metrics = tập test yawning-people (giống v1, kiểm chứng lại qua FaceMesh + crop_regions); metrics_by_source.bigamma = khung video tổng hợp của nhóm danh tính chưa thấy",
+  "trained_at": "2026-09-15T01:11:39"
+}
