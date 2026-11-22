@@ -1,0 +1,70 @@
+{
+  "name": "dms_objects",
+  "task": "detection",
+  "version": "1.0.0",
+  "architecture": "yolo11n",
+  "onnx_fp32": "dms_objects_fp32.onnx",
+  "onnx_int8": "dms_objects_int8.onnx",
+  "input_name": "images",
+  "output_name": "output0",
+  "input_crop": "full_frame",
+  "input_size": [
+    640,
+    640
+  ],
+  "letterbox": true,
+  "color": "rgb",
+  "mean": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "std": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "output_format": "yolov8",
+  "classes": [
+    "phone",
+    "cigarette",
+    "drink"
+  ],
+  "conf_threshold": 0.25,
+  "iou_threshold": 0.45,
+  "class_to_signal": {
+    "phone": "phone_usage",
+    "cigarette": "smoking",
+    "drink": "drinking"
+  },
+  "signal_region": {
+    "phone": "any",
+    "cigarette": "any",
+    "drink": "any"
+  },
+  "signal_region_without_face": {},
+  "max_box_face_ratio": {
+    "phone": 2.0,
+    "cigarette": 2.0,
+    "drink": 2.5
+  },
+  "near_face_signals": true,
+  "run_every_n_frames": 4,
+  "dataset": "Gộp 7 nguồn mở (DMS_dataset, AnywayLabs, Manuka, vibrantturtle, ảnh web hút thuốc QoDe/ccclllwww, video tổng hợp bigamma); train/val/test = 10123 / 2569 / 1998 ảnh, chia theo nhóm video/phiên/gần trùng; nhãn người cho cigarette/drink (DMS_dataset) và phone (Manuka), còn lại nhãn giả OWLv2 đã lọc",
+  "metrics": {
+    "map50": 0.8773,
+    "map50_95": 0.5682,
+    "precision": 0.8553,
+    "recall": 0.8204,
+    "map50_95_int8": 0.5595,
+    "map50_int8": 0.8732,
+    "scope": "test_all: 1998 ảnh test gộp mọi nguồn, trong đó 591 ảnh (29,6%) có nhãn giả OWLv2 (vibrantturtle, ảnh web hút thuốc, AnywayLabs, box phone trong vùng của DMS_dataset); map50/map50_95/precision/recall là PyTorch GPU lúc báo cáo, *_int8 là ONNX CPU",
+    "test_all_rerun_pytorch_gpu": {"map50": 0.8703, "map50_95": 0.5673, "precision": 0.8612, "recall": 0.7963},
+    "test_human": {"images": 1407, "boxes": {"phone": 203, "cigarette": 428, "drink": 340}, "map50": 0.8977, "map50_95": 0.5747, "precision": 0.8649, "recall": 0.8323, "map50_95_per_class": {"phone": 0.6401, "cigarette": 0.4793, "drink": 0.6046}},
+    "test_pseudo": {"images": 591, "map50": 0.8496, "map50_95": 0.5787, "precision": 0.8675, "recall": 0.7901},
+    "test_human_onnx_fp32_cpu": {"map50": 0.9012, "map50_95": 0.5676, "precision": 0.872, "recall": 0.8273},
+    "test_human_onnx_int8_cpu": {"map50": 0.8891, "map50_95": 0.5657, "precision": 0.8884, "recall": 0.797},
+    "rerun_note": "Chạy lại 2026-09-15 bằng YOLO(best.pt).val (Ultralytics 8.3.86, GPU, batch 16) và YOLO(onnx).val (CPU, batch 1) trên danh sách ảnh test lọc theo cột origin của manifest.csv; test_all chạy lại thấp hơn số báo cáo 0,007 mAP50. Độ đo chính nên đọc là test_human (chỉ nhãn người: phone của Manuka, cigarette/drink của DMS_dataset)"
+  },
+  "trained_at": "2026-09-15T07:26:59"
+}
