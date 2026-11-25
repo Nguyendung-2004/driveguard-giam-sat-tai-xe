@@ -1,0 +1,59 @@
+{
+  "name": "yawn",
+  "task": "classification",
+  "version": "3.0.0",
+  "architecture": "small_cnn",
+  "onnx_fp32": "yawn_fp32.onnx",
+  "onnx_int8": "yawn_int8.onnx",
+  "input_name": "input",
+  "output_name": "logits",
+  "input_crop": "mouth",
+  "input_size": [
+    96,
+    96
+  ],
+  "color": "gray",
+  "mean": [
+    0.5
+  ],
+  "std": [
+    0.5
+  ],
+  "classes": [
+    "no_yawn",
+    "yawn"
+  ],
+  "class_to_signal": {
+    "yawn": "yawn"
+  },
+  "run_every_n_frames": 2,
+  "dataset": "DMD Drowsiness (Vicomtech, video tài xế thật, chia theo người) + c3rl/yawning-people (ảnh AI) + bigamma cabin videos (video AI, chia theo nhóm danh tính)",
+  "metrics": {
+    "accuracy": 0.996787,
+    "precision_macro": 0.997575,
+    "recall_macro": 0.98366,
+    "f1_macro": 0.990494
+  },
+  "metrics_by_source": {
+    "yp": {
+      "accuracy": 0.974044,
+      "precision_macro": 0.974381,
+      "recall_macro": 0.974063,
+      "f1_macro": 0.97404
+    },
+    "bigamma": {
+      "accuracy": 0.999054,
+      "precision_macro": 0.973684,
+      "recall_macro": 0.999519,
+      "f1_macro": 0.986246
+    },
+    "dmd": {
+      "accuracy": 0.996787,
+      "precision_macro": 0.997575,
+      "recall_macro": 0.98366,
+      "f1_macro": 0.990494
+    }
+  },
+  "metrics_note": "metrics = khung vùng miệng của tài xế DMD thuộc tập test (người chưa thấy khi huấn luyện); metrics_by_source gồm thêm yawning-people và bigamma",
+  "trained_at": "2026-10-25T10:12:22"
+}
