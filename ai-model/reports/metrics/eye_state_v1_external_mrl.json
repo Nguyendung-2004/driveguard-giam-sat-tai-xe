@@ -1,0 +1,319 @@
+{
+  "name": "eye_state",
+  "external_dataset": "MRL Eye Dataset (mrlEyes_2018_01, http://mrl.cs.vsb.cz/eyedataset)",
+  "images": 84898,
+  "class_counts": {
+    "closed": 41946,
+    "open": 42952
+  },
+  "subjects": 37,
+  "protocol": "Kiểm thử chéo dataset, không huấn luyện/tinh chỉnh trên MRL. Ảnh MRL là vùng mắt hồng ngoại cắt sẵn (cắt sát mắt theo cách của tác giả dataset), KHÔNG cắt bằng dgcore.face_geometry.crop_regions vì không có ảnh khuôn mặt gốc; chỉ áp dụng prepare_array. Cách cắt, miền ảnh (IR, độ phân giải thấp) và từng mắt đơn lẻ khác với pipeline triển khai nên đây là đánh giá khả năng tổng quát hóa, không thay thế tập test chính.",
+  "label_mapping": "eye_state 0 → closed, 1 → open (theo tên file)",
+  "architectures": [
+    {
+      "arch": "small_cnn",
+      "selected": false,
+      "fp32": {
+        "accuracy": 0.795873,
+        "precision_macro": 0.811036,
+        "recall_macro": 0.797167,
+        "f1_macro": 0.793818,
+        "specificity_macro": 0.797167,
+        "per_class": {
+          "closed": {
+            "precision": 0.739334,
+            "recall": 0.906427,
+            "f1": 0.814398,
+            "specificity": 0.687907,
+            "support": 41946
+          },
+          "open": {
+            "precision": 0.882738,
+            "recall": 0.687907,
+            "f1": 0.773239,
+            "specificity": 0.906427,
+            "support": 42952
+          }
+        },
+        "confusion_matrix": [
+          [
+            38021,
+            3925
+          ],
+          [
+            13405,
+            29547
+          ]
+        ],
+        "samples": 84898,
+        "roc_auc": 0.885908
+      },
+      "int8": {
+        "accuracy": 0.795979,
+        "precision_macro": 0.811451,
+        "recall_macro": 0.797286,
+        "f1_macro": 0.793882,
+        "specificity_macro": 0.797286,
+        "per_class": {
+          "closed": {
+            "precision": 0.739008,
+            "recall": 0.907595,
+            "f1": 0.814671,
+            "specificity": 0.686976,
+            "support": 41946
+          },
+          "open": {
+            "precision": 0.883893,
+            "recall": 0.686976,
+            "f1": 0.773092,
+            "specificity": 0.907595,
+            "support": 42952
+          }
+        },
+        "confusion_matrix": [
+          [
+            38070,
+            3876
+          ],
+          [
+            13445,
+            29507
+          ]
+        ],
+        "samples": 84898,
+        "roc_auc": 0.886194
+      }
+    },
+    {
+      "arch": "mobilenet_v3_small",
+      "selected": true,
+      "fp32": {
+        "accuracy": 0.834778,
+        "precision_macro": 0.836364,
+        "recall_macro": 0.835183,
+        "f1_macro": 0.834681,
+        "specificity_macro": 0.835183,
+        "per_class": {
+          "closed": {
+            "precision": 0.810122,
+            "recall": 0.869356,
+            "f1": 0.838694,
+            "specificity": 0.80101,
+            "support": 41946
+          },
+          "open": {
+            "precision": 0.862605,
+            "recall": 0.80101,
+            "f1": 0.830667,
+            "specificity": 0.869356,
+            "support": 42952
+          }
+        },
+        "confusion_matrix": [
+          [
+            36466,
+            5480
+          ],
+          [
+            8547,
+            34405
+          ]
+        ],
+        "samples": 84898,
+        "roc_auc": 0.902592
+      },
+      "fp32_by_glasses": {
+        "0": 0.873508,
+        "1": 0.736511
+      },
+      "fp32_by_sensor": {
+        "RealSense SR300 640x480": 0.839169,
+        "IDS Imaging 1280x1024": 0.786441,
+        "Aptina 752x480": 0.933068
+      },
+      "int8": {
+        "accuracy": 0.72527,
+        "precision_macro": 0.737313,
+        "recall_macro": 0.726565,
+        "f1_macro": 0.72246,
+        "specificity_macro": 0.726565,
+        "per_class": {
+          "closed": {
+            "precision": 0.68081,
+            "recall": 0.835813,
+            "f1": 0.750391,
+            "specificity": 0.617317,
+            "support": 41946
+          },
+          "open": {
+            "precision": 0.793815,
+            "recall": 0.617317,
+            "f1": 0.694528,
+            "specificity": 0.835813,
+            "support": 42952
+          }
+        },
+        "confusion_matrix": [
+          [
+            35059,
+            6887
+          ],
+          [
+            16437,
+            26515
+          ]
+        ],
+        "samples": 84898,
+        "roc_auc": 0.809035
+      }
+    },
+    {
+      "arch": "resnet18",
+      "selected": false,
+      "fp32": {
+        "accuracy": 0.836875,
+        "precision_macro": 0.856091,
+        "recall_macro": 0.83825,
+        "f1_macro": 0.835016,
+        "specificity_macro": 0.83825,
+        "per_class": {
+          "closed": {
+            "precision": 0.770356,
+            "recall": 0.954322,
+            "f1": 0.852527,
+            "specificity": 0.722178,
+            "support": 41946
+          },
+          "open": {
+            "precision": 0.941825,
+            "recall": 0.722178,
+            "f1": 0.817505,
+            "specificity": 0.954322,
+            "support": 42952
+          }
+        },
+        "confusion_matrix": [
+          [
+            40030,
+            1916
+          ],
+          [
+            11933,
+            31019
+          ]
+        ],
+        "samples": 84898,
+        "roc_auc": 0.93179
+      },
+      "int8": {
+        "accuracy": 0.827923,
+        "precision_macro": 0.849851,
+        "recall_macro": 0.829403,
+        "f1_macro": 0.825613,
+        "specificity_macro": 0.829403,
+        "per_class": {
+          "closed": {
+            "precision": 0.759251,
+            "recall": 0.954322,
+            "f1": 0.845683,
+            "specificity": 0.704484,
+            "support": 41946
+          },
+          "open": {
+            "precision": 0.940451,
+            "recall": 0.704484,
+            "f1": 0.805543,
+            "specificity": 0.954322,
+            "support": 42952
+          }
+        },
+        "confusion_matrix": [
+          [
+            40030,
+            1916
+          ],
+          [
+            12693,
+            30259
+          ]
+        ],
+        "samples": 84898,
+        "roc_auc": 0.927171
+      }
+    },
+    {
+      "arch": "efficientnet_b0",
+      "selected": false,
+      "fp32": {
+        "accuracy": 0.856722,
+        "precision_macro": 0.858038,
+        "recall_macro": 0.856361,
+        "f1_macro": 0.856485,
+        "specificity_macro": 0.856361,
+        "per_class": {
+          "closed": {
+            "precision": 0.876987,
+            "recall": 0.825848,
+            "f1": 0.85065,
+            "specificity": 0.886874,
+            "support": 41946
+          },
+          "open": {
+            "precision": 0.83909,
+            "recall": 0.886874,
+            "f1": 0.86232,
+            "specificity": 0.825848,
+            "support": 42952
+          }
+        },
+        "confusion_matrix": [
+          [
+            34641,
+            7305
+          ],
+          [
+            4859,
+            38093
+          ]
+        ],
+        "samples": 84898,
+        "roc_auc": 0.93112
+      },
+      "int8": {
+        "accuracy": 0.742691,
+        "precision_macro": 0.809791,
+        "recall_macro": 0.745427,
+        "f1_macro": 0.729348,
+        "specificity_macro": 0.745427,
+        "per_class": {
+          "closed": {
+            "precision": 0.662622,
+            "recall": 0.976303,
+            "f1": 0.789444,
+            "specificity": 0.514551,
+            "support": 41946
+          },
+          "open": {
+            "precision": 0.95696,
+            "recall": 0.514551,
+            "f1": 0.669251,
+            "specificity": 0.976303,
+            "support": 42952
+          }
+        },
+        "confusion_matrix": [
+          [
+            40952,
+            994
+          ],
+          [
+            20851,
+            22101
+          ]
+        ],
+        "samples": 84898,
+        "roc_auc": 0.869486
+      }
+    }
+  ]
+}

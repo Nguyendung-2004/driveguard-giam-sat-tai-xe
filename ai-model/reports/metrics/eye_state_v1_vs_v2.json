@@ -1,0 +1,530 @@
+{
+  "name": "eye_state",
+  "v1": {
+    "version": "1.0.0",
+    "architecture": "mobilenet_v3_small",
+    "files": {
+      "fp32": "eye_state_v1_fp32.onnx",
+      "int8": "eye_state_v1_int8.onnx"
+    }
+  },
+  "v2": {
+    "version": "2.0.0",
+    "architecture": "resnet18",
+    "onnx_int8_published": true
+  },
+  "protocol": "Cùng tập test cho cả hai phiên bản: closed-open-eyes test (3.299 ảnh, giống v1), MRL 9 người test (16.954 ảnh, v2 chưa thấy những người này; v1 chưa thấy MRL), Ezra23 test (525 ảnh, chia theo ảnh gốc). Mọi số là onnxruntime CPU.",
+  "test_sets": {
+    "coe": {
+      "label": "closed-open-eyes (ảnh AI, cắt FaceMesh)",
+      "images": 3299
+    },
+    "mrl": {
+      "label": "MRL Eye (hồng ngoại thật, người chưa thấy)",
+      "images": 16954
+    },
+    "ezra": {
+      "label": "Ezra23/eye_closed_data (ảnh thật)",
+      "images": 525
+    }
+  },
+  "v1_fp32": {
+    "coe": {
+      "accuracy": 0.995453,
+      "precision_macro": 0.995456,
+      "recall_macro": 0.995452,
+      "f1_macro": 0.995453,
+      "specificity_macro": 0.995452,
+      "roc_auc": 0.999877,
+      "closed_recall": 0.996366,
+      "open_recall": 0.994539,
+      "samples": 3299
+    },
+    "mrl": {
+      "accuracy": 0.798337,
+      "precision_macro": 0.814945,
+      "recall_macro": 0.805468,
+      "f1_macro": 0.7976,
+      "specificity_macro": 0.805468,
+      "roc_auc": 0.883966,
+      "closed_recall": 0.917213,
+      "open_recall": 0.693724,
+      "samples": 16954
+    },
+    "ezra": {
+      "accuracy": 0.889524,
+      "precision_macro": 0.88978,
+      "recall_macro": 0.88559,
+      "f1_macro": 0.887346,
+      "specificity_macro": 0.88559,
+      "roc_auc": 0.946712,
+      "closed_recall": 0.852814,
+      "open_recall": 0.918367,
+      "samples": 525
+    }
+  },
+  "v1_int8": {
+    "coe": {
+      "accuracy": 0.987269,
+      "precision_macro": 0.987416,
+      "recall_macro": 0.987261,
+      "f1_macro": 0.987267,
+      "specificity_macro": 0.987261,
+      "roc_auc": 0.999465,
+      "closed_recall": 0.99576,
+      "open_recall": 0.978762,
+      "samples": 3299
+    },
+    "mrl": {
+      "accuracy": 0.692108,
+      "precision_macro": 0.726581,
+      "recall_macro": 0.703337,
+      "f1_macro": 0.686727,
+      "specificity_macro": 0.703337,
+      "roc_auc": 0.793959,
+      "closed_recall": 0.879284,
+      "open_recall": 0.52739,
+      "samples": 16954
+    },
+    "ezra": {
+      "accuracy": 0.737143,
+      "precision_macro": 0.760844,
+      "recall_macro": 0.753247,
+      "f1_macro": 0.736638,
+      "specificity_macro": 0.753247,
+      "roc_auc": 0.858409,
+      "closed_recall": 0.887446,
+      "open_recall": 0.619048,
+      "samples": 525
+    }
+  },
+  "v2_fp32": {
+    "coe": {
+      "accuracy": 0.993028,
+      "precision_macro": 0.99304,
+      "recall_macro": 0.99303,
+      "f1_macro": 0.993028,
+      "specificity_macro": 0.99303,
+      "roc_auc": 0.999875,
+      "closed_recall": 0.990309,
+      "open_recall": 0.995752,
+      "samples": 3299
+    },
+    "mrl": {
+      "accuracy": 0.982423,
+      "precision_macro": 0.982109,
+      "recall_macro": 0.982661,
+      "f1_macro": 0.982361,
+      "specificity_macro": 0.982661,
+      "roc_auc": 0.998514,
+      "closed_recall": 0.986391,
+      "open_recall": 0.978931,
+      "samples": 16954
+    },
+    "ezra": {
+      "accuracy": 0.990476,
+      "precision_macro": 0.991073,
+      "recall_macro": 0.989642,
+      "f1_macro": 0.990323,
+      "specificity_macro": 0.989642,
+      "roc_auc": 0.999838,
+      "closed_recall": 0.982684,
+      "open_recall": 0.996599,
+      "samples": 525
+    }
+  },
+  "v2_int8": {
+    "coe": {
+      "accuracy": 0.993331,
+      "precision_macro": 0.993341,
+      "recall_macro": 0.993333,
+      "f1_macro": 0.993331,
+      "specificity_macro": 0.993333,
+      "roc_auc": 0.999878,
+      "closed_recall": 0.990915,
+      "open_recall": 0.995752,
+      "samples": 3299
+    },
+    "mrl": {
+      "accuracy": 0.982069,
+      "precision_macro": 0.981726,
+      "recall_macro": 0.982351,
+      "f1_macro": 0.982009,
+      "specificity_macro": 0.982351,
+      "roc_auc": 0.998532,
+      "closed_recall": 0.986769,
+      "open_recall": 0.977933,
+      "samples": 16954
+    },
+    "ezra": {
+      "accuracy": 0.990476,
+      "precision_macro": 0.991073,
+      "recall_macro": 0.989642,
+      "f1_macro": 0.990323,
+      "specificity_macro": 0.989642,
+      "roc_auc": 0.999838,
+      "closed_recall": 0.982684,
+      "open_recall": 0.996599,
+      "samples": 525
+    }
+  },
+  "accuracy_change_points_fp32": {
+    "coe": -0.243,
+    "mrl": 18.409,
+    "ezra": 10.095
+  },
+  "v1_fp32_mrl_breakdown": {
+    "glasses": {
+      "không kính": {
+        "images": 11658,
+        "accuracy": 0.846972,
+        "closed_recall": 0.902791,
+        "open_recall": 0.784389
+      },
+      "có kính": {
+        "images": 5296,
+        "accuracy": 0.691276,
+        "closed_recall": 0.967306,
+        "open_recall": 0.552243
+      }
+    },
+    "sensor": {
+      "RealSense SR300 640x480": {
+        "images": 10792,
+        "accuracy": 0.857116,
+        "closed_recall": 0.915694,
+        "open_recall": 0.704902
+      },
+      "IDS Imaging 1280x1024": {
+        "images": 6162,
+        "accuracy": 0.695391,
+        "closed_recall": 1.0,
+        "open_recall": 0.688154
+      }
+    },
+    "reflections": {
+      "không phản xạ": {
+        "images": 11472,
+        "accuracy": 0.85591,
+        "closed_recall": 0.914475,
+        "open_recall": 0.750366
+      },
+      "phản xạ thấp": {
+        "images": 1036,
+        "accuracy": 0.878378,
+        "closed_recall": 0.90566,
+        "open_recall": 0.869001
+      },
+      "phản xạ cao": {
+        "images": 4446,
+        "accuracy": 0.631129,
+        "closed_recall": 0.996587,
+        "open_recall": 0.605346
+      }
+    },
+    "lighting": {
+      "ánh sáng kém": {
+        "images": 6239,
+        "accuracy": 0.826414,
+        "closed_recall": 0.884885,
+        "open_recall": 0.731738
+      },
+      "ánh sáng tốt": {
+        "images": 10715,
+        "accuracy": 0.781988,
+        "closed_recall": 0.947781,
+        "open_recall": 0.680078
+      }
+    },
+    "subject": {
+      "s0003": {
+        "images": 679,
+        "accuracy": 0.749632,
+        "closed_recall": 0.851521,
+        "open_recall": 0.275
+      },
+      "s0004": {
+        "images": 1069,
+        "accuracy": 0.959775,
+        "closed_recall": 0.959775,
+        "open_recall": null
+      },
+      "s0007": {
+        "images": 624,
+        "accuracy": 0.504808,
+        "closed_recall": 0.497553,
+        "open_recall": 0.909091
+      },
+      "s0016": {
+        "images": 1889,
+        "accuracy": 0.848597,
+        "closed_recall": 0.924242,
+        "open_recall": 0.098266
+      },
+      "s0018": {
+        "images": 4410,
+        "accuracy": 0.880272,
+        "closed_recall": 0.981838,
+        "open_recall": 0.36061
+      },
+      "s0020": {
+        "images": 704,
+        "accuracy": 0.884943,
+        "closed_recall": 0.6,
+        "open_recall": 0.895434
+      },
+      "s0028": {
+        "images": 736,
+        "accuracy": 0.891304,
+        "closed_recall": 0.923077,
+        "open_recall": 0.890733
+      },
+      "s0032": {
+        "images": 6162,
+        "accuracy": 0.695391,
+        "closed_recall": 1.0,
+        "open_recall": 0.688154
+      },
+      "s0033": {
+        "images": 681,
+        "accuracy": 0.933921,
+        "closed_recall": 0.862385,
+        "open_recall": 0.947552
+      }
+    }
+  },
+  "v2_fp32_mrl_breakdown": {
+    "glasses": {
+      "không kính": {
+        "images": 11658,
+        "accuracy": 0.986533,
+        "closed_recall": 0.989127,
+        "open_recall": 0.983624
+      },
+      "có kính": {
+        "images": 5296,
+        "accuracy": 0.973376,
+        "closed_recall": 0.976888,
+        "open_recall": 0.971607
+      }
+    },
+    "sensor": {
+      "RealSense SR300 640x480": {
+        "images": 10792,
+        "accuracy": 0.981838,
+        "closed_recall": 0.988451,
+        "open_recall": 0.964655
+      },
+      "IDS Imaging 1280x1024": {
+        "images": 6162,
+        "accuracy": 0.983447,
+        "closed_recall": 0.874126,
+        "open_recall": 0.986044
+      }
+    },
+    "reflections": {
+      "không phản xạ": {
+        "images": 11472,
+        "accuracy": 0.985966,
+        "closed_recall": 0.988344,
+        "open_recall": 0.981681
+      },
+      "phản xạ thấp": {
+        "images": 1036,
+        "accuracy": 0.997104,
+        "closed_recall": 0.996226,
+        "open_recall": 0.997406
+      },
+      "phản xạ cao": {
+        "images": 4446,
+        "accuracy": 0.969861,
+        "closed_recall": 0.928328,
+        "open_recall": 0.972791
+      }
+    },
+    "lighting": {
+      "ánh sáng kém": {
+        "images": 6239,
+        "accuracy": 0.979484,
+        "closed_recall": 0.984962,
+        "open_recall": 0.970613
+      },
+      "ánh sáng tốt": {
+        "images": 10715,
+        "accuracy": 0.984134,
+        "closed_recall": 0.987742,
+        "open_recall": 0.981917
+      }
+    },
+    "subject": {
+      "s0003": {
+        "images": 679,
+        "accuracy": 0.988218,
+        "closed_recall": 1.0,
+        "open_recall": 0.933333
+      },
+      "s0004": {
+        "images": 1069,
+        "accuracy": 0.990645,
+        "closed_recall": 0.990645,
+        "open_recall": null
+      },
+      "s0007": {
+        "images": 624,
+        "accuracy": 0.996795,
+        "closed_recall": 0.996737,
+        "open_recall": 1.0
+      },
+      "s0016": {
+        "images": 1889,
+        "accuracy": 0.977237,
+        "closed_recall": 0.988928,
+        "open_recall": 0.861272
+      },
+      "s0018": {
+        "images": 4410,
+        "accuracy": 0.976871,
+        "closed_recall": 0.989699,
+        "open_recall": 0.911234
+      },
+      "s0020": {
+        "images": 704,
+        "accuracy": 0.997159,
+        "closed_recall": 0.92,
+        "open_recall": 1.0
+      },
+      "s0028": {
+        "images": 736,
+        "accuracy": 0.98913,
+        "closed_recall": 0.923077,
+        "open_recall": 0.990318
+      },
+      "s0032": {
+        "images": 6162,
+        "accuracy": 0.983447,
+        "closed_recall": 0.874126,
+        "open_recall": 0.986044
+      },
+      "s0033": {
+        "images": 681,
+        "accuracy": 0.969163,
+        "closed_recall": 0.834862,
+        "open_recall": 0.994755
+      }
+    }
+  },
+  "v2_int8_published": true,
+  "v2_int8_decision": "INT8 đạt ngưỡng trên val gộp và từng nguồn, và trên test mọi nguồn (gồm MRL) giảm ≤ 2 điểm %.",
+  "gaze_down": {
+    "source": "reports/metrics/eye_state_gaze_down.json",
+    "mpiigaze_overall": {
+      "images": 4900,
+      "v1_fp32_closed_rate": 0.213673,
+      "v1_int8_closed_rate": 0.548163,
+      "v2_fp32_closed_rate": 0.065306,
+      "v2_int8_closed_rate": 0.064694,
+      "ear_below_0_21_rate": 0.009592
+    },
+    "mpiigaze_gaze_down_ge_15deg": {
+      "images": 2100,
+      "v1_fp32_closed_rate": 0.35381,
+      "v1_int8_closed_rate": 0.71,
+      "v2_fp32_closed_rate": 0.10619,
+      "v2_int8_closed_rate": 0.105714,
+      "ear_below_0_21_rate": 0.015714
+    },
+    "mpiigaze_by_gaze_down_angle": {
+      "< 0°": {
+        "images": 700,
+        "v1_fp32_closed_rate": 0.061429,
+        "v1_fp32_mean_p_closed": 0.110717,
+        "v1_int8_closed_rate": 0.318571,
+        "v1_int8_mean_p_closed": 0.392524,
+        "v2_fp32_closed_rate": 0.015714,
+        "v2_fp32_mean_p_closed": 0.073674,
+        "v2_int8_closed_rate": 0.014286,
+        "v2_int8_mean_p_closed": 0.074516,
+        "ear_below_0_21_rate": 0.001429,
+        "ear_mean": 0.310679
+      },
+      "0–5°": {
+        "images": 700,
+        "v1_fp32_closed_rate": 0.054286,
+        "v1_fp32_mean_p_closed": 0.113251,
+        "v1_int8_closed_rate": 0.362857,
+        "v1_int8_mean_p_closed": 0.410513,
+        "v2_fp32_closed_rate": 0.018571,
+        "v2_fp32_mean_p_closed": 0.07573,
+        "v2_int8_closed_rate": 0.018571,
+        "v2_int8_mean_p_closed": 0.077109,
+        "ear_below_0_21_rate": 0.0,
+        "ear_mean": 0.308235
+      },
+      "5–10°": {
+        "images": 700,
+        "v1_fp32_closed_rate": 0.115714,
+        "v1_fp32_mean_p_closed": 0.162854,
+        "v1_int8_closed_rate": 0.454286,
+        "v1_int8_mean_p_closed": 0.47546,
+        "v2_fp32_closed_rate": 0.035714,
+        "v2_fp32_mean_p_closed": 0.108535,
+        "v2_int8_closed_rate": 0.035714,
+        "v2_int8_mean_p_closed": 0.111409,
+        "ear_below_0_21_rate": 0.007143,
+        "ear_mean": 0.300943
+      },
+      "10–15°": {
+        "images": 700,
+        "v1_fp32_closed_rate": 0.202857,
+        "v1_fp32_mean_p_closed": 0.244034,
+        "v1_int8_closed_rate": 0.571429,
+        "v1_int8_mean_p_closed": 0.549872,
+        "v2_fp32_closed_rate": 0.068571,
+        "v2_fp32_mean_p_closed": 0.159266,
+        "v2_int8_closed_rate": 0.067143,
+        "v2_int8_mean_p_closed": 0.163316,
+        "ear_below_0_21_rate": 0.011429,
+        "ear_mean": 0.295911
+      },
+      "15–20°": {
+        "images": 700,
+        "v1_fp32_closed_rate": 0.278571,
+        "v1_fp32_mean_p_closed": 0.315565,
+        "v1_int8_closed_rate": 0.674286,
+        "v1_int8_mean_p_closed": 0.614178,
+        "v2_fp32_closed_rate": 0.084286,
+        "v2_fp32_mean_p_closed": 0.201475,
+        "v2_int8_closed_rate": 0.081429,
+        "v2_int8_mean_p_closed": 0.206092,
+        "ear_below_0_21_rate": 0.01,
+        "ear_mean": 0.289873
+      },
+      "20–25°": {
+        "images": 700,
+        "v1_fp32_closed_rate": 0.364286,
+        "v1_fp32_mean_p_closed": 0.403596,
+        "v1_int8_closed_rate": 0.717143,
+        "v1_int8_mean_p_closed": 0.657388,
+        "v2_fp32_closed_rate": 0.115714,
+        "v2_fp32_mean_p_closed": 0.246683,
+        "v2_int8_closed_rate": 0.12,
+        "v2_int8_mean_p_closed": 0.251333,
+        "ear_below_0_21_rate": 0.011429,
+        "ear_mean": 0.284393
+      },
+      "≥ 25°": {
+        "images": 700,
+        "v1_fp32_closed_rate": 0.418571,
+        "v1_fp32_mean_p_closed": 0.457371,
+        "v1_int8_closed_rate": 0.738571,
+        "v1_int8_mean_p_closed": 0.670349,
+        "v2_fp32_closed_rate": 0.118571,
+        "v2_fp32_mean_p_closed": 0.251836,
+        "v2_int8_closed_rate": 0.115714,
+        "v2_int8_mean_p_closed": 0.255665,
+        "ear_below_0_21_rate": 0.025714,
+        "ear_mean": 0.273663
+      }
+    }
+  }
+}

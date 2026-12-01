@@ -1,0 +1,1108 @@
+{
+  "model": "behavior",
+  "architecture": "resnet18",
+  "classes": [
+    "safe_driving",
+    "texting_right",
+    "phone_right",
+    "texting_left",
+    "phone_left",
+    "operating_radio",
+    "drinking",
+    "reaching_behind",
+    "hair_makeup",
+    "talking_to_passenger"
+  ],
+  "labels_vi": [
+    "Lái xe an toàn",
+    "Nhắn tin tay phải",
+    "Gọi điện tay phải",
+    "Nhắn tin tay trái",
+    "Gọi điện tay trái",
+    "Chỉnh radio",
+    "Uống nước",
+    "Với ra phía sau",
+    "Chỉnh tóc, trang điểm",
+    "Nói chuyện với hành khách"
+  ],
+  "class_to_signal": {
+    "texting_right": "phone_usage",
+    "phone_right": "phone_usage",
+    "texting_left": "phone_usage",
+    "phone_left": "phone_usage",
+    "drinking": "drinking",
+    "operating_radio": "hands_off_wheel",
+    "reaching_behind": "hands_off_wheel",
+    "hair_makeup": "hands_off_wheel"
+  },
+  "dataset": "State Farm Distracted Driver Detection (gymprathap/Driver-Distracted-Dataset, HuggingFace) - chia theo tài xế",
+  "split_method": "Chia theo tài xế (subject), seed 42: 18 tài xế train, 4 tài xế val, 4 tài xế test; không tài xế nào xuất hiện ở hai tập",
+  "split_details": {
+    "dataset": "State Farm Distracted Driver Detection (gymprathap/Driver-Distracted-Dataset, HuggingFace)",
+    "classes": [
+      "c0",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9"
+    ],
+    "subjects": {
+      "train": [
+        "p002",
+        "p012",
+        "p014",
+        "p015",
+        "p016",
+        "p024",
+        "p026",
+        "p041",
+        "p045",
+        "p047",
+        "p049",
+        "p051",
+        "p052",
+        "p061",
+        "p064",
+        "p066",
+        "p072",
+        "p075"
+      ],
+      "val": [
+        "p021",
+        "p022",
+        "p039",
+        "p056"
+      ],
+      "test": [
+        "p035",
+        "p042",
+        "p050",
+        "p081"
+      ]
+    },
+    "total_images": 22424,
+    "counts": {
+      "train": 15457,
+      "val": 3915,
+      "test": 3052
+    },
+    "class_counts": {
+      "train": {
+        "c0": 1703,
+        "c1": 1589,
+        "c2": 1616,
+        "c3": 1618,
+        "c4": 1613,
+        "c5": 1587,
+        "c6": 1611,
+        "c7": 1364,
+        "c8": 1320,
+        "c9": 1436
+      },
+      "val": {
+        "c0": 410,
+        "c1": 403,
+        "c2": 405,
+        "c3": 400,
+        "c4": 406,
+        "c5": 405,
+        "c6": 400,
+        "c7": 334,
+        "c8": 350,
+        "c9": 402
+      },
+      "test": {
+        "c0": 376,
+        "c1": 275,
+        "c2": 296,
+        "c3": 328,
+        "c4": 307,
+        "c5": 320,
+        "c6": 314,
+        "c7": 304,
+        "c8": 241,
+        "c9": 291
+      }
+    },
+    "train_cache_size": 256,
+    "eval_cache_size": 224,
+    "demo_per_class": 20
+  },
+  "num_samples": {
+    "train": 15457,
+    "val": 3915,
+    "test": 3052
+  },
+  "evaluation": "ONNX FP32 (onnxruntime CPU) trên tập test; tiền xử lý tương đương dgcore.preprocess.prepare_array (BGR->RGB, resize INTER_AREA 224x224, /255, chuẩn hóa ImageNet)",
+  "test": {
+    "accuracy": 0.8906,
+    "precision_macro": 0.8924,
+    "recall_macro": 0.8861,
+    "f1_macro": 0.8787,
+    "specificity_macro": 0.988,
+    "per_class": {
+      "safe_driving": {
+        "precision": 0.9676,
+        "recall": 0.8723,
+        "f1": 0.9175,
+        "specificity": 0.9959,
+        "support": 376
+      },
+      "texting_right": {
+        "precision": 0.9921,
+        "recall": 0.9164,
+        "f1": 0.9527,
+        "specificity": 0.9993,
+        "support": 275
+      },
+      "phone_right": {
+        "precision": 0.9306,
+        "recall": 0.9966,
+        "f1": 0.9625,
+        "specificity": 0.992,
+        "support": 296
+      },
+      "texting_left": {
+        "precision": 0.9879,
+        "recall": 0.9939,
+        "f1": 0.9909,
+        "specificity": 0.9985,
+        "support": 328
+      },
+      "phone_left": {
+        "precision": 0.9931,
+        "recall": 0.9349,
+        "f1": 0.9631,
+        "specificity": 0.9993,
+        "support": 307
+      },
+      "operating_radio": {
+        "precision": 0.9091,
+        "recall": 0.9688,
+        "f1": 0.938,
+        "specificity": 0.9887,
+        "support": 320
+      },
+      "drinking": {
+        "precision": 0.8414,
+        "recall": 0.9968,
+        "f1": 0.9125,
+        "specificity": 0.9785,
+        "support": 314
+      },
+      "reaching_behind": {
+        "precision": 1.0,
+        "recall": 0.9868,
+        "f1": 0.9934,
+        "specificity": 1.0,
+        "support": 304
+      },
+      "hair_makeup": {
+        "precision": 0.537,
+        "recall": 0.8133,
+        "f1": 0.6469,
+        "specificity": 0.9399,
+        "support": 241
+      },
+      "talking_to_passenger": {
+        "precision": 0.7655,
+        "recall": 0.3814,
+        "f1": 0.5092,
+        "specificity": 0.9877,
+        "support": 291
+      }
+    },
+    "confusion_matrix": [
+      [
+        328,
+        0,
+        0,
+        0,
+        0,
+        14,
+        0,
+        0,
+        0,
+        34
+      ],
+      [
+        6,
+        252,
+        5,
+        4,
+        0,
+        0,
+        6,
+        0,
+        2,
+        0
+      ],
+      [
+        1,
+        0,
+        295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        326,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        287,
+        0,
+        0,
+        0,
+        20,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        310,
+        0,
+        0,
+        9,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        313,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        300,
+        3,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        45,
+        0,
+        196,
+        0
+      ],
+      [
+        3,
+        2,
+        15,
+        0,
+        0,
+        17,
+        8,
+        0,
+        135,
+        111
+      ]
+    ],
+    "labels": [
+      "safe_driving",
+      "texting_right",
+      "phone_right",
+      "texting_left",
+      "phone_left",
+      "operating_radio",
+      "drinking",
+      "reaching_behind",
+      "hair_makeup",
+      "talking_to_passenger"
+    ],
+    "num_samples": 3052
+  },
+  "test_int8": {
+    "accuracy": 0.8909,
+    "precision_macro": 0.893,
+    "recall_macro": 0.887,
+    "f1_macro": 0.8792,
+    "specificity_macro": 0.988,
+    "per_class": {
+      "safe_driving": {
+        "precision": 0.9674,
+        "recall": 0.867,
+        "f1": 0.9144,
+        "specificity": 0.9959,
+        "support": 376
+      },
+      "texting_right": {
+        "precision": 0.9922,
+        "recall": 0.92,
+        "f1": 0.9547,
+        "specificity": 0.9993,
+        "support": 275
+      },
+      "phone_right": {
+        "precision": 0.9365,
+        "recall": 0.9966,
+        "f1": 0.9656,
+        "specificity": 0.9927,
+        "support": 296
+      },
+      "texting_left": {
+        "precision": 0.9849,
+        "recall": 0.9939,
+        "f1": 0.9894,
+        "specificity": 0.9982,
+        "support": 328
+      },
+      "phone_left": {
+        "precision": 0.9931,
+        "recall": 0.9349,
+        "f1": 0.9631,
+        "specificity": 0.9993,
+        "support": 307
+      },
+      "operating_radio": {
+        "precision": 0.9088,
+        "recall": 0.9656,
+        "f1": 0.9364,
+        "specificity": 0.9887,
+        "support": 320
+      },
+      "drinking": {
+        "precision": 0.8505,
+        "recall": 0.9968,
+        "f1": 0.9179,
+        "specificity": 0.9799,
+        "support": 314
+      },
+      "reaching_behind": {
+        "precision": 1.0,
+        "recall": 0.9868,
+        "f1": 0.9934,
+        "specificity": 1.0,
+        "support": 304
+      },
+      "hair_makeup": {
+        "precision": 0.5376,
+        "recall": 0.8299,
+        "f1": 0.6525,
+        "specificity": 0.9388,
+        "support": 241
+      },
+      "talking_to_passenger": {
+        "precision": 0.7586,
+        "recall": 0.378,
+        "f1": 0.5046,
+        "specificity": 0.9873,
+        "support": 291
+      }
+    },
+    "confusion_matrix": [
+      [
+        326,
+        0,
+        0,
+        0,
+        0,
+        13,
+        0,
+        0,
+        2,
+        35
+      ],
+      [
+        5,
+        253,
+        4,
+        5,
+        0,
+        0,
+        6,
+        0,
+        2,
+        0
+      ],
+      [
+        1,
+        0,
+        295,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        326,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        287,
+        0,
+        0,
+        0,
+        20,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        0,
+        309,
+        0,
+        0,
+        9,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        313,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        300,
+        3,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        41,
+        0,
+        200,
+        0
+      ],
+      [
+        3,
+        2,
+        14,
+        0,
+        0,
+        18,
+        8,
+        0,
+        136,
+        110
+      ]
+    ],
+    "labels": [
+      "safe_driving",
+      "texting_right",
+      "phone_right",
+      "texting_left",
+      "phone_left",
+      "operating_radio",
+      "drinking",
+      "reaching_behind",
+      "hair_makeup",
+      "talking_to_passenger"
+    ],
+    "num_samples": 3052
+  },
+  "val": {
+    "accuracy": 0.9423,
+    "precision_macro": 0.9439,
+    "recall_macro": 0.9415,
+    "f1_macro": 0.9414,
+    "specificity_macro": 0.9936,
+    "per_class": {
+      "safe_driving": {
+        "precision": 0.797,
+        "recall": 0.9,
+        "f1": 0.8454,
+        "specificity": 0.9732,
+        "support": 410
+      },
+      "texting_right": {
+        "precision": 0.9925,
+        "recall": 0.9851,
+        "f1": 0.9888,
+        "specificity": 0.9991,
+        "support": 403
+      },
+      "phone_right": {
+        "precision": 0.9568,
+        "recall": 0.9852,
+        "f1": 0.9708,
+        "specificity": 0.9949,
+        "support": 405
+      },
+      "texting_left": {
+        "precision": 1.0,
+        "recall": 0.9875,
+        "f1": 0.9937,
+        "specificity": 1.0,
+        "support": 400
+      },
+      "phone_left": {
+        "precision": 0.969,
+        "recall": 1.0,
+        "f1": 0.9842,
+        "specificity": 0.9963,
+        "support": 406
+      },
+      "operating_radio": {
+        "precision": 0.9926,
+        "recall": 0.9926,
+        "f1": 0.9926,
+        "specificity": 0.9991,
+        "support": 405
+      },
+      "drinking": {
+        "precision": 0.9702,
+        "recall": 0.9775,
+        "f1": 0.9738,
+        "specificity": 0.9966,
+        "support": 400
+      },
+      "reaching_behind": {
+        "precision": 0.9356,
+        "recall": 1.0,
+        "f1": 0.9667,
+        "specificity": 0.9936,
+        "support": 334
+      },
+      "hair_makeup": {
+        "precision": 0.9559,
+        "recall": 0.8057,
+        "f1": 0.8744,
+        "specificity": 0.9964,
+        "support": 350
+      },
+      "talking_to_passenger": {
+        "precision": 0.8698,
+        "recall": 0.7811,
+        "f1": 0.8231,
+        "specificity": 0.9866,
+        "support": 402
+      }
+    },
+    "confusion_matrix": [
+      [
+        369,
+        1,
+        0,
+        0,
+        1,
+        3,
+        0,
+        3,
+        0,
+        33
+      ],
+      [
+        3,
+        397,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        399,
+        0,
+        0,
+        0,
+        1,
+        0,
+        5,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        395,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        406,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0,
+        0,
+        402,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        391,
+        0,
+        7,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        334,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        18,
+        0,
+        7,
+        0,
+        8,
+        20,
+        282,
+        14
+      ],
+      [
+        86,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        314
+      ]
+    ],
+    "labels": [
+      "safe_driving",
+      "texting_right",
+      "phone_right",
+      "texting_left",
+      "phone_left",
+      "operating_radio",
+      "drinking",
+      "reaching_behind",
+      "hair_makeup",
+      "talking_to_passenger"
+    ],
+    "num_samples": 3915
+  },
+  "signal_level_test": {
+    "accuracy": 0.9109,
+    "precision_macro": 0.9073,
+    "recall_macro": 0.9059,
+    "f1_macro": 0.8984,
+    "specificity_macro": 0.9697,
+    "per_class": {
+      "normal": {
+        "precision": 0.9833,
+        "recall": 0.7076,
+        "f1": 0.823,
+        "specificity": 0.9966,
+        "support": 667
+      },
+      "phone_usage": {
+        "precision": 0.9784,
+        "recall": 0.9768,
+        "f1": 0.9776,
+        "specificity": 0.9859,
+        "support": 1206
+      },
+      "drinking": {
+        "precision": 0.8501,
+        "recall": 0.9936,
+        "f1": 0.9163,
+        "specificity": 0.9799,
+        "support": 314
+      },
+      "hands_off_wheel": {
+        "precision": 0.8172,
+        "recall": 0.9457,
+        "f1": 0.8767,
+        "specificity": 0.9163,
+        "support": 865
+      }
+    },
+    "confusion_matrix": [
+      [
+        472,
+        23,
+        5,
+        167
+      ],
+      [
+        6,
+        1178,
+        6,
+        16
+      ],
+      [
+        0,
+        2,
+        312,
+        0
+      ],
+      [
+        2,
+        1,
+        44,
+        818
+      ]
+    ],
+    "labels": [
+      "normal",
+      "phone_usage",
+      "drinking",
+      "hands_off_wheel"
+    ],
+    "num_samples": 3052
+  },
+  "binary_threshold_test": null,
+  "per_source_test": null,
+  "best_epoch": 7,
+  "train_config": {
+    "input_size": 224,
+    "horizontal_flip": false,
+    "batch_size": 64,
+    "epochs": 14,
+    "patience": 4,
+    "lr": 0.0005,
+    "weight_decay": 0.05,
+    "label_smoothing": 0.1,
+    "augment": {
+      "rotation_deg": 10.0,
+      "scale_range": [
+        0.85,
+        1.2
+      ],
+      "translate": 0.08,
+      "brightness": 0.3,
+      "contrast": 0.3,
+      "saturation": 0.3,
+      "grayscale_prob": 0.15,
+      "erase_prob": 0.3
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.9445187810121783,
+      "train_accuracy": 0.8352202885424079,
+      "val_loss": 0.3615526556968689,
+      "val_accuracy": 0.9192848020434228,
+      "val_f1_macro": 0.9172947380431122,
+      "seconds": 65.97638416290283
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.5595013247838403,
+      "train_accuracy": 0.987707834638028,
+      "val_loss": 0.3427795469760895,
+      "val_accuracy": 0.9167305236270753,
+      "val_f1_macro": 0.9148097896850155,
+      "seconds": 62.71262216567993
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.5367843431018801,
+      "train_accuracy": 0.9921718315326389,
+      "val_loss": 0.4274708926677704,
+      "val_accuracy": 0.8817369093231162,
+      "val_f1_macro": 0.8835331048384834,
+      "seconds": 65.22006106376648
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.529594808117017,
+      "train_accuracy": 0.9938539173190141,
+      "val_loss": 0.32445356249809265,
+      "val_accuracy": 0.9333333333333333,
+      "val_f1_macro": 0.9337113533781345,
+      "seconds": 64.32461500167847
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.5201922777345821,
+      "train_accuracy": 0.9960535679627354,
+      "val_loss": 0.32592353224754333,
+      "val_accuracy": 0.9167305236270753,
+      "val_f1_macro": 0.9143210821041474,
+      "seconds": 63.68326711654663
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.5155618202719473,
+      "train_accuracy": 0.9969593064630912,
+      "val_loss": 0.3210344910621643,
+      "val_accuracy": 0.9300127713920817,
+      "val_f1_macro": 0.9306925855689767,
+      "seconds": 62.17520785331726
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.5125218699980563,
+      "train_accuracy": 0.9976062625347739,
+      "val_loss": 0.29197272658348083,
+      "val_accuracy": 0.9422733077905492,
+      "val_f1_macro": 0.9413549904735673,
+      "seconds": 62.36354613304138
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.5096114793600884,
+      "train_accuracy": 0.9983826098207932,
+      "val_loss": 0.41136467456817627,
+      "val_accuracy": 0.8973180076628352,
+      "val_f1_macro": 0.8916889275000756,
+      "seconds": 61.391698598861694
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.5074649774612535,
+      "train_accuracy": 0.998835479070971,
+      "val_loss": 0.30758899450302124,
+      "val_accuracy": 0.9256704980842911,
+      "val_f1_macro": 0.9242746321793275,
+      "seconds": 61.33961749076843
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.5062865989632553,
+      "train_accuracy": 0.9989648702853077,
+      "val_loss": 0.2930474877357483,
+      "val_accuracy": 0.933588761174968,
+      "val_f1_macro": 0.9338764144312763,
+      "seconds": 61.32877230644226
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.5043082100504266,
+      "train_accuracy": 0.999547130749822,
+      "val_loss": 0.2851746082305908,
+      "val_accuracy": 0.939463601532567,
+      "val_f1_macro": 0.939220910811785,
+      "seconds": 62.21465516090393
+    }
+  ],
+  "onnx_vs_pytorch_max_abs_diff": 2.384185791015625e-06,
+  "trained_at": "2026-09-14T19:11:45",
+  "selection": "Chọn kiến trúc có accuracy cao nhất trên tập val; độ đo test chỉ để báo cáo",
+  "qode_merge_decision": {
+    "gop_qode_vao_behavior": false,
+    "ly_do": [
+      "19935 / 25808 ảnh Qode có tên dạng pXXX_img_N.jpg, trùng tên file và nhãn gốc với State Farm (xem behavior_qode_analysis.json): gộp vào sẽ rò rỉ ảnh của tài xế val/test sang train.",
+      "Các ảnh Qode còn lại là bản tăng cường 'aug_' của chính các ảnh đó và ảnh webcam 'adv_' chỉ thuộc lớp esneme (ngáp), tức là nguồn camera trùng khớp hoàn toàn với nhãn: không thể kiểm chứng mô hình không học lối tắt theo nguồn.",
+      "Lớp sigara_icme (hút thuốc) có 0 ảnh trong cả train và validation nên Qode không cung cấp được dữ liệu hút thuốc; Qode không có lớp lái xe bình thường."
+    ],
+    "cach_dung_qode": "Chỉ dùng ảnh webcam 'adv_' (esneme) làm nguồn âm ngoài miền để đo tỷ lệ cảnh báo giả của mô hình smoking, không dùng để huấn luyện.",
+    "phan_tich": {
+      "train": {
+        "arkaya_bakma": {
+          "nguon": {
+            "khac:aug": 1507,
+            "statefarm": 1493
+          },
+          "lop_state_farm_goc": {
+            "c7": 1493
+          },
+          "so_tai_xe_state_farm": 20
+        },
+        "esneme": {
+          "nguon": {
+            "khac:adv": 547,
+            "khac:aug": 2453
+          },
+          "lop_state_farm_goc": {},
+          "so_tai_xe_state_farm": 0
+        },
+        "etrafa_bakinma": {
+          "nguon": {
+            "statefarm": 4774
+          },
+          "lop_state_farm_goc": {
+            "c8": 1423,
+            "c5": 1708,
+            "c9": 1643
+          },
+          "so_tai_xe_state_farm": 20
+        },
+        "sigara_icme": {
+          "nguon": {},
+          "lop_state_farm_goc": {},
+          "so_tai_xe_state_farm": 0
+        },
+        "su_icme": {
+          "nguon": {
+            "khac:aug": 1276,
+            "statefarm": 1724
+          },
+          "lop_state_farm_goc": {
+            "c6": 1724
+          },
+          "so_tai_xe_state_farm": 20
+        },
+        "telefonla_konusma": {
+          "nguon": {
+            "statefarm": 6875
+          },
+          "lop_state_farm_goc": {
+            "c1": 1688,
+            "c2": 1721,
+            "c4": 1721,
+            "c3": 1745
+          },
+          "so_tai_xe_state_farm": 20
+        }
+      },
+      "validation": {
+        "arkaya_bakma": {
+          "nguon": {
+            "statefarm": 509
+          },
+          "lop_state_farm_goc": {
+            "c7": 509
+          },
+          "so_tai_xe_state_farm": 6
+        },
+        "esneme": {
+          "nguon": {
+            "khac:adv": 90
+          },
+          "lop_state_farm_goc": {},
+          "so_tai_xe_state_farm": 0
+        },
+        "etrafa_bakinma": {
+          "nguon": {
+            "statefarm": 1578
+          },
+          "lop_state_farm_goc": {
+            "c8": 488,
+            "c5": 604,
+            "c9": 486
+          },
+          "so_tai_xe_state_farm": 6
+        },
+        "sigara_icme": {
+          "nguon": {},
+          "lop_state_farm_goc": {},
+          "so_tai_xe_state_farm": 0
+        },
+        "su_icme": {
+          "nguon": {
+            "statefarm": 601
+          },
+          "lop_state_farm_goc": {
+            "c6": 601
+          },
+          "so_tai_xe_state_farm": 6
+        },
+        "telefonla_konusma": {
+          "nguon": {
+            "statefarm": 2381
+          },
+          "lop_state_farm_goc": {
+            "c2": 596,
+            "c4": 605,
+            "c3": 601,
+            "c1": 579
+          },
+          "so_tai_xe_state_farm": 6
+        }
+      }
+    }
+  }
+}

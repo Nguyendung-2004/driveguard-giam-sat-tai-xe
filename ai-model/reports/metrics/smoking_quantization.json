@@ -1,0 +1,39 @@
+{
+  "model": "smoking",
+  "architecture": "resnet18",
+  "method": "onnxruntime.quantization.quantize_static, định dạng QDQ, trọng số QInt8 per-channel, kích hoạt QUInt8, dữ liệu hiệu chỉnh lấy ngẫu nhiên từ tập val (seed 42)",
+  "calibration_images": 240,
+  "attempts": [
+    {
+      "config": "minmax_per_channel",
+      "calibrate_method": "MinMax",
+      "per_channel": true,
+      "op_types_to_quantize": "tất cả",
+      "val_accuracy": 0.8323,
+      "val_accuracy_drop": 0.0024,
+      "size_mb": 10.772,
+      "file": "smoking_resnet18_int8_minmax_per_channel.onnx"
+    }
+  ],
+  "selected_config": "minmax_per_channel",
+  "fp32": {
+    "file": "smoking_fp32.onnx",
+    "size_mb": 42.63,
+    "test_accuracy": 0.8351,
+    "test_f1_macro": 0.7847,
+    "val_accuracy": 0.8347,
+    "cpu_ms_per_image": 6.9
+  },
+  "int8": {
+    "file": "smoking_int8.onnx",
+    "size_mb": 10.772,
+    "test_accuracy": 0.8351,
+    "test_f1_macro": 0.7834,
+    "val_accuracy": 0.8323,
+    "cpu_ms_per_image": 2.45
+  },
+  "accuracy_drop_points": 0.0,
+  "deployed_int8": true,
+  "note": "Cấu hình minmax_per_channel được chọn theo accuracy trên val; chênh lệch accuracy test FP32 - INT8 = 0.00 điểm % (số âm nghĩa là INT8 cao hơn)",
+  "latency_setup": "onnxruntime CPUExecutionProvider, batch 1, 4 luồng intra-op, trung vị 100 lần chạy sau 15 lần khởi động; máy dùng chung với tác vụ khác nên có dao động"
+}

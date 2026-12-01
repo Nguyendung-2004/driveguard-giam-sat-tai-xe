@@ -1,0 +1,333 @@
+{
+  "name": "yawn",
+  "method": "onnxruntime.quantization.quantize_static, QuantFormat.QDQ, trọng số QInt8, kích hoạt QUInt8, hiệu chỉnh bằng 1024 vùng cắt ngẫu nhiên của tập val; thử lần lượt các cấu hình đến khi độ chính xác val giảm <= 2 điểm %",
+  "selected_arch": "mobilenet_v3_small",
+  "onnx_int8_published": true,
+  "models": [
+    {
+      "arch": "small_cnn",
+      "crop": "mouth",
+      "fp32_mb": 1.1247,
+      "int8_mb": 0.3089,
+      "compression_ratio": 3.641,
+      "test_accuracy_fp32": 0.982923,
+      "test_accuracy_int8": 0.982923,
+      "test_accuracy_drop_points": 0.0,
+      "test_f1_macro_fp32": 0.982923,
+      "test_f1_macro_int8": 0.982923,
+      "fp32_ms_per_frame_median": 1.6976,
+      "int8_ms_per_frame_median": 0.7875,
+      "speedup": 2.156,
+      "int8_config": "qdq_per_channel_minmax",
+      "int8_meets_threshold_on_val": true,
+      "attempts": [
+        {
+          "config": "qdq_per_channel_minmax",
+          "excluded_nodes": [],
+          "val_accuracy": 0.982923,
+          "val_accuracy_drop": 0.001367,
+          "path": "yawn_small_cnn_int8_qdq_per_channel_minmax.onnx"
+        }
+      ]
+    },
+    {
+      "arch": "mobilenet_v3_small",
+      "crop": "mouth",
+      "fp32_mb": 5.8061,
+      "int8_mb": 3.441,
+      "compression_ratio": 1.687,
+      "test_accuracy_fp32": 0.983607,
+      "test_accuracy_int8": 0.971311,
+      "test_accuracy_drop_points": 1.23,
+      "test_f1_macro_fp32": 0.983607,
+      "test_f1_macro_int8": 0.971308,
+      "fp32_ms_per_frame_median": 0.6453,
+      "int8_ms_per_frame_median": 0.5668,
+      "speedup": 1.138,
+      "int8_config": "qdq_per_channel_conv_only_exclude_first_last",
+      "int8_meets_threshold_on_val": true,
+      "attempts": [
+        {
+          "config": "qdq_per_channel_minmax",
+          "excluded_nodes": [],
+          "val_accuracy": 0.67418,
+          "val_accuracy_drop": 0.31011,
+          "path": "yawn_mobilenet_v3_small_int8_qdq_per_channel_minmax.onnx"
+        },
+        {
+          "config": "qdq_per_channel_percentile",
+          "excluded_nodes": [],
+          "val_accuracy": 0.936475,
+          "val_accuracy_drop": 0.047815,
+          "path": "yawn_mobilenet_v3_small_int8_qdq_per_channel_percentile.onnx"
+        },
+        {
+          "config": "qdq_per_channel_minmax_exclude_first_last",
+          "excluded_nodes": [
+            "/features/features.0/features.0.0/Conv",
+            "/classifier/classifier.3/Gemm"
+          ],
+          "val_accuracy": 0.682377,
+          "val_accuracy_drop": 0.301913,
+          "path": "yawn_mobilenet_v3_small_int8_qdq_per_channel_minmax_exclude_first_last.onnx"
+        },
+        {
+          "config": "qdq_per_channel_entropy",
+          "excluded_nodes": [],
+          "val_accuracy": 0.67418,
+          "val_accuracy_drop": 0.31011,
+          "path": "yawn_mobilenet_v3_small_int8_qdq_per_channel_entropy.onnx"
+        },
+        {
+          "config": "qdq_per_tensor_minmax",
+          "excluded_nodes": [],
+          "val_accuracy": 0.618852,
+          "val_accuracy_drop": 0.365438,
+          "path": "yawn_mobilenet_v3_small_int8_qdq_per_tensor_minmax.onnx"
+        },
+        {
+          "config": "qdq_per_channel_conv_gemm_only",
+          "excluded_nodes": [],
+          "val_accuracy": 0.652322,
+          "val_accuracy_drop": 0.331968,
+          "path": "yawn_mobilenet_v3_small_int8_qdq_per_channel_conv_gemm_only.onnx"
+        },
+        {
+          "config": "qdq_per_channel_percentile_symmetric_qint8",
+          "excluded_nodes": [],
+          "val_accuracy": 0.855874,
+          "val_accuracy_drop": 0.128416,
+          "path": "yawn_mobilenet_v3_small_int8_qdq_per_channel_percentile_symmetric_qint8.onnx"
+        },
+        {
+          "config": "qdq_per_channel_conv_only_exclude_first_last",
+          "excluded_nodes": [
+            "/features/features.0/features.0.0/Conv",
+            "/classifier/classifier.3/Gemm"
+          ],
+          "val_accuracy": 0.972678,
+          "val_accuracy_drop": 0.011612,
+          "path": "yawn_mobilenet_v3_small_int8_qdq_per_channel_conv_only_exclude_first_last.onnx"
+        }
+      ]
+    },
+    {
+      "arch": "resnet18",
+      "crop": "mouth",
+      "fp32_mb": 42.6059,
+      "int8_mb": 10.7657,
+      "compression_ratio": 3.958,
+      "test_accuracy_fp32": 0.986339,
+      "test_accuracy_int8": 0.986339,
+      "test_accuracy_drop_points": 0.0,
+      "test_f1_macro_fp32": 0.986339,
+      "test_f1_macro_int8": 0.986339,
+      "fp32_ms_per_frame_median": 6.1978,
+      "int8_ms_per_frame_median": 1.7951,
+      "speedup": 3.453,
+      "int8_config": "qdq_per_channel_minmax",
+      "int8_meets_threshold_on_val": true,
+      "attempts": [
+        {
+          "config": "qdq_per_channel_minmax",
+          "excluded_nodes": [],
+          "val_accuracy": 0.984973,
+          "val_accuracy_drop": 0.000683,
+          "path": "yawn_resnet18_int8_qdq_per_channel_minmax.onnx"
+        }
+      ]
+    },
+    {
+      "arch": "efficientnet_b0",
+      "crop": "mouth",
+      "fp32_mb": 15.2856,
+      "int8_mb": 4.6617,
+      "compression_ratio": 3.279,
+      "test_accuracy_fp32": 0.986339,
+      "test_accuracy_int8": 0.978825,
+      "test_accuracy_drop_points": 0.751,
+      "test_f1_macro_fp32": 0.986339,
+      "test_f1_macro_int8": 0.978824,
+      "fp32_ms_per_frame_median": 2.8256,
+      "int8_ms_per_frame_median": 1.4213,
+      "speedup": 1.988,
+      "int8_config": "qdq_per_channel_minmax",
+      "int8_meets_threshold_on_val": true,
+      "attempts": [
+        {
+          "config": "qdq_per_channel_minmax",
+          "excluded_nodes": [],
+          "val_accuracy": 0.976776,
+          "val_accuracy_drop": 0.00888,
+          "path": "yawn_efficientnet_b0_int8_qdq_per_channel_minmax.onnx"
+        }
+      ]
+    },
+    {
+      "arch": "small_cnn",
+      "crop": "face",
+      "fp32_mb": 1.1247,
+      "int8_mb": 0.3089,
+      "compression_ratio": 3.641,
+      "test_accuracy_fp32": 0.982923,
+      "test_accuracy_int8": 0.982923,
+      "test_accuracy_drop_points": 0.0,
+      "test_f1_macro_fp32": 0.982924,
+      "test_f1_macro_int8": 0.982924,
+      "fp32_ms_per_frame_median": 2.2834,
+      "int8_ms_per_frame_median": 1.3662,
+      "speedup": 1.671,
+      "int8_config": "qdq_per_channel_minmax",
+      "int8_meets_threshold_on_val": true,
+      "attempts": [
+        {
+          "config": "qdq_per_channel_minmax",
+          "excluded_nodes": [],
+          "val_accuracy": 0.984973,
+          "val_accuracy_drop": 0.0,
+          "path": "yawn_small_cnn_int8_qdq_per_channel_minmax.onnx"
+        }
+      ]
+    },
+    {
+      "arch": "mobilenet_v3_small",
+      "crop": "face",
+      "fp32_mb": 5.8061,
+      "int8_mb": 3.441,
+      "compression_ratio": 1.687,
+      "test_accuracy_fp32": 0.983607,
+      "test_accuracy_int8": 0.947404,
+      "test_accuracy_drop_points": 3.62,
+      "test_f1_macro_fp32": 0.983607,
+      "test_f1_macro_int8": 0.947301,
+      "fp32_ms_per_frame_median": 0.6669,
+      "int8_ms_per_frame_median": 0.66,
+      "speedup": 1.01,
+      "int8_config": "qdq_per_channel_conv_only_exclude_first_last",
+      "int8_meets_threshold_on_val": false,
+      "attempts": [
+        {
+          "config": "qdq_per_channel_minmax",
+          "excluded_nodes": [],
+          "val_accuracy": 0.608607,
+          "val_accuracy_drop": 0.375,
+          "path": "yawn_mobilenet_v3_small_int8_qdq_per_channel_minmax.onnx"
+        },
+        {
+          "config": "qdq_per_channel_percentile",
+          "excluded_nodes": [],
+          "val_accuracy": 0.874317,
+          "val_accuracy_drop": 0.10929,
+          "path": "yawn_mobilenet_v3_small_int8_qdq_per_channel_percentile.onnx"
+        },
+        {
+          "config": "qdq_per_channel_minmax_exclude_first_last",
+          "excluded_nodes": [
+            "/features/features.0/features.0.0/Conv",
+            "/classifier/classifier.3/Gemm"
+          ],
+          "val_accuracy": 0.60929,
+          "val_accuracy_drop": 0.374317,
+          "path": "yawn_mobilenet_v3_small_int8_qdq_per_channel_minmax_exclude_first_last.onnx"
+        },
+        {
+          "config": "qdq_per_channel_entropy",
+          "excluded_nodes": [],
+          "val_accuracy": 0.608607,
+          "val_accuracy_drop": 0.375,
+          "path": "yawn_mobilenet_v3_small_int8_qdq_per_channel_entropy.onnx"
+        },
+        {
+          "config": "qdq_per_tensor_minmax",
+          "excluded_nodes": [],
+          "val_accuracy": 0.747268,
+          "val_accuracy_drop": 0.236339,
+          "path": "yawn_mobilenet_v3_small_int8_qdq_per_tensor_minmax.onnx"
+        },
+        {
+          "config": "qdq_per_channel_conv_gemm_only",
+          "excluded_nodes": [],
+          "val_accuracy": 0.569672,
+          "val_accuracy_drop": 0.413935,
+          "path": "yawn_mobilenet_v3_small_int8_qdq_per_channel_conv_gemm_only.onnx"
+        },
+        {
+          "config": "qdq_per_channel_percentile_symmetric_qint8",
+          "excluded_nodes": [],
+          "val_accuracy": 0.844262,
+          "val_accuracy_drop": 0.139345,
+          "path": "yawn_mobilenet_v3_small_int8_qdq_per_channel_percentile_symmetric_qint8.onnx"
+        },
+        {
+          "config": "qdq_per_channel_conv_only_exclude_first_last",
+          "excluded_nodes": [
+            "/features/features.0/features.0.0/Conv",
+            "/classifier/classifier.3/Gemm"
+          ],
+          "val_accuracy": 0.931694,
+          "val_accuracy_drop": 0.051913,
+          "path": "yawn_mobilenet_v3_small_int8_qdq_per_channel_conv_only_exclude_first_last.onnx"
+        }
+      ]
+    },
+    {
+      "arch": "resnet18",
+      "crop": "face",
+      "fp32_mb": 42.6059,
+      "int8_mb": 10.7657,
+      "compression_ratio": 3.958,
+      "test_accuracy_fp32": 0.989754,
+      "test_accuracy_int8": 0.989754,
+      "test_accuracy_drop_points": 0.0,
+      "test_f1_macro_fp32": 0.989754,
+      "test_f1_macro_int8": 0.989754,
+      "fp32_ms_per_frame_median": 7.6362,
+      "int8_ms_per_frame_median": 2.0862,
+      "speedup": 3.66,
+      "int8_config": "qdq_per_channel_minmax",
+      "int8_meets_threshold_on_val": true,
+      "attempts": [
+        {
+          "config": "qdq_per_channel_minmax",
+          "excluded_nodes": [],
+          "val_accuracy": 0.99112,
+          "val_accuracy_drop": 0.0,
+          "path": "yawn_resnet18_int8_qdq_per_channel_minmax.onnx"
+        }
+      ]
+    },
+    {
+      "arch": "efficientnet_b0",
+      "crop": "face",
+      "fp32_mb": 15.2856,
+      "int8_mb": 4.6617,
+      "compression_ratio": 3.279,
+      "test_accuracy_fp32": 0.987022,
+      "test_accuracy_int8": 0.98429,
+      "test_accuracy_drop_points": 0.273,
+      "test_f1_macro_fp32": 0.987022,
+      "test_f1_macro_int8": 0.98429,
+      "fp32_ms_per_frame_median": 3.8237,
+      "int8_ms_per_frame_median": 1.8971,
+      "speedup": 2.016,
+      "int8_config": "qdq_per_channel_percentile",
+      "int8_meets_threshold_on_val": true,
+      "attempts": [
+        {
+          "config": "qdq_per_channel_minmax",
+          "excluded_nodes": [],
+          "val_accuracy": 0.964481,
+          "val_accuracy_drop": 0.023224,
+          "path": "yawn_efficientnet_b0_int8_qdq_per_channel_minmax.onnx"
+        },
+        {
+          "config": "qdq_per_channel_percentile",
+          "excluded_nodes": [],
+          "val_accuracy": 0.982923,
+          "val_accuracy_drop": 0.004782,
+          "path": "yawn_efficientnet_b0_int8_qdq_per_channel_percentile.onnx"
+        }
+      ]
+    }
+  ]
+}

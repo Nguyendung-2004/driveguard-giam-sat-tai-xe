@@ -1,0 +1,304 @@
+{
+  "dataset": "DMD Distraction, camera mặt, tài xế giữ riêng (không có trong train/val/test của detector)",
+  "holdout_subjects": [
+    "gB_6",
+    "gB_7",
+    "gE_28"
+  ],
+  "labels": "nhãn hành động người gán của DMD (không phải box): khung gọi điện/nhắn tin mong đợi phone, uống nước mong đợi drink; các hành động còn lại là mẫu âm",
+  "signal_thresholds": {
+    "phone": 0.4,
+    "drink": 0.4,
+    "cigarette": 0.6
+  },
+  "models": {
+    "cu_fp32": {
+      "by_action": {
+        "driver_actions/drinking": {
+          "frames": 136,
+          "hit": 104,
+          "false_object": 2,
+          "hit_rate": 0.7647,
+          "false_object_rate": 0.0147
+        },
+        "driver_actions/hair_and_makeup": {
+          "frames": 63,
+          "hit": 0,
+          "false_object": 3,
+          "hit_rate": 0.0,
+          "false_object_rate": 0.0476
+        },
+        "driver_actions/phonecall_left": {
+          "frames": 569,
+          "hit": 378,
+          "false_object": 7,
+          "hit_rate": 0.6643,
+          "false_object_rate": 0.0123
+        },
+        "driver_actions/phonecall_right": {
+          "frames": 497,
+          "hit": 382,
+          "false_object": 0,
+          "hit_rate": 0.7686,
+          "false_object_rate": 0.0
+        },
+        "driver_actions/radio": {
+          "frames": 39,
+          "hit": 0,
+          "false_object": 2,
+          "hit_rate": 0.0,
+          "false_object_rate": 0.0513
+        },
+        "driver_actions/reach_side": {
+          "frames": 123,
+          "hit": 0,
+          "false_object": 3,
+          "hit_rate": 0.0,
+          "false_object_rate": 0.0244
+        },
+        "driver_actions/safe_drive": {
+          "frames": 276,
+          "hit": 0,
+          "false_object": 2,
+          "hit_rate": 0.0,
+          "false_object_rate": 0.0072
+        },
+        "driver_actions/talking_to_passenger": {
+          "frames": 34,
+          "hit": 0,
+          "false_object": 0,
+          "hit_rate": 0.0,
+          "false_object_rate": 0.0
+        },
+        "driver_actions/texting_left": {
+          "frames": 209,
+          "hit": 2,
+          "false_object": 0,
+          "hit_rate": 0.0096,
+          "false_object_rate": 0.0
+        },
+        "driver_actions/texting_right": {
+          "frames": 206,
+          "hit": 5,
+          "false_object": 0,
+          "hit_rate": 0.0243,
+          "false_object_rate": 0.0
+        }
+      },
+      "summary": {
+        "phonecall": {
+          "frames": 1066,
+          "hit_rate": 0.7129,
+          "false_object_rate": 0.0066
+        },
+        "texting": {
+          "frames": 415,
+          "hit_rate": 0.0169,
+          "false_object_rate": 0.0
+        },
+        "drinking": {
+          "frames": 136,
+          "hit_rate": 0.7647,
+          "false_object_rate": 0.0147
+        },
+        "negatives": {
+          "frames": 535,
+          "hit_rate": null,
+          "false_object_rate": 0.0187
+        }
+      }
+    },
+    "cu_int8": {
+      "by_action": {
+        "driver_actions/drinking": {
+          "frames": 136,
+          "hit": 106,
+          "false_object": 1,
+          "hit_rate": 0.7794,
+          "false_object_rate": 0.0074
+        },
+        "driver_actions/hair_and_makeup": {
+          "frames": 63,
+          "hit": 0,
+          "false_object": 5,
+          "hit_rate": 0.0,
+          "false_object_rate": 0.0794
+        },
+        "driver_actions/phonecall_left": {
+          "frames": 569,
+          "hit": 395,
+          "false_object": 13,
+          "hit_rate": 0.6942,
+          "false_object_rate": 0.0228
+        },
+        "driver_actions/phonecall_right": {
+          "frames": 497,
+          "hit": 383,
+          "false_object": 1,
+          "hit_rate": 0.7706,
+          "false_object_rate": 0.002
+        },
+        "driver_actions/radio": {
+          "frames": 39,
+          "hit": 0,
+          "false_object": 2,
+          "hit_rate": 0.0,
+          "false_object_rate": 0.0513
+        },
+        "driver_actions/reach_side": {
+          "frames": 123,
+          "hit": 0,
+          "false_object": 2,
+          "hit_rate": 0.0,
+          "false_object_rate": 0.0163
+        },
+        "driver_actions/safe_drive": {
+          "frames": 276,
+          "hit": 0,
+          "false_object": 1,
+          "hit_rate": 0.0,
+          "false_object_rate": 0.0036
+        },
+        "driver_actions/talking_to_passenger": {
+          "frames": 34,
+          "hit": 0,
+          "false_object": 0,
+          "hit_rate": 0.0,
+          "false_object_rate": 0.0
+        },
+        "driver_actions/texting_left": {
+          "frames": 209,
+          "hit": 2,
+          "false_object": 0,
+          "hit_rate": 0.0096,
+          "false_object_rate": 0.0
+        },
+        "driver_actions/texting_right": {
+          "frames": 206,
+          "hit": 5,
+          "false_object": 0,
+          "hit_rate": 0.0243,
+          "false_object_rate": 0.0
+        }
+      },
+      "summary": {
+        "phonecall": {
+          "frames": 1066,
+          "hit_rate": 0.7298,
+          "false_object_rate": 0.0131
+        },
+        "texting": {
+          "frames": 415,
+          "hit_rate": 0.0169,
+          "false_object_rate": 0.0
+        },
+        "drinking": {
+          "frames": 136,
+          "hit_rate": 0.7794,
+          "false_object_rate": 0.0074
+        },
+        "negatives": {
+          "frames": 535,
+          "hit_rate": null,
+          "false_object_rate": 0.0187
+        }
+      }
+    },
+    "moi_fp32": {
+      "by_action": {
+        "driver_actions/drinking": {
+          "frames": 136,
+          "hit": 109,
+          "false_object": 0,
+          "hit_rate": 0.8015,
+          "false_object_rate": 0.0
+        },
+        "driver_actions/hair_and_makeup": {
+          "frames": 63,
+          "hit": 0,
+          "false_object": 1,
+          "hit_rate": 0.0,
+          "false_object_rate": 0.0159
+        },
+        "driver_actions/phonecall_left": {
+          "frames": 569,
+          "hit": 496,
+          "false_object": 0,
+          "hit_rate": 0.8717,
+          "false_object_rate": 0.0
+        },
+        "driver_actions/phonecall_right": {
+          "frames": 497,
+          "hit": 479,
+          "false_object": 0,
+          "hit_rate": 0.9638,
+          "false_object_rate": 0.0
+        },
+        "driver_actions/radio": {
+          "frames": 39,
+          "hit": 0,
+          "false_object": 0,
+          "hit_rate": 0.0,
+          "false_object_rate": 0.0
+        },
+        "driver_actions/reach_side": {
+          "frames": 123,
+          "hit": 0,
+          "false_object": 1,
+          "hit_rate": 0.0,
+          "false_object_rate": 0.0081
+        },
+        "driver_actions/safe_drive": {
+          "frames": 276,
+          "hit": 0,
+          "false_object": 0,
+          "hit_rate": 0.0,
+          "false_object_rate": 0.0
+        },
+        "driver_actions/talking_to_passenger": {
+          "frames": 34,
+          "hit": 0,
+          "false_object": 0,
+          "hit_rate": 0.0,
+          "false_object_rate": 0.0
+        },
+        "driver_actions/texting_left": {
+          "frames": 209,
+          "hit": 0,
+          "false_object": 0,
+          "hit_rate": 0.0,
+          "false_object_rate": 0.0
+        },
+        "driver_actions/texting_right": {
+          "frames": 206,
+          "hit": 5,
+          "false_object": 0,
+          "hit_rate": 0.0243,
+          "false_object_rate": 0.0
+        }
+      },
+      "summary": {
+        "phonecall": {
+          "frames": 1066,
+          "hit_rate": 0.9146,
+          "false_object_rate": 0.0
+        },
+        "texting": {
+          "frames": 415,
+          "hit_rate": 0.012,
+          "false_object_rate": 0.0
+        },
+        "drinking": {
+          "frames": 136,
+          "hit_rate": 0.8015,
+          "false_object_rate": 0.0
+        },
+        "negatives": {
+          "frames": 535,
+          "hit_rate": null,
+          "false_object_rate": 0.0037
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,2893 @@
+{
+  "yolov8n": {
+    "name": "yolov8n",
+    "weights": "processed\\dms_objects\\runs\\yolov8n\\weights\\best.pt",
+    "val_all": {
+      "map50": 0.8683,
+      "map50_95": 0.5531,
+      "precision": 0.873,
+      "recall": 0.8141,
+      "per_class": {
+        "phone": {
+          "precision": 0.9071,
+          "recall": 0.8801,
+          "map50": 0.9174,
+          "map50_95": 0.5901
+        },
+        "cigarette": {
+          "precision": 0.8413,
+          "recall": 0.7349,
+          "map50": 0.7937,
+          "map50_95": 0.4799
+        },
+        "drink": {
+          "precision": 0.8706,
+          "recall": 0.8273,
+          "map50": 0.8937,
+          "map50_95": 0.5892
+        }
+      },
+      "instances_per_class": {
+        "phone": 1084,
+        "cigarette": 664,
+        "drink": 556
+      },
+      "images": 2569,
+      "images_per_class": {
+        "phone": 882,
+        "cigarette": 645,
+        "drink": 554
+      }
+    },
+    "test_all": {
+      "map50": 0.8879,
+      "map50_95": 0.5671,
+      "precision": 0.8861,
+      "recall": 0.8054,
+      "per_class": {
+        "phone": {
+          "precision": 0.9129,
+          "recall": 0.8856,
+          "map50": 0.9431,
+          "map50_95": 0.6263
+        },
+        "cigarette": {
+          "precision": 0.851,
+          "recall": 0.746,
+          "map50": 0.8279,
+          "map50_95": 0.4478
+        },
+        "drink": {
+          "precision": 0.8944,
+          "recall": 0.7847,
+          "map50": 0.8927,
+          "map50_95": 0.6271
+        }
+      },
+      "instances_per_class": {
+        "phone": 497,
+        "cigarette": 689,
+        "drink": 410
+      },
+      "images": 1998,
+      "images_per_class": {
+        "phone": 473,
+        "cigarette": 641,
+        "drink": 408
+      }
+    },
+    "test_per_source": {
+      "anyway": {
+        "map50": 0.9733,
+        "map50_95": 0.7049,
+        "precision": 0.9764,
+        "recall": 0.9268,
+        "per_class": {
+          "phone": {
+            "precision": 0.9994,
+            "recall": 0.978,
+            "map50": 0.9874,
+            "map50_95": 0.6925
+          },
+          "drink": {
+            "precision": 0.9533,
+            "recall": 0.8756,
+            "map50": 0.9593,
+            "map50_95": 0.7173
+          }
+        },
+        "instances_per_class": {
+          "phone": 91,
+          "cigarette": 0,
+          "drink": 70
+        },
+        "images": 191,
+        "images_per_class": {
+          "phone": 90,
+          "cigarette": 0,
+          "drink": 68
+        }
+      },
+      "anyway_human": {
+        "map50": 0.0,
+        "map50_95": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "per_class": {},
+        "instances_per_class": {
+          "phone": 0,
+          "cigarette": 0,
+          "drink": 0
+        },
+        "images": 33,
+        "images_per_class": {
+          "phone": 0,
+          "cigarette": 0,
+          "drink": 0
+        }
+      },
+      "kien": {
+        "map50": 0.8164,
+        "map50_95": 0.4944,
+        "precision": 0.8334,
+        "recall": 0.7171,
+        "per_class": {
+          "phone": {
+            "precision": 0.7233,
+            "recall": 0.58,
+            "map50": 0.6782,
+            "map50_95": 0.3938
+          },
+          "cigarette": {
+            "precision": 0.8826,
+            "recall": 0.8154,
+            "map50": 0.8873,
+            "map50_95": 0.4742
+          },
+          "drink": {
+            "precision": 0.8942,
+            "recall": 0.7559,
+            "map50": 0.8838,
+            "map50_95": 0.6152
+          }
+        },
+        "instances_per_class": {
+          "phone": 50,
+          "cigarette": 428,
+          "drink": 340
+        },
+        "images": 1045,
+        "images_per_class": {
+          "phone": 48,
+          "cigarette": 401,
+          "drink": 340
+        }
+      },
+      "kien_human": {
+        "map50": 0.8879,
+        "map50_95": 0.5465,
+        "precision": 0.8773,
+        "recall": 0.796,
+        "per_class": {
+          "cigarette": {
+            "precision": 0.8603,
+            "recall": 0.8203,
+            "map50": 0.8875,
+            "map50_95": 0.4745
+          },
+          "drink": {
+            "precision": 0.8943,
+            "recall": 0.7717,
+            "map50": 0.8882,
+            "map50_95": 0.6185
+          }
+        },
+        "instances_per_class": {
+          "phone": 0,
+          "cigarette": 428,
+          "drink": 340
+        },
+        "images": 997,
+        "images_per_class": {
+          "phone": 0,
+          "cigarette": 401,
+          "drink": 340
+        }
+      },
+      "manuka_neg": {
+        "map50": 0.0,
+        "map50_95": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "per_class": {},
+        "instances_per_class": {
+          "phone": 0,
+          "cigarette": 0,
+          "drink": 0
+        },
+        "images": 187,
+        "images_per_class": {
+          "phone": 0,
+          "cigarette": 0,
+          "drink": 0
+        }
+      },
+      "manuka_neg_human": {
+        "map50": 0.0,
+        "map50_95": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "per_class": {},
+        "instances_per_class": {
+          "phone": 0,
+          "cigarette": 0,
+          "drink": 0
+        },
+        "images": 187,
+        "images_per_class": {
+          "phone": 0,
+          "cigarette": 0,
+          "drink": 0
+        }
+      },
+      "manuka_phone": {
+        "map50": 0.9926,
+        "map50_95": 0.6645,
+        "precision": 0.9884,
+        "recall": 0.9606,
+        "per_class": {
+          "phone": {
+            "precision": 0.9884,
+            "recall": 0.9606,
+            "map50": 0.9926,
+            "map50_95": 0.6645
+          }
+        },
+        "instances_per_class": {
+          "phone": 203,
+          "cigarette": 0,
+          "drink": 0
+        },
+        "images": 190,
+        "images_per_class": {
+          "phone": 190,
+          "cigarette": 0,
+          "drink": 0
+        }
+      },
+      "manuka_phone_human": {
+        "map50": 0.9926,
+        "map50_95": 0.6645,
+        "precision": 0.9884,
+        "recall": 0.9606,
+        "per_class": {
+          "phone": {
+            "precision": 0.9884,
+            "recall": 0.9606,
+            "map50": 0.9926,
+            "map50_95": 0.6645
+          }
+        },
+        "instances_per_class": {
+          "phone": 203,
+          "cigarette": 0,
+          "drink": 0
+        },
+        "images": 190,
+        "images_per_class": {
+          "phone": 190,
+          "cigarette": 0,
+          "drink": 0
+        }
+      },
+      "smoking_web": {
+        "map50": 0.7412,
+        "map50_95": 0.4175,
+        "precision": 0.7326,
+        "recall": 0.7318,
+        "per_class": {
+          "cigarette": {
+            "precision": 0.7326,
+            "recall": 0.7318,
+            "map50": 0.7412,
+            "map50_95": 0.4175
+          }
+        },
+        "instances_per_class": {
+          "phone": 0,
+          "cigarette": 261,
+          "drink": 0
+        },
+        "images": 240,
+        "images_per_class": {
+          "phone": 0,
+          "cigarette": 240,
+          "drink": 0
+        }
+      },
+      "vibrant": {
+        "map50": 0.8981,
+        "map50_95": 0.6329,
+        "precision": 0.9333,
+        "recall": 0.7582,
+        "per_class": {
+          "phone": {
+            "precision": 0.9333,
+            "recall": 0.7582,
+            "map50": 0.8981,
+            "map50_95": 0.6329
+          }
+        },
+        "instances_per_class": {
+          "phone": 153,
+          "cigarette": 0,
+          "drink": 0
+        },
+        "images": 145,
+        "images_per_class": {
+          "phone": 145,
+          "cigarette": 0,
+          "drink": 0
+        }
+      }
+    },
+    "test_region_image": {
+      "region_hit": {
+        "0.25": {
+          "anyway|calling": {
+            "hit": 29,
+            "total": 29,
+            "rate": 1.0
+          },
+          "anyway|drinking": {
+            "hit": 69,
+            "total": 69,
+            "rate": 1.0
+          },
+          "anyway|texting": {
+            "hit": 61,
+            "total": 61,
+            "rate": 1.0
+          },
+          "kien|phone": {
+            "hit": 36,
+            "total": 77,
+            "rate": 0.4675
+          }
+        },
+        "0.4": {
+          "anyway|calling": {
+            "hit": 28,
+            "total": 29,
+            "rate": 0.9655
+          },
+          "anyway|drinking": {
+            "hit": 67,
+            "total": 69,
+            "rate": 0.971
+          },
+          "anyway|texting": {
+            "hit": 61,
+            "total": 61,
+            "rate": 1.0
+          },
+          "kien|phone": {
+            "hit": 32,
+            "total": 77,
+            "rate": 0.4156
+          }
+        },
+        "0.5": {
+          "anyway|calling": {
+            "hit": 28,
+            "total": 29,
+            "rate": 0.9655
+          },
+          "anyway|drinking": {
+            "hit": 66,
+            "total": 69,
+            "rate": 0.9565
+          },
+          "anyway|texting": {
+            "hit": 61,
+            "total": 61,
+            "rate": 1.0
+          },
+          "kien|phone": {
+            "hit": 29,
+            "total": 77,
+            "rate": 0.3766
+          }
+        }
+      },
+      "image_recall": {
+        "0.25": {
+          "smoking_web|qode_smoker": {
+            "found": 165,
+            "total": 261,
+            "rate": 0.6322
+          },
+          "smoking_web|smoker_img_new": {
+            "found": 43,
+            "total": 48,
+            "rate": 0.8958
+          },
+          "smoking_web|smoking_img_final": {
+            "found": 56,
+            "total": 94,
+            "rate": 0.5957
+          },
+          "smoking_web|tất cả": {
+            "found": 264,
+            "total": 403,
+            "rate": 0.6551
+          },
+          "vibrant|abnorm": {
+            "found": 2,
+            "total": 3,
+            "rate": 0.6667
+          },
+          "vibrant|ddd": {
+            "found": 1,
+            "total": 1,
+            "rate": 1.0
+          },
+          "vibrant|ddtest": {
+            "found": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "vibrant|drbehav": {
+            "found": 67,
+            "total": 73,
+            "rate": 0.9178
+          },
+          "vibrant|drdist": {
+            "found": 9,
+            "total": 10,
+            "rate": 0.9
+          },
+          "vibrant|drmon": {
+            "found": 11,
+            "total": 11,
+            "rate": 1.0
+          },
+          "vibrant|ipylot": {
+            "found": 14,
+            "total": 15,
+            "rate": 0.9333
+          },
+          "vibrant|sirasafe": {
+            "found": 39,
+            "total": 40,
+            "rate": 0.975
+          },
+          "vibrant|tất cả": {
+            "found": 143,
+            "total": 154,
+            "rate": 0.9286
+          }
+        },
+        "0.4": {
+          "smoking_web|qode_smoker": {
+            "found": 140,
+            "total": 261,
+            "rate": 0.5364
+          },
+          "smoking_web|smoker_img_new": {
+            "found": 42,
+            "total": 48,
+            "rate": 0.875
+          },
+          "smoking_web|smoking_img_final": {
+            "found": 51,
+            "total": 94,
+            "rate": 0.5426
+          },
+          "smoking_web|tất cả": {
+            "found": 233,
+            "total": 403,
+            "rate": 0.5782
+          },
+          "vibrant|abnorm": {
+            "found": 2,
+            "total": 3,
+            "rate": 0.6667
+          },
+          "vibrant|ddd": {
+            "found": 1,
+            "total": 1,
+            "rate": 1.0
+          },
+          "vibrant|ddtest": {
+            "found": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "vibrant|drbehav": {
+            "found": 65,
+            "total": 73,
+            "rate": 0.8904
+          },
+          "vibrant|drdist": {
+            "found": 8,
+            "total": 10,
+            "rate": 0.8
+          },
+          "vibrant|drmon": {
+            "found": 11,
+            "total": 11,
+            "rate": 1.0
+          },
+          "vibrant|ipylot": {
+            "found": 12,
+            "total": 15,
+            "rate": 0.8
+          },
+          "vibrant|sirasafe": {
+            "found": 37,
+            "total": 40,
+            "rate": 0.925
+          },
+          "vibrant|tất cả": {
+            "found": 136,
+            "total": 154,
+            "rate": 0.8831
+          }
+        },
+        "0.5": {
+          "smoking_web|qode_smoker": {
+            "found": 125,
+            "total": 261,
+            "rate": 0.4789
+          },
+          "smoking_web|smoker_img_new": {
+            "found": 41,
+            "total": 48,
+            "rate": 0.8542
+          },
+          "smoking_web|smoking_img_final": {
+            "found": 48,
+            "total": 94,
+            "rate": 0.5106
+          },
+          "smoking_web|tất cả": {
+            "found": 214,
+            "total": 403,
+            "rate": 0.531
+          },
+          "vibrant|abnorm": {
+            "found": 2,
+            "total": 3,
+            "rate": 0.6667
+          },
+          "vibrant|ddd": {
+            "found": 1,
+            "total": 1,
+            "rate": 1.0
+          },
+          "vibrant|ddtest": {
+            "found": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "vibrant|drbehav": {
+            "found": 62,
+            "total": 73,
+            "rate": 0.8493
+          },
+          "vibrant|drdist": {
+            "found": 8,
+            "total": 10,
+            "rate": 0.8
+          },
+          "vibrant|drmon": {
+            "found": 11,
+            "total": 11,
+            "rate": 1.0
+          },
+          "vibrant|ipylot": {
+            "found": 11,
+            "total": 15,
+            "rate": 0.7333
+          },
+          "vibrant|sirasafe": {
+            "found": 32,
+            "total": 40,
+            "rate": 0.8
+          },
+          "vibrant|tất cả": {
+            "found": 127,
+            "total": 154,
+            "rate": 0.8247
+          }
+        }
+      }
+    },
+    "test_negative_false_alarm": {
+      "0.25": {
+        "kien": {
+          "images": 256,
+          "any": 29,
+          "drink": 15,
+          "phone": 7,
+          "cigarette": 8,
+          "false_alarm_rate": 0.1133
+        },
+        "anyway": {
+          "images": 33,
+          "any": 2,
+          "drink": 2,
+          "false_alarm_rate": 0.0606
+        },
+        "manuka_neg": {
+          "images": 187,
+          "any": 4,
+          "cigarette": 2,
+          "drink": 2,
+          "false_alarm_rate": 0.0214
+        }
+      },
+      "0.4": {
+        "kien": {
+          "images": 256,
+          "any": 16,
+          "drink": 9,
+          "phone": 5,
+          "cigarette": 2,
+          "false_alarm_rate": 0.0625
+        },
+        "anyway": {
+          "images": 33,
+          "any": 1,
+          "drink": 1,
+          "false_alarm_rate": 0.0303
+        },
+        "manuka_neg": {
+          "images": 187,
+          "any": 4,
+          "cigarette": 2,
+          "drink": 2,
+          "false_alarm_rate": 0.0214
+        }
+      },
+      "0.5": {
+        "kien": {
+          "images": 256,
+          "any": 9,
+          "drink": 4,
+          "phone": 5,
+          "false_alarm_rate": 0.0352
+        },
+        "anyway": {
+          "images": 33,
+          "any": 0,
+          "false_alarm_rate": 0.0
+        },
+        "manuka_neg": {
+          "images": 187,
+          "any": 1,
+          "drink": 1,
+          "false_alarm_rate": 0.0053
+        }
+      }
+    },
+    "val_region_image": {
+      "region_hit": {
+        "0.25": {
+          "anyway|calling": {
+            "hit": 44,
+            "total": 44,
+            "rate": 1.0
+          },
+          "anyway|drinking": {
+            "hit": 76,
+            "total": 77,
+            "rate": 0.987
+          },
+          "anyway|texting": {
+            "hit": 67,
+            "total": 70,
+            "rate": 0.9571
+          },
+          "kien|phone": {
+            "hit": 59,
+            "total": 63,
+            "rate": 0.9365
+          }
+        },
+        "0.4": {
+          "anyway|calling": {
+            "hit": 44,
+            "total": 44,
+            "rate": 1.0
+          },
+          "anyway|drinking": {
+            "hit": 73,
+            "total": 77,
+            "rate": 0.9481
+          },
+          "anyway|texting": {
+            "hit": 67,
+            "total": 70,
+            "rate": 0.9571
+          },
+          "kien|phone": {
+            "hit": 57,
+            "total": 63,
+            "rate": 0.9048
+          }
+        },
+        "0.5": {
+          "anyway|calling": {
+            "hit": 43,
+            "total": 44,
+            "rate": 0.9773
+          },
+          "anyway|drinking": {
+            "hit": 72,
+            "total": 77,
+            "rate": 0.9351
+          },
+          "anyway|texting": {
+            "hit": 66,
+            "total": 70,
+            "rate": 0.9429
+          },
+          "kien|phone": {
+            "hit": 52,
+            "total": 63,
+            "rate": 0.8254
+          }
+        }
+      },
+      "image_recall": {
+        "0.25": {
+          "smoking_web|qode_smoker": {
+            "found": 167,
+            "total": 249,
+            "rate": 0.6707
+          },
+          "smoking_web|smoker_img_new": {
+            "found": 39,
+            "total": 42,
+            "rate": 0.9286
+          },
+          "smoking_web|smoking_img_final": {
+            "found": 57,
+            "total": 106,
+            "rate": 0.5377
+          },
+          "smoking_web|tất cả": {
+            "found": 263,
+            "total": 397,
+            "rate": 0.6625
+          },
+          "vibrant|abnorm": {
+            "found": 3,
+            "total": 5,
+            "rate": 0.6
+          },
+          "vibrant|ddd": {
+            "found": 20,
+            "total": 20,
+            "rate": 1.0
+          },
+          "vibrant|ddtest": {
+            "found": 22,
+            "total": 23,
+            "rate": 0.9565
+          },
+          "vibrant|drbehav": {
+            "found": 62,
+            "total": 72,
+            "rate": 0.8611
+          },
+          "vibrant|drdist": {
+            "found": 95,
+            "total": 102,
+            "rate": 0.9314
+          },
+          "vibrant|drmon": {
+            "found": 7,
+            "total": 8,
+            "rate": 0.875
+          },
+          "vibrant|ipylot": {
+            "found": 93,
+            "total": 97,
+            "rate": 0.9588
+          },
+          "vibrant|phonedrv": {
+            "found": 3,
+            "total": 3,
+            "rate": 1.0
+          },
+          "vibrant|sirasafe": {
+            "found": 249,
+            "total": 270,
+            "rate": 0.9222
+          },
+          "vibrant|tất cả": {
+            "found": 554,
+            "total": 600,
+            "rate": 0.9233
+          }
+        },
+        "0.4": {
+          "smoking_web|qode_smoker": {
+            "found": 143,
+            "total": 249,
+            "rate": 0.5743
+          },
+          "smoking_web|smoker_img_new": {
+            "found": 37,
+            "total": 42,
+            "rate": 0.881
+          },
+          "smoking_web|smoking_img_final": {
+            "found": 49,
+            "total": 106,
+            "rate": 0.4623
+          },
+          "smoking_web|tất cả": {
+            "found": 229,
+            "total": 397,
+            "rate": 0.5768
+          },
+          "vibrant|abnorm": {
+            "found": 3,
+            "total": 5,
+            "rate": 0.6
+          },
+          "vibrant|ddd": {
+            "found": 19,
+            "total": 20,
+            "rate": 0.95
+          },
+          "vibrant|ddtest": {
+            "found": 20,
+            "total": 23,
+            "rate": 0.8696
+          },
+          "vibrant|drbehav": {
+            "found": 55,
+            "total": 72,
+            "rate": 0.7639
+          },
+          "vibrant|drdist": {
+            "found": 91,
+            "total": 102,
+            "rate": 0.8922
+          },
+          "vibrant|drmon": {
+            "found": 7,
+            "total": 8,
+            "rate": 0.875
+          },
+          "vibrant|ipylot": {
+            "found": 91,
+            "total": 97,
+            "rate": 0.9381
+          },
+          "vibrant|phonedrv": {
+            "found": 3,
+            "total": 3,
+            "rate": 1.0
+          },
+          "vibrant|sirasafe": {
+            "found": 237,
+            "total": 270,
+            "rate": 0.8778
+          },
+          "vibrant|tất cả": {
+            "found": 526,
+            "total": 600,
+            "rate": 0.8767
+          }
+        },
+        "0.5": {
+          "smoking_web|qode_smoker": {
+            "found": 133,
+            "total": 249,
+            "rate": 0.5341
+          },
+          "smoking_web|smoker_img_new": {
+            "found": 35,
+            "total": 42,
+            "rate": 0.8333
+          },
+          "smoking_web|smoking_img_final": {
+            "found": 45,
+            "total": 106,
+            "rate": 0.4245
+          },
+          "smoking_web|tất cả": {
+            "found": 213,
+            "total": 397,
+            "rate": 0.5365
+          },
+          "vibrant|abnorm": {
+            "found": 3,
+            "total": 5,
+            "rate": 0.6
+          },
+          "vibrant|ddd": {
+            "found": 18,
+            "total": 20,
+            "rate": 0.9
+          },
+          "vibrant|ddtest": {
+            "found": 20,
+            "total": 23,
+            "rate": 0.8696
+          },
+          "vibrant|drbehav": {
+            "found": 49,
+            "total": 72,
+            "rate": 0.6806
+          },
+          "vibrant|drdist": {
+            "found": 86,
+            "total": 102,
+            "rate": 0.8431
+          },
+          "vibrant|drmon": {
+            "found": 7,
+            "total": 8,
+            "rate": 0.875
+          },
+          "vibrant|ipylot": {
+            "found": 90,
+            "total": 97,
+            "rate": 0.9278
+          },
+          "vibrant|phonedrv": {
+            "found": 3,
+            "total": 3,
+            "rate": 1.0
+          },
+          "vibrant|sirasafe": {
+            "found": 228,
+            "total": 270,
+            "rate": 0.8444
+          },
+          "vibrant|tất cả": {
+            "found": 504,
+            "total": 600,
+            "rate": 0.84
+          }
+        }
+      }
+    },
+    "eval_seconds": 110.7
+  },
+  "yolo11n": {
+    "name": "yolo11n",
+    "weights": "processed\\dms_objects\\runs\\yolo11n\\weights\\best.pt",
+    "val_all": {
+      "map50": 0.8646,
+      "map50_95": 0.5544,
+      "precision": 0.8388,
+      "recall": 0.83,
+      "per_class": {
+        "phone": {
+          "precision": 0.8669,
+          "recall": 0.9014,
+          "map50": 0.9077,
+          "map50_95": 0.5911
+        },
+        "cigarette": {
+          "precision": 0.8024,
+          "recall": 0.747,
+          "map50": 0.7947,
+          "map50_95": 0.472
+        },
+        "drink": {
+          "precision": 0.8471,
+          "recall": 0.8417,
+          "map50": 0.8915,
+          "map50_95": 0.6
+        }
+      },
+      "instances_per_class": {
+        "phone": 1084,
+        "cigarette": 664,
+        "drink": 556
+      },
+      "images": 2569,
+      "images_per_class": {
+        "phone": 882,
+        "cigarette": 645,
+        "drink": 554
+      }
+    },
+    "test_all": {
+      "map50": 0.8773,
+      "map50_95": 0.5682,
+      "precision": 0.8553,
+      "recall": 0.8204,
+      "per_class": {
+        "phone": {
+          "precision": 0.8988,
+          "recall": 0.8773,
+          "map50": 0.9387,
+          "map50_95": 0.6273
+        },
+        "cigarette": {
+          "precision": 0.8211,
+          "recall": 0.7692,
+          "map50": 0.8053,
+          "map50_95": 0.4546
+        },
+        "drink": {
+          "precision": 0.846,
+          "recall": 0.8146,
+          "map50": 0.8878,
+          "map50_95": 0.6225
+        }
+      },
+      "instances_per_class": {
+        "phone": 497,
+        "cigarette": 689,
+        "drink": 410
+      },
+      "images": 1998,
+      "images_per_class": {
+        "phone": 473,
+        "cigarette": 641,
+        "drink": 408
+      }
+    },
+    "test_per_source": {
+      "anyway": {
+        "map50": 0.9641,
+        "map50_95": 0.7052,
+        "precision": 0.9718,
+        "recall": 0.936,
+        "per_class": {
+          "phone": {
+            "precision": 0.9887,
+            "recall": 0.9643,
+            "map50": 0.9771,
+            "map50_95": 0.6976
+          },
+          "drink": {
+            "precision": 0.9549,
+            "recall": 0.9077,
+            "map50": 0.9511,
+            "map50_95": 0.7127
+          }
+        },
+        "instances_per_class": {
+          "phone": 91,
+          "cigarette": 0,
+          "drink": 70
+        },
+        "images": 191,
+        "images_per_class": {
+          "phone": 90,
+          "cigarette": 0,
+          "drink": 68
+        }
+      },
+      "anyway_human": {
+        "map50": 0.0,
+        "map50_95": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "per_class": {},
+        "instances_per_class": {
+          "phone": 0,
+          "cigarette": 0,
+          "drink": 0
+        },
+        "images": 33,
+        "images_per_class": {
+          "phone": 0,
+          "cigarette": 0,
+          "drink": 0
+        }
+      },
+      "kien": {
+        "map50": 0.7913,
+        "map50_95": 0.4917,
+        "precision": 0.7459,
+        "recall": 0.7476,
+        "per_class": {
+          "phone": {
+            "precision": 0.637,
+            "recall": 0.5968,
+            "map50": 0.6372,
+            "map50_95": 0.3886
+          },
+          "cigarette": {
+            "precision": 0.8017,
+            "recall": 0.8224,
+            "map50": 0.8593,
+            "map50_95": 0.4784
+          },
+          "drink": {
+            "precision": 0.799,
+            "recall": 0.8235,
+            "map50": 0.8776,
+            "map50_95": 0.6081
+          }
+        },
+        "instances_per_class": {
+          "phone": 50,
+          "cigarette": 428,
+          "drink": 340
+        },
+        "images": 1045,
+        "images_per_class": {
+          "phone": 48,
+          "cigarette": 401,
+          "drink": 340
+        }
+      },
+      "kien_human": {
+        "map50": 0.872,
+        "map50_95": 0.546,
+        "precision": 0.8427,
+        "recall": 0.8046,
+        "per_class": {
+          "cigarette": {
+            "precision": 0.8488,
+            "recall": 0.8107,
+            "map50": 0.8602,
+            "map50_95": 0.4791
+          },
+          "drink": {
+            "precision": 0.8366,
+            "recall": 0.7984,
+            "map50": 0.8838,
+            "map50_95": 0.6128
+          }
+        },
+        "instances_per_class": {
+          "phone": 0,
+          "cigarette": 428,
+          "drink": 340
+        },
+        "images": 997,
+        "images_per_class": {
+          "phone": 0,
+          "cigarette": 401,
+          "drink": 340
+        }
+      },
+      "manuka_neg": {
+        "map50": 0.0,
+        "map50_95": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "per_class": {},
+        "instances_per_class": {
+          "phone": 0,
+          "cigarette": 0,
+          "drink": 0
+        },
+        "images": 187,
+        "images_per_class": {
+          "phone": 0,
+          "cigarette": 0,
+          "drink": 0
+        }
+      },
+      "manuka_neg_human": {
+        "map50": 0.0,
+        "map50_95": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "per_class": {},
+        "instances_per_class": {
+          "phone": 0,
+          "cigarette": 0,
+          "drink": 0
+        },
+        "images": 187,
+        "images_per_class": {
+          "phone": 0,
+          "cigarette": 0,
+          "drink": 0
+        }
+      },
+      "manuka_phone": {
+        "map50": 0.9884,
+        "map50_95": 0.6704,
+        "precision": 0.9832,
+        "recall": 0.9507,
+        "per_class": {
+          "phone": {
+            "precision": 0.9832,
+            "recall": 0.9507,
+            "map50": 0.9884,
+            "map50_95": 0.6704
+          }
+        },
+        "instances_per_class": {
+          "phone": 203,
+          "cigarette": 0,
+          "drink": 0
+        },
+        "images": 190,
+        "images_per_class": {
+          "phone": 190,
+          "cigarette": 0,
+          "drink": 0
+        }
+      },
+      "manuka_phone_human": {
+        "map50": 0.9884,
+        "map50_95": 0.6704,
+        "precision": 0.9832,
+        "recall": 0.9507,
+        "per_class": {
+          "phone": {
+            "precision": 0.9832,
+            "recall": 0.9507,
+            "map50": 0.9884,
+            "map50_95": 0.6704
+          }
+        },
+        "instances_per_class": {
+          "phone": 203,
+          "cigarette": 0,
+          "drink": 0
+        },
+        "images": 190,
+        "images_per_class": {
+          "phone": 190,
+          "cigarette": 0,
+          "drink": 0
+        }
+      },
+      "smoking_web": {
+        "map50": 0.7313,
+        "map50_95": 0.4297,
+        "precision": 0.8126,
+        "recall": 0.6858,
+        "per_class": {
+          "cigarette": {
+            "precision": 0.8126,
+            "recall": 0.6858,
+            "map50": 0.7313,
+            "map50_95": 0.4297
+          }
+        },
+        "instances_per_class": {
+          "phone": 0,
+          "cigarette": 261,
+          "drink": 0
+        },
+        "images": 240,
+        "images_per_class": {
+          "phone": 0,
+          "cigarette": 240,
+          "drink": 0
+        }
+      },
+      "vibrant": {
+        "map50": 0.9188,
+        "map50_95": 0.6375,
+        "precision": 0.8251,
+        "recall": 0.8889,
+        "per_class": {
+          "phone": {
+            "precision": 0.8251,
+            "recall": 0.8889,
+            "map50": 0.9188,
+            "map50_95": 0.6375
+          }
+        },
+        "instances_per_class": {
+          "phone": 153,
+          "cigarette": 0,
+          "drink": 0
+        },
+        "images": 145,
+        "images_per_class": {
+          "phone": 145,
+          "cigarette": 0,
+          "drink": 0
+        }
+      }
+    },
+    "test_region_image": {
+      "region_hit": {
+        "0.25": {
+          "anyway|calling": {
+            "hit": 29,
+            "total": 29,
+            "rate": 1.0
+          },
+          "anyway|drinking": {
+            "hit": 68,
+            "total": 69,
+            "rate": 0.9855
+          },
+          "anyway|texting": {
+            "hit": 60,
+            "total": 61,
+            "rate": 0.9836
+          },
+          "kien|phone": {
+            "hit": 36,
+            "total": 77,
+            "rate": 0.4675
+          }
+        },
+        "0.4": {
+          "anyway|calling": {
+            "hit": 28,
+            "total": 29,
+            "rate": 0.9655
+          },
+          "anyway|drinking": {
+            "hit": 68,
+            "total": 69,
+            "rate": 0.9855
+          },
+          "anyway|texting": {
+            "hit": 60,
+            "total": 61,
+            "rate": 0.9836
+          },
+          "kien|phone": {
+            "hit": 32,
+            "total": 77,
+            "rate": 0.4156
+          }
+        },
+        "0.5": {
+          "anyway|calling": {
+            "hit": 27,
+            "total": 29,
+            "rate": 0.931
+          },
+          "anyway|drinking": {
+            "hit": 66,
+            "total": 69,
+            "rate": 0.9565
+          },
+          "anyway|texting": {
+            "hit": 60,
+            "total": 61,
+            "rate": 0.9836
+          },
+          "kien|phone": {
+            "hit": 26,
+            "total": 77,
+            "rate": 0.3377
+          }
+        }
+      },
+      "image_recall": {
+        "0.25": {
+          "smoking_web|qode_smoker": {
+            "found": 171,
+            "total": 261,
+            "rate": 0.6552
+          },
+          "smoking_web|smoker_img_new": {
+            "found": 45,
+            "total": 48,
+            "rate": 0.9375
+          },
+          "smoking_web|smoking_img_final": {
+            "found": 62,
+            "total": 94,
+            "rate": 0.6596
+          },
+          "smoking_web|tất cả": {
+            "found": 278,
+            "total": 403,
+            "rate": 0.6898
+          },
+          "vibrant|abnorm": {
+            "found": 3,
+            "total": 3,
+            "rate": 1.0
+          },
+          "vibrant|ddd": {
+            "found": 1,
+            "total": 1,
+            "rate": 1.0
+          },
+          "vibrant|ddtest": {
+            "found": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "vibrant|drbehav": {
+            "found": 69,
+            "total": 73,
+            "rate": 0.9452
+          },
+          "vibrant|drdist": {
+            "found": 9,
+            "total": 10,
+            "rate": 0.9
+          },
+          "vibrant|drmon": {
+            "found": 11,
+            "total": 11,
+            "rate": 1.0
+          },
+          "vibrant|ipylot": {
+            "found": 14,
+            "total": 15,
+            "rate": 0.9333
+          },
+          "vibrant|sirasafe": {
+            "found": 36,
+            "total": 40,
+            "rate": 0.9
+          },
+          "vibrant|tất cả": {
+            "found": 143,
+            "total": 154,
+            "rate": 0.9286
+          }
+        },
+        "0.4": {
+          "smoking_web|qode_smoker": {
+            "found": 158,
+            "total": 261,
+            "rate": 0.6054
+          },
+          "smoking_web|smoker_img_new": {
+            "found": 42,
+            "total": 48,
+            "rate": 0.875
+          },
+          "smoking_web|smoking_img_final": {
+            "found": 54,
+            "total": 94,
+            "rate": 0.5745
+          },
+          "smoking_web|tất cả": {
+            "found": 254,
+            "total": 403,
+            "rate": 0.6303
+          },
+          "vibrant|abnorm": {
+            "found": 3,
+            "total": 3,
+            "rate": 1.0
+          },
+          "vibrant|ddd": {
+            "found": 1,
+            "total": 1,
+            "rate": 1.0
+          },
+          "vibrant|ddtest": {
+            "found": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "vibrant|drbehav": {
+            "found": 66,
+            "total": 73,
+            "rate": 0.9041
+          },
+          "vibrant|drdist": {
+            "found": 8,
+            "total": 10,
+            "rate": 0.8
+          },
+          "vibrant|drmon": {
+            "found": 11,
+            "total": 11,
+            "rate": 1.0
+          },
+          "vibrant|ipylot": {
+            "found": 13,
+            "total": 15,
+            "rate": 0.8667
+          },
+          "vibrant|sirasafe": {
+            "found": 34,
+            "total": 40,
+            "rate": 0.85
+          },
+          "vibrant|tất cả": {
+            "found": 136,
+            "total": 154,
+            "rate": 0.8831
+          }
+        },
+        "0.5": {
+          "smoking_web|qode_smoker": {
+            "found": 138,
+            "total": 261,
+            "rate": 0.5287
+          },
+          "smoking_web|smoker_img_new": {
+            "found": 39,
+            "total": 48,
+            "rate": 0.8125
+          },
+          "smoking_web|smoking_img_final": {
+            "found": 45,
+            "total": 94,
+            "rate": 0.4787
+          },
+          "smoking_web|tất cả": {
+            "found": 222,
+            "total": 403,
+            "rate": 0.5509
+          },
+          "vibrant|abnorm": {
+            "found": 3,
+            "total": 3,
+            "rate": 1.0
+          },
+          "vibrant|ddd": {
+            "found": 1,
+            "total": 1,
+            "rate": 1.0
+          },
+          "vibrant|ddtest": {
+            "found": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "vibrant|drbehav": {
+            "found": 60,
+            "total": 73,
+            "rate": 0.8219
+          },
+          "vibrant|drdist": {
+            "found": 8,
+            "total": 10,
+            "rate": 0.8
+          },
+          "vibrant|drmon": {
+            "found": 10,
+            "total": 11,
+            "rate": 0.9091
+          },
+          "vibrant|ipylot": {
+            "found": 11,
+            "total": 15,
+            "rate": 0.7333
+          },
+          "vibrant|sirasafe": {
+            "found": 34,
+            "total": 40,
+            "rate": 0.85
+          },
+          "vibrant|tất cả": {
+            "found": 127,
+            "total": 154,
+            "rate": 0.8247
+          }
+        }
+      }
+    },
+    "test_negative_false_alarm": {
+      "0.25": {
+        "kien": {
+          "images": 256,
+          "any": 57,
+          "drink": 36,
+          "phone": 16,
+          "cigarette": 6,
+          "false_alarm_rate": 0.2227
+        },
+        "anyway": {
+          "images": 33,
+          "any": 2,
+          "drink": 2,
+          "false_alarm_rate": 0.0606
+        },
+        "manuka_neg": {
+          "images": 187,
+          "any": 6,
+          "cigarette": 5,
+          "drink": 1,
+          "false_alarm_rate": 0.0321
+        }
+      },
+      "0.4": {
+        "kien": {
+          "images": 256,
+          "any": 39,
+          "drink": 23,
+          "phone": 13,
+          "cigarette": 3,
+          "false_alarm_rate": 0.1523
+        },
+        "anyway": {
+          "images": 33,
+          "any": 0,
+          "false_alarm_rate": 0.0
+        },
+        "manuka_neg": {
+          "images": 187,
+          "any": 2,
+          "drink": 1,
+          "cigarette": 1,
+          "false_alarm_rate": 0.0107
+        }
+      },
+      "0.5": {
+        "kien": {
+          "images": 256,
+          "any": 26,
+          "drink": 17,
+          "phone": 7,
+          "cigarette": 2,
+          "false_alarm_rate": 0.1016
+        },
+        "anyway": {
+          "images": 33,
+          "any": 0,
+          "false_alarm_rate": 0.0
+        },
+        "manuka_neg": {
+          "images": 187,
+          "any": 2,
+          "drink": 1,
+          "cigarette": 1,
+          "false_alarm_rate": 0.0107
+        }
+      }
+    },
+    "val_region_image": {
+      "region_hit": {
+        "0.25": {
+          "anyway|calling": {
+            "hit": 44,
+            "total": 44,
+            "rate": 1.0
+          },
+          "anyway|drinking": {
+            "hit": 77,
+            "total": 77,
+            "rate": 1.0
+          },
+          "anyway|texting": {
+            "hit": 67,
+            "total": 70,
+            "rate": 0.9571
+          },
+          "kien|phone": {
+            "hit": 59,
+            "total": 63,
+            "rate": 0.9365
+          }
+        },
+        "0.4": {
+          "anyway|calling": {
+            "hit": 44,
+            "total": 44,
+            "rate": 1.0
+          },
+          "anyway|drinking": {
+            "hit": 75,
+            "total": 77,
+            "rate": 0.974
+          },
+          "anyway|texting": {
+            "hit": 66,
+            "total": 70,
+            "rate": 0.9429
+          },
+          "kien|phone": {
+            "hit": 56,
+            "total": 63,
+            "rate": 0.8889
+          }
+        },
+        "0.5": {
+          "anyway|calling": {
+            "hit": 44,
+            "total": 44,
+            "rate": 1.0
+          },
+          "anyway|drinking": {
+            "hit": 74,
+            "total": 77,
+            "rate": 0.961
+          },
+          "anyway|texting": {
+            "hit": 66,
+            "total": 70,
+            "rate": 0.9429
+          },
+          "kien|phone": {
+            "hit": 51,
+            "total": 63,
+            "rate": 0.8095
+          }
+        }
+      },
+      "image_recall": {
+        "0.25": {
+          "smoking_web|qode_smoker": {
+            "found": 167,
+            "total": 249,
+            "rate": 0.6707
+          },
+          "smoking_web|smoker_img_new": {
+            "found": 39,
+            "total": 42,
+            "rate": 0.9286
+          },
+          "smoking_web|smoking_img_final": {
+            "found": 61,
+            "total": 106,
+            "rate": 0.5755
+          },
+          "smoking_web|tất cả": {
+            "found": 267,
+            "total": 397,
+            "rate": 0.6725
+          },
+          "vibrant|abnorm": {
+            "found": 3,
+            "total": 5,
+            "rate": 0.6
+          },
+          "vibrant|ddd": {
+            "found": 20,
+            "total": 20,
+            "rate": 1.0
+          },
+          "vibrant|ddtest": {
+            "found": 23,
+            "total": 23,
+            "rate": 1.0
+          },
+          "vibrant|drbehav": {
+            "found": 65,
+            "total": 72,
+            "rate": 0.9028
+          },
+          "vibrant|drdist": {
+            "found": 98,
+            "total": 102,
+            "rate": 0.9608
+          },
+          "vibrant|drmon": {
+            "found": 8,
+            "total": 8,
+            "rate": 1.0
+          },
+          "vibrant|ipylot": {
+            "found": 95,
+            "total": 97,
+            "rate": 0.9794
+          },
+          "vibrant|phonedrv": {
+            "found": 3,
+            "total": 3,
+            "rate": 1.0
+          },
+          "vibrant|sirasafe": {
+            "found": 251,
+            "total": 270,
+            "rate": 0.9296
+          },
+          "vibrant|tất cả": {
+            "found": 566,
+            "total": 600,
+            "rate": 0.9433
+          }
+        },
+        "0.4": {
+          "smoking_web|qode_smoker": {
+            "found": 151,
+            "total": 249,
+            "rate": 0.6064
+          },
+          "smoking_web|smoker_img_new": {
+            "found": 38,
+            "total": 42,
+            "rate": 0.9048
+          },
+          "smoking_web|smoking_img_final": {
+            "found": 53,
+            "total": 106,
+            "rate": 0.5
+          },
+          "smoking_web|tất cả": {
+            "found": 242,
+            "total": 397,
+            "rate": 0.6096
+          },
+          "vibrant|abnorm": {
+            "found": 3,
+            "total": 5,
+            "rate": 0.6
+          },
+          "vibrant|ddd": {
+            "found": 20,
+            "total": 20,
+            "rate": 1.0
+          },
+          "vibrant|ddtest": {
+            "found": 21,
+            "total": 23,
+            "rate": 0.913
+          },
+          "vibrant|drbehav": {
+            "found": 62,
+            "total": 72,
+            "rate": 0.8611
+          },
+          "vibrant|drdist": {
+            "found": 95,
+            "total": 102,
+            "rate": 0.9314
+          },
+          "vibrant|drmon": {
+            "found": 7,
+            "total": 8,
+            "rate": 0.875
+          },
+          "vibrant|ipylot": {
+            "found": 93,
+            "total": 97,
+            "rate": 0.9588
+          },
+          "vibrant|phonedrv": {
+            "found": 3,
+            "total": 3,
+            "rate": 1.0
+          },
+          "vibrant|sirasafe": {
+            "found": 237,
+            "total": 270,
+            "rate": 0.8778
+          },
+          "vibrant|tất cả": {
+            "found": 541,
+            "total": 600,
+            "rate": 0.9017
+          }
+        },
+        "0.5": {
+          "smoking_web|qode_smoker": {
+            "found": 137,
+            "total": 249,
+            "rate": 0.5502
+          },
+          "smoking_web|smoker_img_new": {
+            "found": 35,
+            "total": 42,
+            "rate": 0.8333
+          },
+          "smoking_web|smoking_img_final": {
+            "found": 48,
+            "total": 106,
+            "rate": 0.4528
+          },
+          "smoking_web|tất cả": {
+            "found": 220,
+            "total": 397,
+            "rate": 0.5542
+          },
+          "vibrant|abnorm": {
+            "found": 3,
+            "total": 5,
+            "rate": 0.6
+          },
+          "vibrant|ddd": {
+            "found": 19,
+            "total": 20,
+            "rate": 0.95
+          },
+          "vibrant|ddtest": {
+            "found": 20,
+            "total": 23,
+            "rate": 0.8696
+          },
+          "vibrant|drbehav": {
+            "found": 61,
+            "total": 72,
+            "rate": 0.8472
+          },
+          "vibrant|drdist": {
+            "found": 90,
+            "total": 102,
+            "rate": 0.8824
+          },
+          "vibrant|drmon": {
+            "found": 7,
+            "total": 8,
+            "rate": 0.875
+          },
+          "vibrant|ipylot": {
+            "found": 89,
+            "total": 97,
+            "rate": 0.9175
+          },
+          "vibrant|phonedrv": {
+            "found": 3,
+            "total": 3,
+            "rate": 1.0
+          },
+          "vibrant|sirasafe": {
+            "found": 230,
+            "total": 270,
+            "rate": 0.8519
+          },
+          "vibrant|tất cả": {
+            "found": 522,
+            "total": 600,
+            "rate": 0.87
+          }
+        }
+      }
+    },
+    "eval_seconds": 100.4
+  },
+  "yolo11s": {
+    "name": "yolo11s",
+    "weights": "processed\\dms_objects\\runs\\yolo11s\\weights\\best.pt",
+    "val_all": {
+      "map50": 0.8682,
+      "map50_95": 0.5568,
+      "precision": 0.8627,
+      "recall": 0.8179,
+      "per_class": {
+        "phone": {
+          "precision": 0.8731,
+          "recall": 0.8736,
+          "map50": 0.9049,
+          "map50_95": 0.5974
+        },
+        "cigarette": {
+          "precision": 0.8392,
+          "recall": 0.7726,
+          "map50": 0.8245,
+          "map50_95": 0.4943
+        },
+        "drink": {
+          "precision": 0.8759,
+          "recall": 0.8076,
+          "map50": 0.8754,
+          "map50_95": 0.5788
+        }
+      },
+      "instances_per_class": {
+        "phone": 1084,
+        "cigarette": 664,
+        "drink": 556
+      },
+      "images": 2569,
+      "images_per_class": {
+        "phone": 882,
+        "cigarette": 645,
+        "drink": 554
+      }
+    },
+    "test_all": {
+      "map50": 0.8744,
+      "map50_95": 0.5528,
+      "precision": 0.8684,
+      "recall": 0.8035,
+      "per_class": {
+        "phone": {
+          "precision": 0.8639,
+          "recall": 0.8558,
+          "map50": 0.9204,
+          "map50_95": 0.6046
+        },
+        "cigarette": {
+          "precision": 0.8512,
+          "recall": 0.7888,
+          "map50": 0.8218,
+          "map50_95": 0.4753
+        },
+        "drink": {
+          "precision": 0.89,
+          "recall": 0.7659,
+          "map50": 0.8808,
+          "map50_95": 0.5784
+        }
+      },
+      "instances_per_class": {
+        "phone": 497,
+        "cigarette": 689,
+        "drink": 410
+      },
+      "images": 1998,
+      "images_per_class": {
+        "phone": 473,
+        "cigarette": 641,
+        "drink": 408
+      }
+    },
+    "test_per_source": {
+      "anyway": {
+        "map50": 0.9693,
+        "map50_95": 0.7322,
+        "precision": 0.9434,
+        "recall": 0.9588,
+        "per_class": {
+          "phone": {
+            "precision": 0.9919,
+            "recall": 0.989,
+            "map50": 0.9888,
+            "map50_95": 0.723
+          },
+          "drink": {
+            "precision": 0.895,
+            "recall": 0.9286,
+            "map50": 0.9498,
+            "map50_95": 0.7415
+          }
+        },
+        "instances_per_class": {
+          "phone": 91,
+          "cigarette": 0,
+          "drink": 70
+        },
+        "images": 191,
+        "images_per_class": {
+          "phone": 90,
+          "cigarette": 0,
+          "drink": 68
+        }
+      },
+      "anyway_human": {
+        "map50": 0.0,
+        "map50_95": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "per_class": {},
+        "instances_per_class": {
+          "phone": 0,
+          "cigarette": 0,
+          "drink": 0
+        },
+        "images": 33,
+        "images_per_class": {
+          "phone": 0,
+          "cigarette": 0,
+          "drink": 0
+        }
+      },
+      "kien": {
+        "map50": 0.7782,
+        "map50_95": 0.4734,
+        "precision": 0.7973,
+        "recall": 0.6907,
+        "per_class": {
+          "phone": {
+            "precision": 0.6004,
+            "recall": 0.54,
+            "map50": 0.6042,
+            "map50_95": 0.3853
+          },
+          "cigarette": {
+            "precision": 0.8819,
+            "recall": 0.8027,
+            "map50": 0.8592,
+            "map50_95": 0.488
+          },
+          "drink": {
+            "precision": 0.9095,
+            "recall": 0.7294,
+            "map50": 0.8713,
+            "map50_95": 0.5468
+          }
+        },
+        "instances_per_class": {
+          "phone": 50,
+          "cigarette": 428,
+          "drink": 340
+        },
+        "images": 1045,
+        "images_per_class": {
+          "phone": 48,
+          "cigarette": 401,
+          "drink": 340
+        }
+      },
+      "kien_human": {
+        "map50": 0.8696,
+        "map50_95": 0.5219,
+        "precision": 0.8792,
+        "recall": 0.7863,
+        "per_class": {
+          "cigarette": {
+            "precision": 0.862,
+            "recall": 0.8341,
+            "map50": 0.8597,
+            "map50_95": 0.4888
+          },
+          "drink": {
+            "precision": 0.8965,
+            "recall": 0.7384,
+            "map50": 0.8795,
+            "map50_95": 0.555
+          }
+        },
+        "instances_per_class": {
+          "phone": 0,
+          "cigarette": 428,
+          "drink": 340
+        },
+        "images": 997,
+        "images_per_class": {
+          "phone": 0,
+          "cigarette": 401,
+          "drink": 340
+        }
+      },
+      "manuka_neg": {
+        "map50": 0.0,
+        "map50_95": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "per_class": {},
+        "instances_per_class": {
+          "phone": 0,
+          "cigarette": 0,
+          "drink": 0
+        },
+        "images": 187,
+        "images_per_class": {
+          "phone": 0,
+          "cigarette": 0,
+          "drink": 0
+        }
+      },
+      "manuka_neg_human": {
+        "map50": 0.0,
+        "map50_95": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "per_class": {},
+        "instances_per_class": {
+          "phone": 0,
+          "cigarette": 0,
+          "drink": 0
+        },
+        "images": 187,
+        "images_per_class": {
+          "phone": 0,
+          "cigarette": 0,
+          "drink": 0
+        }
+      },
+      "manuka_phone": {
+        "map50": 0.9884,
+        "map50_95": 0.6577,
+        "precision": 0.9589,
+        "recall": 0.9507,
+        "per_class": {
+          "phone": {
+            "precision": 0.9589,
+            "recall": 0.9507,
+            "map50": 0.9884,
+            "map50_95": 0.6577
+          }
+        },
+        "instances_per_class": {
+          "phone": 203,
+          "cigarette": 0,
+          "drink": 0
+        },
+        "images": 190,
+        "images_per_class": {
+          "phone": 190,
+          "cigarette": 0,
+          "drink": 0
+        }
+      },
+      "manuka_phone_human": {
+        "map50": 0.9884,
+        "map50_95": 0.6577,
+        "precision": 0.9589,
+        "recall": 0.9507,
+        "per_class": {
+          "phone": {
+            "precision": 0.9589,
+            "recall": 0.9507,
+            "map50": 0.9884,
+            "map50_95": 0.6577
+          }
+        },
+        "instances_per_class": {
+          "phone": 203,
+          "cigarette": 0,
+          "drink": 0
+        },
+        "images": 190,
+        "images_per_class": {
+          "phone": 190,
+          "cigarette": 0,
+          "drink": 0
+        }
+      },
+      "smoking_web": {
+        "map50": 0.7695,
+        "map50_95": 0.4679,
+        "precision": 0.8317,
+        "recall": 0.7241,
+        "per_class": {
+          "cigarette": {
+            "precision": 0.8317,
+            "recall": 0.7241,
+            "map50": 0.7695,
+            "map50_95": 0.4679
+          }
+        },
+        "instances_per_class": {
+          "phone": 0,
+          "cigarette": 261,
+          "drink": 0
+        },
+        "images": 240,
+        "images_per_class": {
+          "phone": 0,
+          "cigarette": 240,
+          "drink": 0
+        }
+      },
+      "vibrant": {
+        "map50": 0.8495,
+        "map50_95": 0.5834,
+        "precision": 0.7375,
+        "recall": 0.8366,
+        "per_class": {
+          "phone": {
+            "precision": 0.7375,
+            "recall": 0.8366,
+            "map50": 0.8495,
+            "map50_95": 0.5834
+          }
+        },
+        "instances_per_class": {
+          "phone": 153,
+          "cigarette": 0,
+          "drink": 0
+        },
+        "images": 145,
+        "images_per_class": {
+          "phone": 145,
+          "cigarette": 0,
+          "drink": 0
+        }
+      }
+    },
+    "test_region_image": {
+      "region_hit": {
+        "0.25": {
+          "anyway|calling": {
+            "hit": 29,
+            "total": 29,
+            "rate": 1.0
+          },
+          "anyway|drinking": {
+            "hit": 69,
+            "total": 69,
+            "rate": 1.0
+          },
+          "anyway|texting": {
+            "hit": 61,
+            "total": 61,
+            "rate": 1.0
+          },
+          "kien|phone": {
+            "hit": 43,
+            "total": 77,
+            "rate": 0.5584
+          }
+        },
+        "0.4": {
+          "anyway|calling": {
+            "hit": 29,
+            "total": 29,
+            "rate": 1.0
+          },
+          "anyway|drinking": {
+            "hit": 67,
+            "total": 69,
+            "rate": 0.971
+          },
+          "anyway|texting": {
+            "hit": 61,
+            "total": 61,
+            "rate": 1.0
+          },
+          "kien|phone": {
+            "hit": 39,
+            "total": 77,
+            "rate": 0.5065
+          }
+        },
+        "0.5": {
+          "anyway|calling": {
+            "hit": 29,
+            "total": 29,
+            "rate": 1.0
+          },
+          "anyway|drinking": {
+            "hit": 62,
+            "total": 69,
+            "rate": 0.8986
+          },
+          "anyway|texting": {
+            "hit": 61,
+            "total": 61,
+            "rate": 1.0
+          },
+          "kien|phone": {
+            "hit": 35,
+            "total": 77,
+            "rate": 0.4545
+          }
+        }
+      },
+      "image_recall": {
+        "0.25": {
+          "smoking_web|qode_smoker": {
+            "found": 167,
+            "total": 261,
+            "rate": 0.6398
+          },
+          "smoking_web|smoker_img_new": {
+            "found": 46,
+            "total": 48,
+            "rate": 0.9583
+          },
+          "smoking_web|smoking_img_final": {
+            "found": 61,
+            "total": 94,
+            "rate": 0.6489
+          },
+          "smoking_web|tất cả": {
+            "found": 274,
+            "total": 403,
+            "rate": 0.6799
+          },
+          "vibrant|abnorm": {
+            "found": 3,
+            "total": 3,
+            "rate": 1.0
+          },
+          "vibrant|ddd": {
+            "found": 1,
+            "total": 1,
+            "rate": 1.0
+          },
+          "vibrant|ddtest": {
+            "found": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "vibrant|drbehav": {
+            "found": 63,
+            "total": 73,
+            "rate": 0.863
+          },
+          "vibrant|drdist": {
+            "found": 9,
+            "total": 10,
+            "rate": 0.9
+          },
+          "vibrant|drmon": {
+            "found": 10,
+            "total": 11,
+            "rate": 0.9091
+          },
+          "vibrant|ipylot": {
+            "found": 14,
+            "total": 15,
+            "rate": 0.9333
+          },
+          "vibrant|sirasafe": {
+            "found": 38,
+            "total": 40,
+            "rate": 0.95
+          },
+          "vibrant|tất cả": {
+            "found": 138,
+            "total": 154,
+            "rate": 0.8961
+          }
+        },
+        "0.4": {
+          "smoking_web|qode_smoker": {
+            "found": 151,
+            "total": 261,
+            "rate": 0.5785
+          },
+          "smoking_web|smoker_img_new": {
+            "found": 43,
+            "total": 48,
+            "rate": 0.8958
+          },
+          "smoking_web|smoking_img_final": {
+            "found": 54,
+            "total": 94,
+            "rate": 0.5745
+          },
+          "smoking_web|tất cả": {
+            "found": 248,
+            "total": 403,
+            "rate": 0.6154
+          },
+          "vibrant|abnorm": {
+            "found": 3,
+            "total": 3,
+            "rate": 1.0
+          },
+          "vibrant|ddd": {
+            "found": 1,
+            "total": 1,
+            "rate": 1.0
+          },
+          "vibrant|ddtest": {
+            "found": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "vibrant|drbehav": {
+            "found": 60,
+            "total": 73,
+            "rate": 0.8219
+          },
+          "vibrant|drdist": {
+            "found": 7,
+            "total": 10,
+            "rate": 0.7
+          },
+          "vibrant|drmon": {
+            "found": 10,
+            "total": 11,
+            "rate": 0.9091
+          },
+          "vibrant|ipylot": {
+            "found": 11,
+            "total": 15,
+            "rate": 0.7333
+          },
+          "vibrant|sirasafe": {
+            "found": 36,
+            "total": 40,
+            "rate": 0.9
+          },
+          "vibrant|tất cả": {
+            "found": 128,
+            "total": 154,
+            "rate": 0.8312
+          }
+        },
+        "0.5": {
+          "smoking_web|qode_smoker": {
+            "found": 132,
+            "total": 261,
+            "rate": 0.5057
+          },
+          "smoking_web|smoker_img_new": {
+            "found": 42,
+            "total": 48,
+            "rate": 0.875
+          },
+          "smoking_web|smoking_img_final": {
+            "found": 47,
+            "total": 94,
+            "rate": 0.5
+          },
+          "smoking_web|tất cả": {
+            "found": 221,
+            "total": 403,
+            "rate": 0.5484
+          },
+          "vibrant|abnorm": {
+            "found": 3,
+            "total": 3,
+            "rate": 1.0
+          },
+          "vibrant|ddd": {
+            "found": 1,
+            "total": 1,
+            "rate": 1.0
+          },
+          "vibrant|ddtest": {
+            "found": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "vibrant|drbehav": {
+            "found": 53,
+            "total": 73,
+            "rate": 0.726
+          },
+          "vibrant|drdist": {
+            "found": 6,
+            "total": 10,
+            "rate": 0.6
+          },
+          "vibrant|drmon": {
+            "found": 10,
+            "total": 11,
+            "rate": 0.9091
+          },
+          "vibrant|ipylot": {
+            "found": 11,
+            "total": 15,
+            "rate": 0.7333
+          },
+          "vibrant|sirasafe": {
+            "found": 34,
+            "total": 40,
+            "rate": 0.85
+          },
+          "vibrant|tất cả": {
+            "found": 118,
+            "total": 154,
+            "rate": 0.7662
+          }
+        }
+      }
+    },
+    "test_negative_false_alarm": {
+      "0.25": {
+        "kien": {
+          "images": 256,
+          "any": 38,
+          "phone": 20,
+          "drink": 16,
+          "cigarette": 3,
+          "false_alarm_rate": 0.1484
+        },
+        "anyway": {
+          "images": 33,
+          "any": 3,
+          "drink": 3,
+          "false_alarm_rate": 0.0909
+        },
+        "manuka_neg": {
+          "images": 187,
+          "any": 6,
+          "phone": 5,
+          "cigarette": 1,
+          "false_alarm_rate": 0.0321
+        }
+      },
+      "0.4": {
+        "kien": {
+          "images": 256,
+          "any": 26,
+          "phone": 16,
+          "drink": 8,
+          "cigarette": 2,
+          "false_alarm_rate": 0.1016
+        },
+        "anyway": {
+          "images": 33,
+          "any": 2,
+          "drink": 2,
+          "false_alarm_rate": 0.0606
+        },
+        "manuka_neg": {
+          "images": 187,
+          "any": 2,
+          "phone": 2,
+          "false_alarm_rate": 0.0107
+        }
+      },
+      "0.5": {
+        "kien": {
+          "images": 256,
+          "any": 20,
+          "phone": 15,
+          "drink": 3,
+          "cigarette": 2,
+          "false_alarm_rate": 0.0781
+        },
+        "anyway": {
+          "images": 33,
+          "any": 1,
+          "drink": 1,
+          "false_alarm_rate": 0.0303
+        },
+        "manuka_neg": {
+          "images": 187,
+          "any": 1,
+          "phone": 1,
+          "false_alarm_rate": 0.0053
+        }
+      }
+    },
+    "val_region_image": {
+      "region_hit": {
+        "0.25": {
+          "anyway|calling": {
+            "hit": 44,
+            "total": 44,
+            "rate": 1.0
+          },
+          "anyway|drinking": {
+            "hit": 76,
+            "total": 77,
+            "rate": 0.987
+          },
+          "anyway|texting": {
+            "hit": 66,
+            "total": 70,
+            "rate": 0.9429
+          },
+          "kien|phone": {
+            "hit": 60,
+            "total": 63,
+            "rate": 0.9524
+          }
+        },
+        "0.4": {
+          "anyway|calling": {
+            "hit": 44,
+            "total": 44,
+            "rate": 1.0
+          },
+          "anyway|drinking": {
+            "hit": 74,
+            "total": 77,
+            "rate": 0.961
+          },
+          "anyway|texting": {
+            "hit": 66,
+            "total": 70,
+            "rate": 0.9429
+          },
+          "kien|phone": {
+            "hit": 56,
+            "total": 63,
+            "rate": 0.8889
+          }
+        },
+        "0.5": {
+          "anyway|calling": {
+            "hit": 44,
+            "total": 44,
+            "rate": 1.0
+          },
+          "anyway|drinking": {
+            "hit": 70,
+            "total": 77,
+            "rate": 0.9091
+          },
+          "anyway|texting": {
+            "hit": 66,
+            "total": 70,
+            "rate": 0.9429
+          },
+          "kien|phone": {
+            "hit": 51,
+            "total": 63,
+            "rate": 0.8095
+          }
+        }
+      },
+      "image_recall": {
+        "0.25": {
+          "smoking_web|qode_smoker": {
+            "found": 171,
+            "total": 249,
+            "rate": 0.6867
+          },
+          "smoking_web|smoker_img_new": {
+            "found": 40,
+            "total": 42,
+            "rate": 0.9524
+          },
+          "smoking_web|smoking_img_final": {
+            "found": 68,
+            "total": 106,
+            "rate": 0.6415
+          },
+          "smoking_web|tất cả": {
+            "found": 279,
+            "total": 397,
+            "rate": 0.7028
+          },
+          "vibrant|abnorm": {
+            "found": 3,
+            "total": 5,
+            "rate": 0.6
+          },
+          "vibrant|ddd": {
+            "found": 20,
+            "total": 20,
+            "rate": 1.0
+          },
+          "vibrant|ddtest": {
+            "found": 22,
+            "total": 23,
+            "rate": 0.9565
+          },
+          "vibrant|drbehav": {
+            "found": 58,
+            "total": 72,
+            "rate": 0.8056
+          },
+          "vibrant|drdist": {
+            "found": 96,
+            "total": 102,
+            "rate": 0.9412
+          },
+          "vibrant|drmon": {
+            "found": 7,
+            "total": 8,
+            "rate": 0.875
+          },
+          "vibrant|ipylot": {
+            "found": 93,
+            "total": 97,
+            "rate": 0.9588
+          },
+          "vibrant|phonedrv": {
+            "found": 3,
+            "total": 3,
+            "rate": 1.0
+          },
+          "vibrant|sirasafe": {
+            "found": 253,
+            "total": 270,
+            "rate": 0.937
+          },
+          "vibrant|tất cả": {
+            "found": 555,
+            "total": 600,
+            "rate": 0.925
+          }
+        },
+        "0.4": {
+          "smoking_web|qode_smoker": {
+            "found": 149,
+            "total": 249,
+            "rate": 0.5984
+          },
+          "smoking_web|smoker_img_new": {
+            "found": 37,
+            "total": 42,
+            "rate": 0.881
+          },
+          "smoking_web|smoking_img_final": {
+            "found": 59,
+            "total": 106,
+            "rate": 0.5566
+          },
+          "smoking_web|tất cả": {
+            "found": 245,
+            "total": 397,
+            "rate": 0.6171
+          },
+          "vibrant|abnorm": {
+            "found": 3,
+            "total": 5,
+            "rate": 0.6
+          },
+          "vibrant|ddd": {
+            "found": 20,
+            "total": 20,
+            "rate": 1.0
+          },
+          "vibrant|ddtest": {
+            "found": 22,
+            "total": 23,
+            "rate": 0.9565
+          },
+          "vibrant|drbehav": {
+            "found": 52,
+            "total": 72,
+            "rate": 0.7222
+          },
+          "vibrant|drdist": {
+            "found": 93,
+            "total": 102,
+            "rate": 0.9118
+          },
+          "vibrant|drmon": {
+            "found": 7,
+            "total": 8,
+            "rate": 0.875
+          },
+          "vibrant|ipylot": {
+            "found": 88,
+            "total": 97,
+            "rate": 0.9072
+          },
+          "vibrant|phonedrv": {
+            "found": 3,
+            "total": 3,
+            "rate": 1.0
+          },
+          "vibrant|sirasafe": {
+            "found": 244,
+            "total": 270,
+            "rate": 0.9037
+          },
+          "vibrant|tất cả": {
+            "found": 532,
+            "total": 600,
+            "rate": 0.8867
+          }
+        },
+        "0.5": {
+          "smoking_web|qode_smoker": {
+            "found": 141,
+            "total": 249,
+            "rate": 0.5663
+          },
+          "smoking_web|smoker_img_new": {
+            "found": 36,
+            "total": 42,
+            "rate": 0.8571
+          },
+          "smoking_web|smoking_img_final": {
+            "found": 51,
+            "total": 106,
+            "rate": 0.4811
+          },
+          "smoking_web|tất cả": {
+            "found": 228,
+            "total": 397,
+            "rate": 0.5743
+          },
+          "vibrant|abnorm": {
+            "found": 3,
+            "total": 5,
+            "rate": 0.6
+          },
+          "vibrant|ddd": {
+            "found": 19,
+            "total": 20,
+            "rate": 0.95
+          },
+          "vibrant|ddtest": {
+            "found": 20,
+            "total": 23,
+            "rate": 0.8696
+          },
+          "vibrant|drbehav": {
+            "found": 49,
+            "total": 72,
+            "rate": 0.6806
+          },
+          "vibrant|drdist": {
+            "found": 88,
+            "total": 102,
+            "rate": 0.8627
+          },
+          "vibrant|drmon": {
+            "found": 6,
+            "total": 8,
+            "rate": 0.75
+          },
+          "vibrant|ipylot": {
+            "found": 86,
+            "total": 97,
+            "rate": 0.8866
+          },
+          "vibrant|phonedrv": {
+            "found": 3,
+            "total": 3,
+            "rate": 1.0
+          },
+          "vibrant|sirasafe": {
+            "found": 232,
+            "total": 270,
+            "rate": 0.8593
+          },
+          "vibrant|tất cả": {
+            "found": 506,
+            "total": 600,
+            "rate": 0.8433
+          }
+        }
+      }
+    },
+    "eval_seconds": 126.6
+  }
+}

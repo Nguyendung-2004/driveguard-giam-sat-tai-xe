@@ -1,0 +1,930 @@
+{
+  "model": "smoking",
+  "architecture": "resnet18",
+  "classes": [
+    "no_smoking",
+    "smoking"
+  ],
+  "labels_vi": [
+    "Không hút thuốc",
+    "Hút thuốc"
+  ],
+  "class_to_signal": {
+    "smoking": "smoking"
+  },
+  "dataset": "ccclllwww/smoking_img_final + ccclllwww/smoker_img_new + QoDe-5G/qode-smoker-detection (HuggingFace) - cắt face_wide bằng FaceMesh, khử trùng lặp liên nguồn",
+  "split_method": "Gộp 3 nguồn ảnh cùng miền (ảnh người hút / không hút thuốc trên web); bỏ ảnh không phát hiện khuôn mặt bằng FaceMesh; gom nhóm ảnh trùng (MD5) và gần trùng trên toàn bộ các nguồn bằng union-find, nối hai ảnh khi thỏa một trong các điều kiện: dHash 64 bit ảnh gốc Hamming <= 6; pHash DCT 64 bit trên vùng cắt face_wide 224x224 (đúng đầu vào mô hình) Hamming <= 8; pHash vùng cắt <= 12 kèm dHash vùng cắt <= 8; pHash vùng cắt <= 10 kèm dHash vùng cắt <= 12 và tương quan chuẩn hóa >= 0.6; tương quan chuẩn hóa ảnh xám vùng cắt 24x24 >= 0.88; bỏ các nhóm trùng có nhãn mâu thuẫn; chia theo nhóm (ảnh trùng luôn nằm cùng một tập), phân tầng theo nhãn, tỷ lệ 70/15/15, seed 42. Dữ liệu không có định danh người nên không chia theo người được",
+  "split_details": {
+    "dataset": "ccclllwww/smoking_img_final + ccclllwww/smoker_img_new + QoDe-5G/qode-smoker-detection (HuggingFace)",
+    "sources": [
+      "smoking_img_final",
+      "smoker_img_new",
+      "qode_smoker"
+    ],
+    "classes": [
+      "no_smoking",
+      "smoking"
+    ],
+    "total_images": 10548,
+    "face_detection_by_source": {
+      "smoking_img_final": {
+        "no_smoking": {
+          "no_face": 749,
+          "ok": 282
+        },
+        "smoking": {
+          "ok": 1245,
+          "no_face": 644
+        }
+      },
+      "smoker_img_new": {
+        "no_smoking": {
+          "ok": 488,
+          "no_face": 72
+        },
+        "smoking": {
+          "no_face": 149,
+          "ok": 411
+        }
+      },
+      "qode_smoker": {
+        "no_smoking": {
+          "ok": 614,
+          "no_face": 1938
+        },
+        "smoking": {
+          "ok": 2586,
+          "no_face": 1370
+        }
+      }
+    },
+    "removed_no_face": 4922,
+    "removed_unreadable": 0,
+    "face_detected": 5626,
+    "duplicate_rules": {
+      "md5": "trùng tuyệt đối",
+      "original_dhash_hamming_le": 6,
+      "crop_phash_hamming_le": 8,
+      "crop_phash_hamming_le_with_crop_dhash": [
+        [
+          12,
+          8
+        ],
+        [
+          10,
+          12
+        ]
+      ],
+      "crop_phash_dhash_loose_requires_ncc_ge": 0.6,
+      "crop_ncc_gray_size": 24,
+      "crop_ncc_ge": 0.88,
+      "pairs_matched_by_rule": {
+        "original_dhash": 7706,
+        "crop_phash": 8474,
+        "crop_phash_dhash": 8444,
+        "crop_phash_dhash_loose": 8616,
+        "crop_ncc": 8486
+      }
+    },
+    "leak_audit": {
+      "val": {
+        "images": 847,
+        "nearest_train_crop_phash_le": {
+          "0": 0,
+          "4": 0,
+          "6": 0,
+          "8": 0,
+          "10": 12,
+          "12": 53
+        },
+        "nearest_train_crop_ncc24_ge": {
+          "0.8": 49,
+          "0.85": 1,
+          "0.88": 0,
+          "0.9": 0
+        }
+      },
+      "test": {
+        "images": 843,
+        "nearest_train_crop_phash_le": {
+          "0": 0,
+          "4": 0,
+          "6": 0,
+          "8": 0,
+          "10": 0,
+          "12": 49
+        },
+        "nearest_train_crop_ncc24_ge": {
+          "0.8": 29,
+          "0.85": 2,
+          "0.88": 0,
+          "0.9": 0
+        }
+      }
+    },
+    "near_duplicate_groups": 2054,
+    "groups_with_more_than_one_image": 1282,
+    "images_in_duplicate_groups": 4854,
+    "groups_spanning_multiple_sources": 1209,
+    "removed_conflicting_label_groups": 1,
+    "removed_conflicting_label_images": 10,
+    "kept": 5616,
+    "counts": {
+      "train": 3926,
+      "val": 847,
+      "test": 843
+    },
+    "class_counts": {
+      "train": {
+        "no_smoking": 964,
+        "smoking": 2962
+      },
+      "val": {
+        "no_smoking": 211,
+        "smoking": 636
+      },
+      "test": {
+        "no_smoking": 208,
+        "smoking": 635
+      }
+    },
+    "source_counts": {
+      "train": {
+        "smoking_img_final": {
+          "no_smoking": 204,
+          "smoking": 868
+        },
+        "smoker_img_new": {
+          "no_smoking": 320,
+          "smoking": 294
+        },
+        "qode_smoker": {
+          "no_smoking": 440,
+          "smoking": 1800
+        }
+      },
+      "val": {
+        "smoking_img_final": {
+          "no_smoking": 36,
+          "smoking": 191
+        },
+        "smoker_img_new": {
+          "no_smoking": 93,
+          "smoking": 51
+        },
+        "qode_smoker": {
+          "no_smoking": 82,
+          "smoking": 394
+        }
+      },
+      "test": {
+        "smoking_img_final": {
+          "no_smoking": 42,
+          "smoking": 183
+        },
+        "smoker_img_new": {
+          "no_smoking": 74,
+          "smoking": 66
+        },
+        "qode_smoker": {
+          "no_smoking": 92,
+          "smoking": 386
+        }
+      }
+    },
+    "subset_label_counts": {
+      "qode_smoker:0": {
+        "no_smoking": 16,
+        "smoking": 552
+      },
+      "qode_smoker:a": {
+        "smoking": 432
+      },
+      "qode_smoker:b": {
+        "smoking": 180
+      },
+      "qode_smoker:bb": {
+        "no_smoking": 70,
+        "smoking": 852
+      },
+      "qode_smoker:c": {
+        "smoking": 274
+      },
+      "qode_smoker:gg": {
+        "no_smoking": 298,
+        "smoking": 142
+      },
+      "qode_smoker:ggg": {
+        "no_smoking": 230,
+        "smoking": 154
+      },
+      "smoker_img_new:notsmoking": {
+        "no_smoking": 488
+      },
+      "smoker_img_new:smoking": {
+        "smoking": 411
+      },
+      "smoking_img_final:not_smoking": {
+        "no_smoking": 8
+      },
+      "smoking_img_final:not_smoking_bb": {
+        "no_smoking": 35
+      },
+      "smoking_img_final:not_smoking_gg": {
+        "no_smoking": 141
+      },
+      "smoking_img_final:not_smoking_ggg": {
+        "no_smoking": 98
+      },
+      "smoking_img_final:smoking": {
+        "smoking": 252
+      },
+      "smoking_img_final:smoking_a": {
+        "smoking": 216
+      },
+      "smoking_img_final:smoking_b": {
+        "smoking": 87
+      },
+      "smoking_img_final:smoking_bb": {
+        "smoking": 426
+      },
+      "smoking_img_final:smoking_c": {
+        "smoking": 120
+      },
+      "smoking_img_final:smoking_gg": {
+        "smoking": 68
+      },
+      "smoking_img_final:smoking_ggg": {
+        "smoking": 76
+      }
+    },
+    "demo_per_class": 25
+  },
+  "num_samples": {
+    "train": 3926,
+    "val": 847,
+    "test": 843
+  },
+  "evaluation": "ONNX FP32 (onnxruntime CPU) trên tập test; tiền xử lý tương đương dgcore.preprocess.prepare_array (BGR->RGB, resize INTER_AREA 224x224, /255, chuẩn hóa ImageNet)",
+  "test": {
+    "accuracy": 0.8351,
+    "precision_macro": 0.7773,
+    "recall_macro": 0.7936,
+    "f1_macro": 0.7847,
+    "specificity_macro": 0.7936,
+    "per_class": {
+      "no_smoking": {
+        "precision": 0.652,
+        "recall": 0.7115,
+        "f1": 0.6805,
+        "specificity": 0.8756,
+        "support": 208
+      },
+      "smoking": {
+        "precision": 0.9026,
+        "recall": 0.8756,
+        "f1": 0.8889,
+        "specificity": 0.7115,
+        "support": 635
+      }
+    },
+    "confusion_matrix": [
+      [
+        148,
+        60
+      ],
+      [
+        79,
+        556
+      ]
+    ],
+    "labels": [
+      "no_smoking",
+      "smoking"
+    ],
+    "num_samples": 843
+  },
+  "test_int8": {
+    "accuracy": 0.8351,
+    "precision_macro": 0.7774,
+    "recall_macro": 0.7903,
+    "f1_macro": 0.7834,
+    "specificity_macro": 0.7903,
+    "per_class": {
+      "no_smoking": {
+        "precision": 0.6547,
+        "recall": 0.7019,
+        "f1": 0.6775,
+        "specificity": 0.8787,
+        "support": 208
+      },
+      "smoking": {
+        "precision": 0.9,
+        "recall": 0.8787,
+        "f1": 0.8892,
+        "specificity": 0.7019,
+        "support": 635
+      }
+    },
+    "confusion_matrix": [
+      [
+        146,
+        62
+      ],
+      [
+        77,
+        558
+      ]
+    ],
+    "labels": [
+      "no_smoking",
+      "smoking"
+    ],
+    "num_samples": 843
+  },
+  "val": {
+    "accuracy": 0.8347,
+    "precision_macro": 0.7782,
+    "recall_macro": 0.7933,
+    "f1_macro": 0.7851,
+    "specificity_macro": 0.7933,
+    "per_class": {
+      "no_smoking": {
+        "precision": 0.655,
+        "recall": 0.7109,
+        "f1": 0.6818,
+        "specificity": 0.8758,
+        "support": 211
+      },
+      "smoking": {
+        "precision": 0.9013,
+        "recall": 0.8758,
+        "f1": 0.8884,
+        "specificity": 0.7109,
+        "support": 636
+      }
+    },
+    "confusion_matrix": [
+      [
+        150,
+        61
+      ],
+      [
+        79,
+        557
+      ]
+    ],
+    "labels": [
+      "no_smoking",
+      "smoking"
+    ],
+    "num_samples": 847
+  },
+  "signal_level_test": null,
+  "binary_threshold_test": {
+    "fp32": {
+      "roc_auc": 0.8965,
+      "thresholds": [
+        {
+          "threshold": 0.5,
+          "recall_positive": 0.8756,
+          "specificity": 0.7115,
+          "precision_positive": 0.9026,
+          "tp": 556,
+          "fp": 60,
+          "fn": 79,
+          "tn": 148
+        },
+        {
+          "threshold": 0.6,
+          "recall_positive": 0.822,
+          "specificity": 0.7596,
+          "precision_positive": 0.9126,
+          "tp": 522,
+          "fp": 50,
+          "fn": 113,
+          "tn": 158
+        },
+        {
+          "threshold": 0.7,
+          "recall_positive": 0.7827,
+          "specificity": 0.8462,
+          "precision_positive": 0.9395,
+          "tp": 497,
+          "fp": 32,
+          "fn": 138,
+          "tn": 176
+        },
+        {
+          "threshold": 0.8,
+          "recall_positive": 0.674,
+          "specificity": 0.9087,
+          "precision_positive": 0.9575,
+          "tp": 428,
+          "fp": 19,
+          "fn": 207,
+          "tn": 189
+        }
+      ]
+    },
+    "int8": {
+      "roc_auc": 0.8951,
+      "thresholds": [
+        {
+          "threshold": 0.5,
+          "recall_positive": 0.8787,
+          "specificity": 0.7019,
+          "precision_positive": 0.9,
+          "tp": 558,
+          "fp": 62,
+          "fn": 77,
+          "tn": 146
+        },
+        {
+          "threshold": 0.6,
+          "recall_positive": 0.8331,
+          "specificity": 0.7596,
+          "precision_positive": 0.9136,
+          "tp": 529,
+          "fp": 50,
+          "fn": 106,
+          "tn": 158
+        },
+        {
+          "threshold": 0.7,
+          "recall_positive": 0.7874,
+          "specificity": 0.7933,
+          "precision_positive": 0.9208,
+          "tp": 500,
+          "fp": 43,
+          "fn": 135,
+          "tn": 165
+        },
+        {
+          "threshold": 0.8,
+          "recall_positive": 0.6787,
+          "specificity": 0.8942,
+          "precision_positive": 0.9514,
+          "tp": 431,
+          "fp": 22,
+          "fn": 204,
+          "tn": 186
+        }
+      ]
+    }
+  },
+  "per_source_test": {
+    "qode_smoker": {
+      "fp32": {
+        "accuracy": 0.8326,
+        "precision_macro": 0.7324,
+        "recall_macro": 0.7474,
+        "f1_macro": 0.7393,
+        "specificity_macro": 0.7474,
+        "per_class": {
+          "no_smoking": {
+            "precision": 0.56,
+            "recall": 0.6087,
+            "f1": 0.5833,
+            "specificity": 0.886,
+            "support": 92
+          },
+          "smoking": {
+            "precision": 0.9048,
+            "recall": 0.886,
+            "f1": 0.8953,
+            "specificity": 0.6087,
+            "support": 386
+          }
+        },
+        "confusion_matrix": [
+          [
+            56,
+            36
+          ],
+          [
+            44,
+            342
+          ]
+        ],
+        "labels": [
+          "no_smoking",
+          "smoking"
+        ],
+        "num_samples": 478
+      },
+      "fp32_threshold": {
+        "roc_auc": 0.8642,
+        "thresholds": [
+          {
+            "threshold": 0.5,
+            "recall_positive": 0.886,
+            "specificity": 0.6087,
+            "precision_positive": 0.9048,
+            "tp": 342,
+            "fp": 36,
+            "fn": 44,
+            "tn": 56
+          },
+          {
+            "threshold": 0.6,
+            "recall_positive": 0.8342,
+            "specificity": 0.6739,
+            "precision_positive": 0.9148,
+            "tp": 322,
+            "fp": 30,
+            "fn": 64,
+            "tn": 62
+          },
+          {
+            "threshold": 0.7,
+            "recall_positive": 0.7927,
+            "specificity": 0.7826,
+            "precision_positive": 0.9387,
+            "tp": 306,
+            "fp": 20,
+            "fn": 80,
+            "tn": 72
+          },
+          {
+            "threshold": 0.8,
+            "recall_positive": 0.6839,
+            "specificity": 0.8696,
+            "precision_positive": 0.9565,
+            "tp": 264,
+            "fp": 12,
+            "fn": 122,
+            "tn": 80
+          }
+        ]
+      }
+    },
+    "smoker_img_new": {
+      "fp32": {
+        "accuracy": 0.8571,
+        "precision_macro": 0.8604,
+        "recall_macro": 0.8542,
+        "f1_macro": 0.8557,
+        "specificity_macro": 0.8542,
+        "per_class": {
+          "no_smoking": {
+            "precision": 0.8375,
+            "recall": 0.9054,
+            "f1": 0.8701,
+            "specificity": 0.803,
+            "support": 74
+          },
+          "smoking": {
+            "precision": 0.8833,
+            "recall": 0.803,
+            "f1": 0.8413,
+            "specificity": 0.9054,
+            "support": 66
+          }
+        },
+        "confusion_matrix": [
+          [
+            67,
+            7
+          ],
+          [
+            13,
+            53
+          ]
+        ],
+        "labels": [
+          "no_smoking",
+          "smoking"
+        ],
+        "num_samples": 140
+      },
+      "fp32_threshold": {
+        "roc_auc": 0.9601,
+        "thresholds": [
+          {
+            "threshold": 0.5,
+            "recall_positive": 0.803,
+            "specificity": 0.9054,
+            "precision_positive": 0.8833,
+            "tp": 53,
+            "fp": 7,
+            "fn": 13,
+            "tn": 67
+          },
+          {
+            "threshold": 0.6,
+            "recall_positive": 0.7424,
+            "specificity": 0.9324,
+            "precision_positive": 0.9074,
+            "tp": 49,
+            "fp": 5,
+            "fn": 17,
+            "tn": 69
+          },
+          {
+            "threshold": 0.7,
+            "recall_positive": 0.7121,
+            "specificity": 0.973,
+            "precision_positive": 0.9592,
+            "tp": 47,
+            "fp": 2,
+            "fn": 19,
+            "tn": 72
+          },
+          {
+            "threshold": 0.8,
+            "recall_positive": 0.6212,
+            "specificity": 0.9865,
+            "precision_positive": 0.9762,
+            "tp": 41,
+            "fp": 1,
+            "fn": 25,
+            "tn": 73
+          }
+        ]
+      }
+    },
+    "smoking_img_final": {
+      "fp32": {
+        "accuracy": 0.8267,
+        "precision_macro": 0.7182,
+        "recall_macro": 0.7375,
+        "f1_macro": 0.7269,
+        "specificity_macro": 0.7375,
+        "per_class": {
+          "no_smoking": {
+            "precision": 0.5319,
+            "recall": 0.5952,
+            "f1": 0.5618,
+            "specificity": 0.8798,
+            "support": 42
+          },
+          "smoking": {
+            "precision": 0.9045,
+            "recall": 0.8798,
+            "f1": 0.892,
+            "specificity": 0.5952,
+            "support": 183
+          }
+        },
+        "confusion_matrix": [
+          [
+            25,
+            17
+          ],
+          [
+            22,
+            161
+          ]
+        ],
+        "labels": [
+          "no_smoking",
+          "smoking"
+        ],
+        "num_samples": 225
+      },
+      "fp32_threshold": {
+        "roc_auc": 0.8547,
+        "thresholds": [
+          {
+            "threshold": 0.5,
+            "recall_positive": 0.8798,
+            "specificity": 0.5952,
+            "precision_positive": 0.9045,
+            "tp": 161,
+            "fp": 17,
+            "fn": 22,
+            "tn": 25
+          },
+          {
+            "threshold": 0.6,
+            "recall_positive": 0.8251,
+            "specificity": 0.6429,
+            "precision_positive": 0.9096,
+            "tp": 151,
+            "fp": 15,
+            "fn": 32,
+            "tn": 27
+          },
+          {
+            "threshold": 0.7,
+            "recall_positive": 0.7869,
+            "specificity": 0.7619,
+            "precision_positive": 0.9351,
+            "tp": 144,
+            "fp": 10,
+            "fn": 39,
+            "tn": 32
+          },
+          {
+            "threshold": 0.8,
+            "recall_positive": 0.6721,
+            "specificity": 0.8571,
+            "precision_positive": 0.9535,
+            "tp": 123,
+            "fp": 6,
+            "fn": 60,
+            "tn": 36
+          }
+        ]
+      }
+    }
+  },
+  "best_epoch": 5,
+  "train_config": {
+    "input_size": 224,
+    "horizontal_flip": true,
+    "batch_size": 32,
+    "epochs": 15,
+    "patience": 4,
+    "lr": 0.0004,
+    "weight_decay": 0.05,
+    "label_smoothing": 0.1,
+    "class_weights": [
+      2.0363,
+      0.6627
+    ],
+    "augment": {
+      "rotation_deg": 12.0,
+      "scale_range": [
+        0.85,
+        1.25
+      ],
+      "translate": 0.08,
+      "brightness": 0.35,
+      "contrast": 0.35,
+      "saturation": 0.35,
+      "grayscale_prob": 0.2,
+      "erase_prob": 0.15
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.6092954929604921,
+      "train_accuracy": 0.7266938359653592,
+      "val_loss": 0.5465973019599915,
+      "val_accuracy": 0.7591499409681228,
+      "val_f1_macro": 0.7181640242708945,
+      "seconds": 17.141449213027954
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.520571968625895,
+      "train_accuracy": 0.804381049414162,
+      "val_loss": 0.5041903257369995,
+      "val_accuracy": 0.7674144037780402,
+      "val_f1_macro": 0.7214713398867918,
+      "seconds": 15.54233694076538
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.42678763975127887,
+      "train_accuracy": 0.8820682628629648,
+      "val_loss": 0.6418505311012268,
+      "val_accuracy": 0.7249114521841794,
+      "val_f1_macro": 0.6916992774848663,
+      "seconds": 15.525407552719116
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.38092774753964076,
+      "train_accuracy": 0.9212939378502293,
+      "val_loss": 0.7705405950546265,
+      "val_accuracy": 0.6682408500590319,
+      "val_f1_macro": 0.6456188310827813,
+      "seconds": 15.514182806015015
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.3710379239192619,
+      "train_accuracy": 0.9332654100866021,
+      "val_loss": 0.42962557077407837,
+      "val_accuracy": 0.8347107438016529,
+      "val_f1_macro": 0.7850877192982455,
+      "seconds": 15.514293193817139
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.33551105360443106,
+      "train_accuracy": 0.9605196128374937,
+      "val_loss": 0.5103459358215332,
+      "val_accuracy": 0.7957497048406139,
+      "val_f1_macro": 0.7488555204960811,
+      "seconds": 15.50961971282959
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.31610763396344743,
+      "train_accuracy": 0.9701986754966887,
+      "val_loss": 0.46805259585380554,
+      "val_accuracy": 0.8158205430932703,
+      "val_f1_macro": 0.7684819175777965,
+      "seconds": 15.5160973072052
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.306496204433548,
+      "train_accuracy": 0.9844625573102395,
+      "val_loss": 0.4294149577617645,
+      "val_accuracy": 0.8240850059031877,
+      "val_f1_macro": 0.7688644775856985,
+      "seconds": 15.526236057281494
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.3010461054100896,
+      "train_accuracy": 0.9852266938359654,
+      "val_loss": 0.534447968006134,
+      "val_accuracy": 0.7827626918536009,
+      "val_f1_macro": 0.7370985155195682,
+      "seconds": 15.53045654296875
+    }
+  ],
+  "onnx_vs_pytorch_max_abs_diff": 1.6391277313232422e-06,
+  "trained_at": "2026-09-14T20:40:50",
+  "selection": "Trong các kiến trúc có f1_macro trên val cách mức cao nhất không quá 0.01, chọn kiến trúc có ty_le_canh_bao_gia_nguong thấp nhất trên nguồn âm ngoài miền 'statefarm_val_drivers' (ảnh mặt tài xế thuộc tập val State Farm, không trùng tài xế test). Độ đo test và các nguồn ngoài miền còn lại chỉ để báo cáo",
+  "extra_findings": {
+    "muc_dich": "Đánh giá theo nguồn: ảnh trong xe / webcam không có người hút thuốc (chỉ có lớp âm) dùng để đo tỷ lệ cảnh báo giả của mô hình smoking. Không dùng để huấn luyện. Nguồn vai trò 'chon_mo_hinh' (tài xế val State Farm) chỉ dùng làm ràng buộc khi chọn kiến trúc; nguồn 'bao_cao' (tài xế test State Farm, webcam Qode) chỉ để báo cáo.",
+    "nguong_xac_suat": 0.6,
+    "nguon": {
+      "statefarm_test_drivers": {
+        "images": 1500,
+        "faces_detected": 440,
+        "vai_tro": "bao_cao"
+      },
+      "qode_webcam_yawning": {
+        "images": 637,
+        "faces_detected": 625,
+        "vai_tro": "bao_cao"
+      },
+      "statefarm_val_drivers": {
+        "images": 1500,
+        "faces_detected": 564,
+        "vai_tro": "chon_mo_hinh"
+      }
+    },
+    "ket_qua": {
+      "mobilenet_v3_large": {
+        "statefarm_test_drivers": {
+          "so_mau": 440,
+          "specificity_argmax": 0.2455,
+          "ty_le_canh_bao_gia_nguong": 0.6932,
+          "xac_suat_smoking_trung_binh": 0.6488
+        },
+        "qode_webcam_yawning": {
+          "so_mau": 625,
+          "specificity_argmax": 0.552,
+          "ty_le_canh_bao_gia_nguong": 0.3888,
+          "xac_suat_smoking_trung_binh": 0.445
+        },
+        "statefarm_val_drivers": {
+          "so_mau": 564,
+          "specificity_argmax": 0.477,
+          "ty_le_canh_bao_gia_nguong": 0.406,
+          "xac_suat_smoking_trung_binh": 0.487
+        }
+      },
+      "efficientnet_b0": {
+        "statefarm_test_drivers": {
+          "so_mau": 440,
+          "specificity_argmax": 0.5432,
+          "ty_le_canh_bao_gia_nguong": 0.3773,
+          "xac_suat_smoking_trung_binh": 0.4357
+        },
+        "qode_webcam_yawning": {
+          "so_mau": 625,
+          "specificity_argmax": 0.3488,
+          "ty_le_canh_bao_gia_nguong": 0.576,
+          "xac_suat_smoking_trung_binh": 0.5705
+        },
+        "statefarm_val_drivers": {
+          "so_mau": 564,
+          "specificity_argmax": 0.5514,
+          "ty_le_canh_bao_gia_nguong": 0.3174,
+          "xac_suat_smoking_trung_binh": 0.4273
+        }
+      },
+      "resnet18": {
+        "statefarm_test_drivers": {
+          "so_mau": 440,
+          "specificity_argmax": 0.4182,
+          "ty_le_canh_bao_gia_nguong": 0.4159,
+          "xac_suat_smoking_trung_binh": 0.5221
+        },
+        "qode_webcam_yawning": {
+          "so_mau": 625,
+          "specificity_argmax": 0.4992,
+          "ty_le_canh_bao_gia_nguong": 0.3856,
+          "xac_suat_smoking_trung_binh": 0.4981
+        },
+        "statefarm_val_drivers": {
+          "so_mau": 564,
+          "specificity_argmax": 0.766,
+          "ty_le_canh_bao_gia_nguong": 0.1365,
+          "xac_suat_smoking_trung_binh": 0.3428
+        }
+      }
+    }
+  }
+}

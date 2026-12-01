@@ -1,0 +1,40 @@
+{
+  "name": "eye_state",
+  "pipeline": "FaceLandmarker(static_image_mode=True) → crop_regions → prepare_batch → onnxruntime → softmax → trung bình vùng cắt → signal_probabilities",
+  "spec": {
+    "architecture": "resnet18",
+    "input_crop": "eye",
+    "input_size": [
+      64,
+      64
+    ],
+    "color": "gray",
+    "onnx_fp32": "eye_state_fp32.onnx",
+    "onnx_int8": "eye_state_int8.onnx",
+    "classes": [
+      "closed",
+      "open"
+    ],
+    "class_to_signal": {
+      "closed": "eye_closed"
+    }
+  },
+  "test_images_in_manifest": 3299,
+  "evaluated": 3299,
+  "no_face_now": 0,
+  "no_face_uids": [],
+  "accuracy": {
+    "fp32": 0.993028,
+    "int8": 0.993331
+  },
+  "signal_consistency": {
+    "fp32": 1.0,
+    "int8": 1.0
+  },
+  "reported_accuracy_fp32": 0.993028,
+  "reported_accuracy_int8": 0.993331,
+  "reported_source": "metrics chính",
+  "difference_fp32_points": 0.0,
+  "difference_int8_points": 0.0,
+  "seconds": 82.8
+}

@@ -1,0 +1,276 @@
+{
+  "name": "eye_state",
+  "version": "2.0.0",
+  "method": "onnxruntime quantize_static QDQ, trọng số QInt8; hiệu chỉnh 1.024 vùng mắt val (400 closed-open-eyes, 450 MRL, 174 Ezra23). Thử lần lượt các cấu hình đến khi độ chính xác val gộp VÀ val từng nguồn giảm ≤ 2 điểm %.",
+  "selected_arch": "resnet18",
+  "onnx_int8_published": true,
+  "decision": "INT8 đạt ngưỡng trên val gộp và từng nguồn, và trên test mọi nguồn (gồm MRL) giảm ≤ 2 điểm %.",
+  "models": [
+    {
+      "arch": "small_cnn",
+      "fp32_mb": 1.1247,
+      "int8_mb": 0.3089,
+      "test_accuracy_fp32_by_source": {
+        "coe": 0.992725,
+        "mrl": 0.967441,
+        "ezra": 0.979048
+      },
+      "test_accuracy_int8_by_source": {
+        "coe": 0.993331,
+        "mrl": 0.966675,
+        "ezra": 0.979048
+      },
+      "test_accuracy_drop_points_by_source": {
+        "coe": -0.061,
+        "mrl": 0.077,
+        "ezra": 0.0
+      },
+      "fp32_ms_per_frame_median": 3.8818,
+      "int8_ms_per_frame_median": 2.6441,
+      "int8_config": "qdq_per_channel_minmax",
+      "int8_meets_threshold_on_val": true,
+      "attempts": [
+        {
+          "config": "qdq_per_channel_minmax",
+          "excluded_nodes": [],
+          "val_weighted_accuracy": 0.98669,
+          "val_weighted_accuracy_drop": 0.000714,
+          "val_accuracy_drop_by_source": {
+            "coe": 0.000303,
+            "mrl": 0.000503,
+            "ezra": 0.001905
+          },
+          "passed": true,
+          "path": "eye_state_v2_small_cnn_int8_qdq_per_channel_minmax.onnx"
+        }
+      ]
+    },
+    {
+      "arch": "mobilenet_v3_small",
+      "fp32_mb": 5.8061,
+      "int8_mb": 3.441,
+      "test_accuracy_fp32_by_source": {
+        "coe": 0.992725,
+        "mrl": 0.962251,
+        "ezra": 0.988571
+      },
+      "test_accuracy_int8_by_source": {
+        "coe": 0.993028,
+        "mrl": 0.797629,
+        "ezra": 0.935238
+      },
+      "test_accuracy_drop_points_by_source": {
+        "coe": -0.03,
+        "mrl": 16.462,
+        "ezra": 5.333
+      },
+      "fp32_ms_per_frame_median": 1.0491,
+      "int8_ms_per_frame_median": 1.0834,
+      "int8_config": "qdq_per_channel_conv_only_exclude_first_last",
+      "int8_meets_threshold_on_val": false,
+      "attempts": [
+        {
+          "config": "qdq_per_channel_minmax",
+          "excluded_nodes": [],
+          "val_weighted_accuracy": 0.779148,
+          "val_weighted_accuracy_drop": 0.208533,
+          "val_accuracy_drop_by_source": {
+            "coe": 0.050015,
+            "mrl": 0.318685,
+            "ezra": 0.238095
+          },
+          "passed": false,
+          "path": "eye_state_v2_mobilenet_v3_small_int8_qdq_per_channel_minmax.onnx"
+        },
+        {
+          "config": "qdq_per_channel_percentile",
+          "excluded_nodes": [],
+          "val_weighted_accuracy": 0.747739,
+          "val_weighted_accuracy_drop": 0.239942,
+          "val_accuracy_drop_by_source": {
+            "coe": 0.053956,
+            "mrl": 0.432825,
+            "ezra": 0.131428
+          },
+          "passed": false,
+          "path": "eye_state_v2_mobilenet_v3_small_int8_qdq_per_channel_percentile.onnx"
+        },
+        {
+          "config": "qdq_per_channel_minmax_exclude_first_last",
+          "excluded_nodes": [
+            "/features/features.0/features.0.0/Conv",
+            "/classifier/classifier.3/Gemm"
+          ],
+          "val_weighted_accuracy": 0.780626,
+          "val_weighted_accuracy_drop": 0.207055,
+          "val_accuracy_drop_by_source": {
+            "coe": 0.041831,
+            "mrl": 0.314995,
+            "ezra": 0.253333
+          },
+          "passed": false,
+          "path": "eye_state_v2_mobilenet_v3_small_int8_qdq_per_channel_minmax_exclude_first_last.onnx"
+        },
+        {
+          "config": "qdq_per_channel_entropy",
+          "excluded_nodes": [],
+          "val_weighted_accuracy": 0.779148,
+          "val_weighted_accuracy_drop": 0.208533,
+          "val_accuracy_drop_by_source": {
+            "coe": 0.050015,
+            "mrl": 0.318685,
+            "ezra": 0.238095
+          },
+          "passed": false,
+          "path": "eye_state_v2_mobilenet_v3_small_int8_qdq_per_channel_entropy.onnx"
+        },
+        {
+          "config": "qdq_per_tensor_minmax",
+          "excluded_nodes": [],
+          "val_weighted_accuracy": 0.498521,
+          "val_weighted_accuracy_drop": 0.48916,
+          "val_accuracy_drop_by_source": {
+            "coe": 0.487724,
+            "mrl": 0.479957,
+            "ezra": 0.512381
+          },
+          "passed": false,
+          "path": "eye_state_v2_mobilenet_v3_small_int8_qdq_per_tensor_minmax.onnx"
+        },
+        {
+          "config": "qdq_per_channel_conv_gemm_only",
+          "excluded_nodes": [],
+          "val_weighted_accuracy": 0.738537,
+          "val_weighted_accuracy_drop": 0.249144,
+          "val_accuracy_drop_by_source": {
+            "coe": 0.053349,
+            "mrl": 0.404647,
+            "ezra": 0.241904
+          },
+          "passed": false,
+          "path": "eye_state_v2_mobilenet_v3_small_int8_qdq_per_channel_conv_gemm_only.onnx"
+        },
+        {
+          "config": "qdq_per_channel_percentile_symmetric_qint8",
+          "excluded_nodes": [],
+          "val_weighted_accuracy": 0.726938,
+          "val_weighted_accuracy_drop": 0.260743,
+          "val_accuracy_drop_by_source": {
+            "coe": 0.115186,
+            "mrl": 0.392486,
+            "ezra": 0.219047
+          },
+          "passed": false,
+          "path": "eye_state_v2_mobilenet_v3_small_int8_qdq_per_channel_percentile_symmetric_qint8.onnx"
+        },
+        {
+          "config": "qdq_per_channel_conv_only_exclude_first_last",
+          "excluded_nodes": [
+            "/features/features.0/features.0.0/Conv",
+            "/classifier/classifier.3/Gemm"
+          ],
+          "val_weighted_accuracy": 0.906611,
+          "val_weighted_accuracy_drop": 0.08107,
+          "val_accuracy_drop_by_source": {
+            "coe": 0.003637,
+            "mrl": 0.155317,
+            "ezra": 0.049523
+          },
+          "passed": false,
+          "path": "eye_state_v2_mobilenet_v3_small_int8_qdq_per_channel_conv_only_exclude_first_last.onnx"
+        }
+      ]
+    },
+    {
+      "arch": "resnet18",
+      "fp32_mb": 42.6059,
+      "int8_mb": 10.7657,
+      "test_accuracy_fp32_by_source": {
+        "coe": 0.993028,
+        "mrl": 0.982423,
+        "ezra": 0.990476
+      },
+      "test_accuracy_int8_by_source": {
+        "coe": 0.993331,
+        "mrl": 0.982069,
+        "ezra": 0.990476
+      },
+      "test_accuracy_drop_points_by_source": {
+        "coe": -0.03,
+        "mrl": 0.035,
+        "ezra": 0.0
+      },
+      "fp32_ms_per_frame_median": 9.8419,
+      "int8_ms_per_frame_median": 1.8057,
+      "int8_config": "qdq_per_channel_minmax",
+      "int8_meets_threshold_on_val": true,
+      "attempts": [
+        {
+          "config": "qdq_per_channel_minmax",
+          "excluded_nodes": [],
+          "val_weighted_accuracy": 0.988775,
+          "val_weighted_accuracy_drop": 7e-06,
+          "val_accuracy_drop_by_source": {
+            "coe": -0.000303,
+            "mrl": 0.000251,
+            "ezra": 0.0
+          },
+          "passed": true,
+          "path": "eye_state_v2_resnet18_int8_qdq_per_channel_minmax.onnx"
+        }
+      ]
+    },
+    {
+      "arch": "efficientnet_b0",
+      "fp32_mb": 15.2856,
+      "int8_mb": 4.6617,
+      "test_accuracy_fp32_by_source": {
+        "coe": 0.993028,
+        "mrl": 0.971924,
+        "ezra": 0.977143
+      },
+      "test_accuracy_int8_by_source": {
+        "coe": 0.992119,
+        "mrl": 0.955822,
+        "ezra": 0.971429
+      },
+      "test_accuracy_drop_points_by_source": {
+        "coe": 0.091,
+        "mrl": 1.61,
+        "ezra": 0.571
+      },
+      "fp32_ms_per_frame_median": 4.8836,
+      "int8_ms_per_frame_median": 2.9829,
+      "int8_config": "qdq_per_channel_percentile",
+      "int8_meets_threshold_on_val": true,
+      "attempts": [
+        {
+          "config": "qdq_per_channel_minmax",
+          "excluded_nodes": [],
+          "val_weighted_accuracy": 0.965266,
+          "val_weighted_accuracy_drop": 0.021243,
+          "val_accuracy_drop_by_source": {
+            "coe": 0.006668,
+            "mrl": 0.032707,
+            "ezra": 0.020952
+          },
+          "passed": false,
+          "path": "eye_state_v2_efficientnet_b0_int8_qdq_per_channel_minmax.onnx"
+        },
+        {
+          "config": "qdq_per_channel_percentile",
+          "excluded_nodes": [],
+          "val_weighted_accuracy": 0.979414,
+          "val_weighted_accuracy_drop": 0.007095,
+          "val_accuracy_drop_by_source": {
+            "coe": 0.000303,
+            "mrl": 0.013838,
+            "ezra": 0.003809
+          },
+          "passed": true,
+          "path": "eye_state_v2_efficientnet_b0_int8_qdq_per_channel_percentile.onnx"
+        }
+      ]
+    }
+  ]
+}
