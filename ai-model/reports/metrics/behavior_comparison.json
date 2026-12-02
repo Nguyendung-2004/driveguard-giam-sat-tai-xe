@@ -1,0 +1,62 @@
+{
+  "model": "behavior",
+  "selection": "Chọn kiến trúc có accuracy cao nhất trên tập val; độ đo test chỉ để báo cáo",
+  "selected_architecture": "resnet18",
+  "latency_setup": "onnxruntime CPUExecutionProvider, batch 1, 4 luồng intra-op, trung vị 100 lần chạy sau 15 lần khởi động; máy dùng chung với tác vụ khác nên có dao động",
+  "rows": [
+    {
+      "architecture": "mobilenet_v3_large",
+      "label": "MobileNetV3-Large",
+      "parameters": 4214842,
+      "best_epoch": 3,
+      "epochs_run": 7,
+      "training_seconds": 2050.2,
+      "val_accuracy": 0.9014,
+      "val_f1_macro": 0.9007,
+      "test_accuracy": 0.8398,
+      "test_precision_macro": 0.8629,
+      "test_recall_macro": 0.8466,
+      "test_f1_macro": 0.8411,
+      "cpu_ms_per_image": 5.249,
+      "onnx_fp32_size_mb": 16.069,
+      "onnx_vs_pytorch_max_abs_diff": 5.245208740234375e-06,
+      "selected": false
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "label": "EfficientNet-B0",
+      "parameters": 4020358,
+      "best_epoch": 14,
+      "epochs_run": 14,
+      "training_seconds": 5113.1,
+      "val_accuracy": 0.9321,
+      "val_f1_macro": 0.9288,
+      "test_accuracy": 0.9302,
+      "test_precision_macro": 0.9271,
+      "test_recall_macro": 0.9304,
+      "test_f1_macro": 0.9238,
+      "cpu_ms_per_image": 6.978,
+      "onnx_fp32_size_mb": 15.327,
+      "onnx_vs_pytorch_max_abs_diff": 2.1457672119140625e-06,
+      "selected": false
+    },
+    {
+      "architecture": "resnet18",
+      "label": "ResNet18",
+      "parameters": 11181642,
+      "best_epoch": 7,
+      "epochs_run": 11,
+      "training_seconds": 693.2,
+      "val_accuracy": 0.9423,
+      "val_f1_macro": 0.9414,
+      "test_accuracy": 0.8906,
+      "test_precision_macro": 0.8924,
+      "test_recall_macro": 0.8861,
+      "test_f1_macro": 0.8787,
+      "cpu_ms_per_image": 8.411,
+      "onnx_fp32_size_mb": 42.646,
+      "onnx_vs_pytorch_max_abs_diff": 2.384185791015625e-06,
+      "selected": true
+    }
+  ]
+}

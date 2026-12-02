@@ -1,0 +1,178 @@
+{
+  "name": "eye_state",
+  "architecture": "mobilenet_v3_small",
+  "input_crop": "eye",
+  "input_size": [
+    64,
+    64
+  ],
+  "color": "gray",
+  "dataset": "MichalMlodawski/closed-open-eyes (HuggingFace)",
+  "evaluation": "ONNX FP32 (onnxruntime CPU) trên tập test; tiền xử lý bằng dgcore.preprocess.prepare_array trên vùng cắt bởi dgcore.face_geometry.crop_regions; xác suất trung bình 2 mắt cho mỗi ảnh như edge client",
+  "classes": [
+    "closed",
+    "open"
+  ],
+  "accuracy": 0.995453,
+  "precision_macro": 0.995456,
+  "recall_macro": 0.995452,
+  "f1_macro": 0.995453,
+  "specificity_macro": 0.995452,
+  "roc_auc": 0.999877,
+  "per_class": {
+    "closed": {
+      "precision": 0.994559,
+      "recall": 0.996366,
+      "f1": 0.995461,
+      "specificity": 0.994539,
+      "support": 1651
+    },
+    "open": {
+      "precision": 0.996353,
+      "recall": 0.994539,
+      "f1": 0.995445,
+      "specificity": 0.996366,
+      "support": 1648
+    }
+  },
+  "confusion_matrix": [
+    [
+      1645,
+      6
+    ],
+    [
+      9,
+      1639
+    ]
+  ],
+  "confusion_matrix_labels": {
+    "rows": "thực tế",
+    "columns": "dự đoán",
+    "order": [
+      "closed",
+      "open"
+    ]
+  },
+  "per_crop_test_metrics": {
+    "accuracy": 0.993331,
+    "precision_macro": 0.993331,
+    "recall_macro": 0.993331,
+    "f1_macro": 0.993331,
+    "specificity_macro": 0.993331,
+    "per_class": {
+      "closed": {
+        "precision": 0.993337,
+        "recall": 0.993337,
+        "f1": 0.993337,
+        "specificity": 0.993325,
+        "support": 3302
+      },
+      "open": {
+        "precision": 0.993325,
+        "recall": 0.993325,
+        "f1": 0.993325,
+        "specificity": 0.993337,
+        "support": 3296
+      }
+    },
+    "confusion_matrix": [
+      [
+        3280,
+        22
+      ],
+      [
+        22,
+        3274
+      ]
+    ],
+    "confusion_matrix_labels": {
+      "rows": "thực tế",
+      "columns": "dự đoán",
+      "order": [
+        "closed",
+        "open"
+      ]
+    },
+    "samples": 6598
+  },
+  "int8_test_metrics": {
+    "accuracy": 0.987269,
+    "precision_macro": 0.987416,
+    "recall_macro": 0.987261,
+    "f1_macro": 0.987267
+  },
+  "val_metrics": {
+    "accuracy": 0.998484,
+    "precision_macro": 0.998485,
+    "recall_macro": 0.998483,
+    "f1_macro": 0.998484
+  },
+  "samples": {
+    "train_images": 15394,
+    "train_crops": 30788,
+    "val_images": 3299,
+    "test_images": 3299,
+    "crops_per_image": 2,
+    "split_counts_by_class": {
+      "train": {
+        "closed": 7699,
+        "open": 7695
+      },
+      "val": {
+        "open": 1653,
+        "closed": 1646
+      },
+      "test": {
+        "closed": 1651,
+        "open": 1648
+      }
+    },
+    "images_downloaded": 22000,
+    "no_face_dropped": 8,
+    "no_face_by_label": {
+      "closed": 4,
+      "open": 4
+    }
+  },
+  "split_method": "Chia theo nhóm gần trùng: dataset không có định danh người (ảnh sinh bằng AI) nên không chia theo người được. Mỗi ảnh tính perceptual hash DCT 64 bit trên ảnh gốc; các cặp có khoảng cách Hamming <= 10 được gộp bằng union-find thành một nhóm và cả nhóm nằm trọn trong một tập. Nhóm được gán tham lam (lớn trước, vào tập thiếu nhiều nhất) để đạt tỷ lệ 70/15/15 trong từng lớp, seed cố định. Ảnh không phát hiện được khuôn mặt bằng FaceLandmarker(static_image_mode=True) bị loại trước khi chia. Kiểm tra sau chia: không ảnh val/test nào có ảnh train cách <= ngưỡng. Hạn chế: không loại được trường hợp cùng một 'người ảo' xuất hiện trong ảnh khác bố cục (hash khác xa). Đã thử nhóm theo shard parquet (100 Image_id liên tiếp) kết hợp gộp gần trùng, nhưng ảnh trùng lặp nằm rải rác ở nhiều shard khiến union-find nối gần hết dữ liệu thành một nhóm (19.792 ảnh) nên không chia được; vì vậy chỉ dùng nhóm gần trùng.",
+  "grouping": {
+    "source_groups_used": false,
+    "phash_hamming_threshold": 10,
+    "leakage_audit": {
+      "val": {
+        "images_with_train_hamming_le_10": 0,
+        "images_with_train_hamming_le_12": 374,
+        "min_hamming_to_train_median": 14.0
+      },
+      "test": {
+        "images_with_train_hamming_le_10": 0,
+        "images_with_train_hamming_le_12": 375,
+        "min_hamming_to_train_median": 14.0
+      }
+    },
+    "near_duplicate_pairs": 1536,
+    "near_duplicate_cross_label_pairs": 112,
+    "groups": 20475,
+    "largest_group": 5,
+    "groups_larger_than_one": 1463
+  },
+  "seed": 20260914,
+  "training": {
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "label_smoothing": 0.05,
+    "batch_size": 256,
+    "max_epochs": 40,
+    "early_stopping_patience": 7,
+    "early_stopping_monitor": "F1 macro trên val (hòa thì val loss thấp hơn)",
+    "best_epoch": 10,
+    "epochs_run": 17,
+    "amp": "float16",
+    "augmentation_train_only": "lật ngang, xoay ±15°, tỉ lệ ±15%, dịch ±8%, làm mờ, giảm độ phân giải, độ sáng/tương phản/gamma, nhiễu Gauss",
+    "pretrained": "ImageNet (torchvision), conv đầu cộng trọng số 3 kênh thành 1 kênh xám"
+  },
+  "crop_selection": "Chỉ huấn luyện với vùng cắt eye.",
+  "model_selection": "Chọn kiến trúc có F1 macro trên val cao nhất; các kiến trúc trong phạm vi 0.003 so với mức cao nhất được xem là tương đương, trong nhóm đó ưu tiên mô hình có INT8 giảm độ chính xác val <= 2 điểm % (triển khai được bản INT8), rồi đến thời gian suy luận CPU của bản triển khai (INT8 nếu đạt, ngược lại FP32) nhanh nhất. Chỉ dùng số đo val, không dùng test. Kết quả: mobilenet_v3_small (val F1 0.9985).",
+  "trained_at": "2026-09-14T17:52:18"
+}

@@ -1,0 +1,57 @@
+{
+  "description": "Kiểm tra tận mắt nhãn giả OWLv2 sau khi lọc theo ngưỡng của prepare_dataset.py. Ảnh ghép lưu ở ai-model/data/processed/dms_objects/audit/audit_<nguồn>.jpg, mẫu ngẫu nhiên seed 20260914. Số box sai là đếm bằng mắt người (tác nhân), gồm cả box không chắc chắn nên là cận trên.",
+  "kien": {
+    "rule": "Box phone OWLv2 ≥ 0,25, tâm nằm trong vùng using-phone do người gán (nới 1,2 lần), diện tích ≤ vùng",
+    "images_with_pseudo": 464,
+    "images_region_without_pseudo_dropped": 103,
+    "sample_images": 36,
+    "sample_boxes": 37,
+    "wrong_or_uncertain_boxes": 5,
+    "estimated_error_rate": 0.135,
+    "notes": "Sai/không chắc: ảnh 3 (box trùng một phần), 11 (camera IR từ trên, không rõ vật), 18 và 22 (không nhìn rõ điện thoại), 25 (box nhỏ trên kính chắn gió). Các box còn lại đúng vị trí điện thoại kể cả ảnh bị xoay 180 độ."
+  },
+  "anyway": {
+    "rule": "calling/texting → phone, drinking → drink: box OWLv2 ≥ 0,25, tâm trong vùng hành vi của bộ sinh dữ liệu (nới 1,2 lần), diện tích ≤ vùng; yawning bỏ nếu có vật thể ≥ 0,3",
+    "images_with_pseudo": 1125,
+    "dropped": {"yawning_uncertain": 44, "texting_without_pseudo": 5, "drinking_without_pseudo": 6, "calling_without_pseudo": 1},
+    "sample_images": 36,
+    "sample_boxes": 37,
+    "sample_boxes_per_class": {"phone": 20, "drink": 17},
+    "wrong_or_uncertain_boxes": 1,
+    "estimated_error_rate": 0.027,
+    "notes": "Ảnh 12 có 2 box phone nhưng chỉ thấy một điện thoại (tính 1 box trùng). Các box còn lại ôm đúng điện thoại (tay, tai) và chai/cốc đang uống, kể cả ảnh tối và ảnh xám."
+  },
+  "vibrant": {
+    "rule": "Chỉ lớp phone, box OWLv2 ≥ 0,4 ở bất kỳ vị trí nào (không có vùng người gán); ảnh không có box ≥ 0,4 bị loại khỏi huấn luyện nhưng giữ để đo recall mức ảnh",
+    "images_with_pseudo": 2741,
+    "images_without_pseudo_dropped": 259,
+    "sample_images": 36,
+    "sample_boxes": 40,
+    "wrong_or_uncertain_boxes": 5,
+    "estimated_error_rate": 0.125,
+    "notes": "Sai/không chắc: ảnh 6, 28, 32 (box nhỏ ở góc dưới trái vùng ghế phụ, không rõ vật), 9 (box ở cằm/tay, không phải điện thoại), 31 (box trên tay sát mặt, không chắc). Ảnh 21 (điện thoại trên bàn, ảnh stock) và 25 (ảnh ngoài xe) có box đúng nhưng không phải cảnh cabin — nguồn con drbehav lẫn ảnh web."
+  },
+  "smoking_web": {
+    "rule": "Chỉ lớp cigarette, box OWLv2 ≥ 0,45 trên 3.000 ảnh lớp smoking lấy ngẫu nhiên từ qode_smoker, smoker_img_new, smoking_img_final; ảnh không có box ≥ 0,45 bị loại khỏi huấn luyện",
+    "images_with_pseudo": 1867,
+    "images_without_pseudo_dropped": 1133,
+    "sample_images": 36,
+    "sample_boxes": 37,
+    "wrong_or_uncertain_boxes": 3,
+    "estimated_error_rate": 0.081,
+    "notes": "Sai/không chắc: ảnh 9 (box gần đầu gối, không thấy thuốc), 20 (box ở miệng, không nhìn rõ điếu thuốc), 21 (box trên vùng tối trong khung phim). Các box còn lại ôm đúng điếu thuốc/xì gà kể cả tranh vẽ, ảnh đen trắng, thuốc trong gạt tàn."
+  },
+  "bigamma": {
+    "rule": "Giữ box OWLv2 ≥ 0,4 (3 lớp); bỏ cả khung nếu có box trong dải mơ hồ 0,2–0,4; chỉ train/val, chia theo video",
+    "frames_total": 1332,
+    "frames_with_pseudo": 340,
+    "frames_dropped_ambiguous": 809,
+    "frames_kept_as_negative": 183,
+    "sample_images": 36,
+    "sample_boxes": 42,
+    "sample_boxes_per_class": {"phone": 30, "drink": 12},
+    "wrong_or_uncertain_boxes": 7,
+    "estimated_error_rate": 0.167,
+    "notes": "Đúng: chai/lon/cốc ở khay giữa hoặc trên tay, điện thoại trên tay hành khách, điện thoại trên đùi tài xế đang cúi nhìn. Sai/không chắc: ảnh 3, 26, 30 (box ở mép dưới khi người đang ra dấu/che mặt, không thấy điện thoại), 5, 6 (box nhỏ mép dưới khi tài xế nhìn thẳng), 21 (box nhỏ góc dưới trái), 16 (vật trong khay để cốc bị gán phone). 61% khung bị loại do dải mơ hồ — OWLv2 tạo nhiều phát hiện độ tin cậy trung bình trên khung xám tổng hợp này."
+  }
+}

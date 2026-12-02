@@ -1,0 +1,403 @@
+{
+  "name": "eye_state",
+  "models": {
+    "v1_fp32": "eye_state_v1_fp32.onnx",
+    "v1_int8": "eye_state_v1_int8.onnx",
+    "v2_fp32": "eye_state_fp32.onnx",
+    "v2_int8": "eye_state_int8.onnx"
+  },
+  "v2_version": "2.0.0",
+  "mpiigaze": {
+    "dataset": "MPIIGaze (Zhang et al., CVPR 2015), Data/Original: ảnh webcam laptop thật 1280×720 của 15 người trong sinh hoạt hằng ngày, mắt mở nhìn điểm trên màn hình. Ảnh gốc đã bị che đen toàn bộ trừ dải vùng mắt (ẩn danh).",
+    "license": "CC BY-NC-SA 4.0 — chỉ dùng đánh giá, không huấn luyện, không dùng chọn mô hình",
+    "crop": "Vì ảnh chỉ còn dải mắt nên FaceMesh chỉ phát hiện ~29% ảnh (thử 140 ảnh). Dùng 6 điểm mí mắt có sẵn của dataset (cột 1–24, thứ tự khóe–mí trên–mí trên–khóe–mí dưới–mí dưới, trùng thứ tự RIGHT_EYE/LEFT_EYE của dgcore) đưa vào đúng dgcore.face_geometry.eye_box(scale 1,8) + crop_square, rồi prepare_batch. EAR tính bằng dgcore.face_geometry.eye_aspect_ratio trên cùng 6 điểm.",
+    "gaze_angle": "Góc nhìn xuống = atan2(g_y, sqrt(g_x² + g_z²)) với g = điểm nhìn 3D (cột 27–29) − trung điểm 2 tâm mắt 3D (cột 36–41), hệ tọa độ camera (y hướng xuống). 0° = nhìn ngang tầm camera, dương = nhìn xuống (màn hình laptop nằm dưới camera).",
+    "label_assumption": "Mọi ảnh coi là mắt MỞ (người tham gia được yêu cầu nhìn điểm mục tiêu); có thể lẫn một ít khung chớp mắt nên tỷ lệ báo nhắm là cận trên của lỗi.",
+    "sampling": "Tối đa 700 ảnh mỗi khoảng góc nhìn, chọn ngẫu nhiên seed 20260914 từ 213658 ảnh",
+    "decision_rule": "báo nhắm khi trung bình p_closed 2 mắt > 0,5",
+    "images_evaluated": 4900,
+    "eye_width_px_median": 50.04,
+    "crop_black_fraction_mean": 0.0281,
+    "gaze_down_range_deg": [
+      -9.83,
+      42.53
+    ],
+    "overall": {
+      "images": 4900,
+      "v1_fp32_closed_rate": 0.213673,
+      "v1_int8_closed_rate": 0.548163,
+      "v2_fp32_closed_rate": 0.065306,
+      "v2_int8_closed_rate": 0.064694,
+      "ear_below_0_21_rate": 0.009592
+    },
+    "gaze_down_ge_15deg": {
+      "images": 2100,
+      "v1_fp32_closed_rate": 0.35381,
+      "v1_int8_closed_rate": 0.71,
+      "v2_fp32_closed_rate": 0.10619,
+      "v2_int8_closed_rate": 0.105714,
+      "ear_below_0_21_rate": 0.015714
+    },
+    "ear_ge_0_21_only": {
+      "images": 4853,
+      "v1_fp32_closed_rate": 0.208943,
+      "v1_int8_closed_rate": 0.545024,
+      "v2_fp32_closed_rate": 0.062642,
+      "v2_int8_closed_rate": 0.062023
+    },
+    "by_gaze_down_angle": {
+      "< 0°": {
+        "images": 700,
+        "v1_fp32_closed_rate": 0.061429,
+        "v1_fp32_mean_p_closed": 0.110717,
+        "v1_int8_closed_rate": 0.318571,
+        "v1_int8_mean_p_closed": 0.392524,
+        "v2_fp32_closed_rate": 0.015714,
+        "v2_fp32_mean_p_closed": 0.073674,
+        "v2_int8_closed_rate": 0.014286,
+        "v2_int8_mean_p_closed": 0.074516,
+        "ear_below_0_21_rate": 0.001429,
+        "ear_mean": 0.310679
+      },
+      "0–5°": {
+        "images": 700,
+        "v1_fp32_closed_rate": 0.054286,
+        "v1_fp32_mean_p_closed": 0.113251,
+        "v1_int8_closed_rate": 0.362857,
+        "v1_int8_mean_p_closed": 0.410513,
+        "v2_fp32_closed_rate": 0.018571,
+        "v2_fp32_mean_p_closed": 0.07573,
+        "v2_int8_closed_rate": 0.018571,
+        "v2_int8_mean_p_closed": 0.077109,
+        "ear_below_0_21_rate": 0.0,
+        "ear_mean": 0.308235
+      },
+      "5–10°": {
+        "images": 700,
+        "v1_fp32_closed_rate": 0.115714,
+        "v1_fp32_mean_p_closed": 0.162854,
+        "v1_int8_closed_rate": 0.454286,
+        "v1_int8_mean_p_closed": 0.47546,
+        "v2_fp32_closed_rate": 0.035714,
+        "v2_fp32_mean_p_closed": 0.108535,
+        "v2_int8_closed_rate": 0.035714,
+        "v2_int8_mean_p_closed": 0.111409,
+        "ear_below_0_21_rate": 0.007143,
+        "ear_mean": 0.300943
+      },
+      "10–15°": {
+        "images": 700,
+        "v1_fp32_closed_rate": 0.202857,
+        "v1_fp32_mean_p_closed": 0.244034,
+        "v1_int8_closed_rate": 0.571429,
+        "v1_int8_mean_p_closed": 0.549872,
+        "v2_fp32_closed_rate": 0.068571,
+        "v2_fp32_mean_p_closed": 0.159266,
+        "v2_int8_closed_rate": 0.067143,
+        "v2_int8_mean_p_closed": 0.163316,
+        "ear_below_0_21_rate": 0.011429,
+        "ear_mean": 0.295911
+      },
+      "15–20°": {
+        "images": 700,
+        "v1_fp32_closed_rate": 0.278571,
+        "v1_fp32_mean_p_closed": 0.315565,
+        "v1_int8_closed_rate": 0.674286,
+        "v1_int8_mean_p_closed": 0.614178,
+        "v2_fp32_closed_rate": 0.084286,
+        "v2_fp32_mean_p_closed": 0.201475,
+        "v2_int8_closed_rate": 0.081429,
+        "v2_int8_mean_p_closed": 0.206092,
+        "ear_below_0_21_rate": 0.01,
+        "ear_mean": 0.289873
+      },
+      "20–25°": {
+        "images": 700,
+        "v1_fp32_closed_rate": 0.364286,
+        "v1_fp32_mean_p_closed": 0.403596,
+        "v1_int8_closed_rate": 0.717143,
+        "v1_int8_mean_p_closed": 0.657388,
+        "v2_fp32_closed_rate": 0.115714,
+        "v2_fp32_mean_p_closed": 0.246683,
+        "v2_int8_closed_rate": 0.12,
+        "v2_int8_mean_p_closed": 0.251333,
+        "ear_below_0_21_rate": 0.011429,
+        "ear_mean": 0.284393
+      },
+      "≥ 25°": {
+        "images": 700,
+        "v1_fp32_closed_rate": 0.418571,
+        "v1_fp32_mean_p_closed": 0.457371,
+        "v1_int8_closed_rate": 0.738571,
+        "v1_int8_mean_p_closed": 0.670349,
+        "v2_fp32_closed_rate": 0.118571,
+        "v2_fp32_mean_p_closed": 0.251836,
+        "v2_int8_closed_rate": 0.115714,
+        "v2_int8_mean_p_closed": 0.255665,
+        "ear_below_0_21_rate": 0.025714,
+        "ear_mean": 0.273663
+      }
+    },
+    "by_ear": {
+      "< 0,15": {
+        "images": 5,
+        "v1_fp32_closed_rate": 1.0,
+        "v1_fp32_mean_p_closed": 0.810967,
+        "v1_int8_closed_rate": 1.0,
+        "v1_int8_mean_p_closed": 0.909684,
+        "v2_fp32_closed_rate": 0.4,
+        "v2_fp32_mean_p_closed": 0.444287,
+        "v2_int8_closed_rate": 0.4,
+        "v2_int8_mean_p_closed": 0.449437,
+        "ear_below_0_21_rate": 1.0,
+        "ear_mean": 0.135283
+      },
+      "0,15–0,21": {
+        "images": 42,
+        "v1_fp32_closed_rate": 0.666667,
+        "v1_fp32_mean_p_closed": 0.629685,
+        "v1_int8_closed_rate": 0.857143,
+        "v1_int8_mean_p_closed": 0.737371,
+        "v2_fp32_closed_rate": 0.333333,
+        "v2_fp32_mean_p_closed": 0.406123,
+        "v2_int8_closed_rate": 0.333333,
+        "v2_int8_mean_p_closed": 0.41091,
+        "ear_below_0_21_rate": 1.0,
+        "ear_mean": 0.189272
+      },
+      "0,21–0,25": {
+        "images": 478,
+        "v1_fp32_closed_rate": 0.600418,
+        "v1_fp32_mean_p_closed": 0.579064,
+        "v1_int8_closed_rate": 0.843096,
+        "v1_int8_mean_p_closed": 0.736199,
+        "v2_fp32_closed_rate": 0.177824,
+        "v2_fp32_mean_p_closed": 0.305401,
+        "v2_int8_closed_rate": 0.179916,
+        "v2_int8_mean_p_closed": 0.308723,
+        "ear_below_0_21_rate": 0.0,
+        "ear_mean": 0.236024
+      },
+      "0,25–0,30": {
+        "images": 2208,
+        "v1_fp32_closed_rate": 0.257246,
+        "v1_fp32_mean_p_closed": 0.30055,
+        "v1_int8_closed_rate": 0.615036,
+        "v1_int8_mean_p_closed": 0.584649,
+        "v2_fp32_closed_rate": 0.075634,
+        "v2_fp32_mean_p_closed": 0.179025,
+        "v2_int8_closed_rate": 0.074275,
+        "v2_int8_mean_p_closed": 0.183232,
+        "ear_below_0_21_rate": 0.0,
+        "ear_mean": 0.277952
+      },
+      "≥ 0,30": {
+        "images": 2167,
+        "v1_fp32_closed_rate": 0.073373,
+        "v1_fp32_mean_p_closed": 0.135792,
+        "v1_int8_closed_rate": 0.407937,
+        "v1_int8_mean_p_closed": 0.443412,
+        "v2_fp32_closed_rate": 0.023996,
+        "v2_fp32_mean_p_closed": 0.102212,
+        "v2_int8_closed_rate": 0.023535,
+        "v2_int8_mean_p_closed": 0.104272,
+        "ear_below_0_21_rate": 0.0,
+        "ear_mean": 0.327377
+      }
+    },
+    "by_participant": {
+      "p00": {
+        "images": 635,
+        "v1_fp32_closed_rate": 0.062992,
+        "v1_int8_closed_rate": 0.351181,
+        "v2_fp32_closed_rate": 0.014173,
+        "v2_int8_closed_rate": 0.014173
+      },
+      "p01": {
+        "images": 459,
+        "v1_fp32_closed_rate": 0.640523,
+        "v1_int8_closed_rate": 0.884532,
+        "v2_fp32_closed_rate": 0.148148,
+        "v2_int8_closed_rate": 0.152505
+      },
+      "p02": {
+        "images": 636,
+        "v1_fp32_closed_rate": 0.157233,
+        "v1_int8_closed_rate": 0.441824,
+        "v2_fp32_closed_rate": 0.018868,
+        "v2_int8_closed_rate": 0.018868
+      },
+      "p03": {
+        "images": 995,
+        "v1_fp32_closed_rate": 0.282412,
+        "v1_int8_closed_rate": 0.576884,
+        "v2_fp32_closed_rate": 0.066332,
+        "v2_int8_closed_rate": 0.066332
+      },
+      "p04": {
+        "images": 381,
+        "v1_fp32_closed_rate": 0.149606,
+        "v1_int8_closed_rate": 0.572178,
+        "v2_fp32_closed_rate": 0.052493,
+        "v2_int8_closed_rate": 0.044619
+      },
+      "p05": {
+        "images": 333,
+        "v1_fp32_closed_rate": 0.108108,
+        "v1_int8_closed_rate": 0.477477,
+        "v2_fp32_closed_rate": 0.027027,
+        "v2_int8_closed_rate": 0.03003
+      },
+      "p06": {
+        "images": 420,
+        "v1_fp32_closed_rate": 0.052381,
+        "v1_int8_closed_rate": 0.511905,
+        "v2_fp32_closed_rate": 0.019048,
+        "v2_int8_closed_rate": 0.016667
+      },
+      "p07": {
+        "images": 344,
+        "v1_fp32_closed_rate": 0.055233,
+        "v1_int8_closed_rate": 0.502907,
+        "v2_fp32_closed_rate": 0.014535,
+        "v2_int8_closed_rate": 0.014535
+      },
+      "p08": {
+        "images": 240,
+        "v1_fp32_closed_rate": 0.3375,
+        "v1_int8_closed_rate": 0.670833,
+        "v2_fp32_closed_rate": 0.220833,
+        "v2_int8_closed_rate": 0.225
+      },
+      "p09": {
+        "images": 206,
+        "v1_fp32_closed_rate": 0.509709,
+        "v1_int8_closed_rate": 0.786408,
+        "v2_fp32_closed_rate": 0.315534,
+        "v2_int8_closed_rate": 0.305825
+      },
+      "p10": {
+        "images": 58,
+        "v1_fp32_closed_rate": 0.0,
+        "v1_int8_closed_rate": 0.482759,
+        "v2_fp32_closed_rate": 0.0,
+        "v2_int8_closed_rate": 0.0
+      },
+      "p11": {
+        "images": 75,
+        "v1_fp32_closed_rate": 0.133333,
+        "v1_int8_closed_rate": 0.693333,
+        "v2_fp32_closed_rate": 0.026667,
+        "v2_int8_closed_rate": 0.013333
+      },
+      "p12": {
+        "images": 43,
+        "v1_fp32_closed_rate": 0.046512,
+        "v1_int8_closed_rate": 0.302326,
+        "v2_fp32_closed_rate": 0.023256,
+        "v2_int8_closed_rate": 0.023256
+      },
+      "p13": {
+        "images": 40,
+        "v1_fp32_closed_rate": 0.0,
+        "v1_int8_closed_rate": 0.325,
+        "v2_fp32_closed_rate": 0.025,
+        "v2_int8_closed_rate": 0.025
+      },
+      "p14": {
+        "images": 35,
+        "v1_fp32_closed_rate": 0.0,
+        "v1_int8_closed_rate": 0.228571,
+        "v2_fp32_closed_rate": 0.028571,
+        "v2_int8_closed_rate": 0.028571
+      }
+    },
+    "corr_gaze_down_vs_ear": -0.3131
+  },
+  "closed_open_eyes_open_test": {
+    "dataset": "closed-open-eyes test, chỉ ảnh mắt mở (ảnh AI)",
+    "grouping": "Theo góc pitch đầu từ dgcore.face_geometry.head_pose (dataset không có nhãn hướng nhìn)",
+    "open_images": 1648,
+    "by_facemesh_head_pitch": {
+      "< −20°": {
+        "images": 2,
+        "v1_fp32_closed_rate": 0.0,
+        "v1_fp32_mean_p_closed": 0.027025,
+        "v1_int8_closed_rate": 0.0,
+        "v1_int8_mean_p_closed": 0.075686,
+        "v2_fp32_closed_rate": 0.0,
+        "v2_fp32_mean_p_closed": 0.024772,
+        "v2_int8_closed_rate": 0.0,
+        "v2_int8_mean_p_closed": 0.025315,
+        "ear_below_0_21_rate": 0.0,
+        "ear_mean": 0.324821
+      },
+      "−20…−10°": {
+        "images": 34,
+        "v1_fp32_closed_rate": 0.058824,
+        "v1_fp32_mean_p_closed": 0.091611,
+        "v1_int8_closed_rate": 0.088235,
+        "v1_int8_mean_p_closed": 0.12416,
+        "v2_fp32_closed_rate": 0.088235,
+        "v2_fp32_mean_p_closed": 0.096604,
+        "v2_int8_closed_rate": 0.088235,
+        "v2_int8_mean_p_closed": 0.096811,
+        "ear_below_0_21_rate": 0.0,
+        "ear_mean": 0.364764
+      },
+      "−10…0°": {
+        "images": 409,
+        "v1_fp32_closed_rate": 0.002445,
+        "v1_fp32_mean_p_closed": 0.032841,
+        "v1_int8_closed_rate": 0.026895,
+        "v1_int8_mean_p_closed": 0.094191,
+        "v2_fp32_closed_rate": 0.002445,
+        "v2_fp32_mean_p_closed": 0.029852,
+        "v2_int8_closed_rate": 0.002445,
+        "v2_int8_mean_p_closed": 0.030145,
+        "ear_below_0_21_rate": 0.00489,
+        "ear_mean": 0.361772
+      },
+      "0…10°": {
+        "images": 989,
+        "v1_fp32_closed_rate": 0.005056,
+        "v1_fp32_mean_p_closed": 0.030869,
+        "v1_int8_closed_rate": 0.017189,
+        "v1_int8_mean_p_closed": 0.081734,
+        "v2_fp32_closed_rate": 0.003033,
+        "v2_fp32_mean_p_closed": 0.026195,
+        "v2_int8_closed_rate": 0.003033,
+        "v2_int8_mean_p_closed": 0.026457,
+        "ear_below_0_21_rate": 0.004044,
+        "ear_mean": 0.354007
+      },
+      "10…20°": {
+        "images": 208,
+        "v1_fp32_closed_rate": 0.004808,
+        "v1_fp32_mean_p_closed": 0.028674,
+        "v1_int8_closed_rate": 0.019231,
+        "v1_int8_mean_p_closed": 0.088919,
+        "v2_fp32_closed_rate": 0.0,
+        "v2_fp32_mean_p_closed": 0.023035,
+        "v2_int8_closed_rate": 0.0,
+        "v2_int8_mean_p_closed": 0.023192,
+        "ear_below_0_21_rate": 0.0,
+        "ear_mean": 0.333606
+      },
+      "≥ 20°": {
+        "images": 6,
+        "v1_fp32_closed_rate": 0.0,
+        "v1_fp32_mean_p_closed": 0.028361,
+        "v1_int8_closed_rate": 0.0,
+        "v1_int8_mean_p_closed": 0.182976,
+        "v2_fp32_closed_rate": 0.0,
+        "v2_fp32_mean_p_closed": 0.083745,
+        "v2_int8_closed_rate": 0.0,
+        "v2_int8_mean_p_closed": 0.087098,
+        "ear_below_0_21_rate": 0.0,
+        "ear_mean": 0.298104
+      }
+    }
+  },
+  "mrl_note": "MRL Eye Dataset không có thuộc tính hướng nhìn (tên file chỉ gồm người, giới tính, kính, trạng thái mắt, phản xạ, ánh sáng, cảm biến) nên không tách được ca nhìn xuống trên MRL."
+}

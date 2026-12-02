@@ -1,0 +1,142 @@
+{
+  "model": "dms_objects",
+  "spec_version": "2.0.0",
+  "dataset": "data\\processed\\dms_objects\\dataset",
+  "method": "onnxruntime quantize_static QDQ per-channel, chỉ lượng tử Conv như bản INT8, hiệu chỉnh MinMax trên 200 ảnh val; mAP đo bằng Ultralytics val trên toàn bộ tập test (ONNX CPU, conf 0,001, IoU 0,6)",
+  "latency_setup": "CPUExecutionProvider, batch 1, 1 luồng, trung vị 60 lần chạy, ảnh 640x640",
+  "variants": {
+    "fp32": {
+      "file": "dms_objects_fp32.onnx",
+      "size_mb": 10.095,
+      "test_map50": 0.8779,
+      "test_map50_95": 0.5576,
+      "test_precision": 0.8661,
+      "test_recall": 0.811,
+      "per_class": {
+        "phone": {
+          "precision": 0.8782,
+          "recall": 0.8652,
+          "map50": 0.913,
+          "map50_95": 0.6108
+        },
+        "cigarette": {
+          "precision": 0.8178,
+          "recall": 0.7329,
+          "map50": 0.8043,
+          "map50_95": 0.4333
+        },
+        "drink": {
+          "precision": 0.9024,
+          "recall": 0.8348,
+          "map50": 0.9164,
+          "map50_95": 0.6286
+        }
+      },
+      "model_ms_1_thread": 62.46,
+      "pipeline_ms_1_thread": 70.14
+    },
+    "int8": {
+      "file": "dms_objects_int8.onnx",
+      "size_mb": 2.998,
+      "test_map50": 0.8757,
+      "test_map50_95": 0.5581,
+      "test_precision": 0.861,
+      "test_recall": 0.8109,
+      "per_class": {
+        "phone": {
+          "precision": 0.8691,
+          "recall": 0.8712,
+          "map50": 0.9096,
+          "map50_95": 0.6071
+        },
+        "cigarette": {
+          "precision": 0.808,
+          "recall": 0.7391,
+          "map50": 0.8047,
+          "map50_95": 0.4365
+        },
+        "drink": {
+          "precision": 0.9059,
+          "recall": 0.8223,
+          "map50": 0.9128,
+          "map50_95": 0.6307
+        }
+      },
+      "model_ms_1_thread": 44.13,
+      "pipeline_ms_1_thread": 52.01
+    },
+    "int4_w4a8_minmax": {
+      "file": "dms_objects_int4_w4a8_minmax.onnx",
+      "size_mb": 1.774,
+      "test_map50": 0.4076,
+      "test_map50_95": 0.1692,
+      "test_precision": 0.3634,
+      "test_recall": 0.552,
+      "per_class": {
+        "phone": {
+          "precision": 0.4013,
+          "recall": 0.723,
+          "map50": 0.5289,
+          "map50_95": 0.2264
+        },
+        "cigarette": {
+          "precision": 0.2045,
+          "recall": 0.3575,
+          "map50": 0.1829,
+          "map50_95": 0.0604
+        },
+        "drink": {
+          "precision": 0.4843,
+          "recall": 0.5756,
+          "map50": 0.5111,
+          "map50_95": 0.2208
+        }
+      },
+      "model_ms_1_thread": 92.34,
+      "pipeline_ms_1_thread": 100.28,
+      "config": {
+        "name": "w4a8_minmax",
+        "weight": "QInt4",
+        "activation": "QUInt8"
+      }
+    },
+    "int4_w4a4_minmax": {
+      "file": "dms_objects_int4_w4a4_minmax.onnx",
+      "size_mb": 1.774,
+      "test_map50": 0.0001,
+      "test_map50_95": 0.0,
+      "test_precision": 0.0001,
+      "test_recall": 0.006,
+      "per_class": {
+        "phone": {
+          "precision": 0.0004,
+          "recall": 0.0181,
+          "map50": 0.0002,
+          "map50_95": 0.0
+        },
+        "cigarette": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "map50": 0.0,
+          "map50_95": 0.0
+        },
+        "drink": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "map50": 0.0,
+          "map50_95": 0.0
+        }
+      },
+      "model_ms_1_thread": 126.3,
+      "pipeline_ms_1_thread": 134.34,
+      "config": {
+        "name": "w4a4_minmax",
+        "weight": "QInt4",
+        "activation": "QUInt4",
+        "op_types": [
+          "Conv"
+        ]
+      }
+    }
+  }
+}

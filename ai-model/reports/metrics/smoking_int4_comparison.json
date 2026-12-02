@@ -1,0 +1,71 @@
+{
+  "model": "smoking",
+  "spec_version": "1.1.0",
+  "method": "onnxruntime quantize_static QDQ per-channel; INT8 là file đang triển khai, INT4 lượng tử lại từ cùng file FP32 với tập hiệu chỉnh ngẫu nhiên trên val (seed 42)",
+  "latency_setup": "CPUExecutionProvider, batch 1, 1 luồng, trung vị 200 lần chạy sau 20 lần khởi động",
+  "variants": {
+    "fp32": {
+      "file": "smoking_fp32.onnx",
+      "size_mb": 42.63,
+      "val_accuracy": 0.834711,
+      "test_accuracy": 0.835113,
+      "test_f1_macro": 0.784674,
+      "agreement_with_fp32": 1.0,
+      "ms_per_frame_1_thread": 24.692
+    },
+    "int8": {
+      "file": "smoking_int8.onnx",
+      "size_mb": 10.772,
+      "val_accuracy": 0.832349,
+      "test_accuracy": 0.835113,
+      "test_f1_macro": 0.783369,
+      "agreement_with_fp32": 0.995255,
+      "ms_per_frame_1_thread": 7.693
+    },
+    "int4_w4a8_minmax": {
+      "file": "smoking_int4_w4a8_minmax.onnx",
+      "size_mb": 5.445,
+      "val_accuracy": 0.743802,
+      "test_accuracy": 0.781732,
+      "test_f1_macro": 0.73782,
+      "agreement_with_fp32": 0.877817,
+      "ms_per_frame_1_thread": 42.559,
+      "config": {
+        "name": "w4a8_minmax",
+        "weight": "QInt4",
+        "activation": "QUInt8",
+        "method": "MinMax"
+      }
+    },
+    "int4_w4a8_percentile": {
+      "file": "smoking_int4_w4a8_percentile.onnx",
+      "size_mb": 5.445,
+      "val_accuracy": 0.74144,
+      "test_accuracy": 0.771056,
+      "test_f1_macro": 0.729623,
+      "agreement_with_fp32": 0.864769,
+      "ms_per_frame_1_thread": 42.561,
+      "config": {
+        "name": "w4a8_percentile",
+        "weight": "QInt4",
+        "activation": "QUInt8",
+        "method": "Percentile"
+      }
+    },
+    "int4_w4a4_minmax": {
+      "config": {
+        "name": "w4a4_minmax",
+        "weight": "QInt4",
+        "activation": "QUInt4",
+        "method": "MinMax",
+        "op_types": [
+          "Conv",
+          "Gemm",
+          "MatMul"
+        ]
+      },
+      "runnable": false,
+      "error": "[ONNXRuntimeError] : 10 : INVALID_GRAPH : This is an invalid model. Type Error: Type 'tensor(uint4)' of input parameter (/relu/Relu_output_0_q_to_dq) of operator (MaxPool) in node (/maxpool/MaxPool) is invalid."
+    }
+  }
+}

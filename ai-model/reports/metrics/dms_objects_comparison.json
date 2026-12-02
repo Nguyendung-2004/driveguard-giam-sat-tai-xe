@@ -1,0 +1,266 @@
+{
+  "selection_rule": "Chọn kiến trúc có mAP50-95 trên tập val (gộp mọi nguồn) cao nhất; nếu các kiến trúc cách mức cao nhất ≤ 0,005 thì chọn kiến trúc suy luận CPU nhanh nhất (ONNX Runtime 1 luồng — đường triển khai trên edge; PyTorch chỉ để tham khảo vì dao động mạnh khi máy bận)",
+  "selected": "yolo11n",
+  "rule_choice": "yolo11n",
+  "val_map50_95_best": 0.5568,
+  "tied_within_0_005": [
+    "yolov8n",
+    "yolo11n",
+    "yolo11s"
+  ],
+  "candidates": [
+    {
+      "architecture": "yolov8n",
+      "parameters": 3011433,
+      "epochs_run": 40,
+      "best_epoch": 39,
+      "train_seconds": 2864.7,
+      "val": {
+        "map50": 0.8683,
+        "map50_95": 0.5531,
+        "precision": 0.873,
+        "recall": 0.8141,
+        "per_class": {
+          "phone": {
+            "precision": 0.9071,
+            "recall": 0.8801,
+            "map50": 0.9174,
+            "map50_95": 0.5901
+          },
+          "cigarette": {
+            "precision": 0.8413,
+            "recall": 0.7349,
+            "map50": 0.7937,
+            "map50_95": 0.4799
+          },
+          "drink": {
+            "precision": 0.8706,
+            "recall": 0.8273,
+            "map50": 0.8937,
+            "map50_95": 0.5892
+          }
+        },
+        "instances_per_class": {
+          "phone": 1084,
+          "cigarette": 664,
+          "drink": 556
+        },
+        "images": 2569,
+        "images_per_class": {
+          "phone": 882,
+          "cigarette": 645,
+          "drink": 554
+        }
+      },
+      "test": {
+        "map50": 0.8879,
+        "map50_95": 0.5671,
+        "precision": 0.8861,
+        "recall": 0.8054,
+        "per_class": {
+          "phone": {
+            "precision": 0.9129,
+            "recall": 0.8856,
+            "map50": 0.9431,
+            "map50_95": 0.6263
+          },
+          "cigarette": {
+            "precision": 0.851,
+            "recall": 0.746,
+            "map50": 0.8279,
+            "map50_95": 0.4478
+          },
+          "drink": {
+            "precision": 0.8944,
+            "recall": 0.7847,
+            "map50": 0.8927,
+            "map50_95": 0.6271
+          }
+        },
+        "instances_per_class": {
+          "phone": 497,
+          "cigarette": 689,
+          "drink": 410
+        },
+        "images": 1998,
+        "images_per_class": {
+          "phone": 473,
+          "cigarette": 641,
+          "drink": 408
+        }
+      },
+      "cpu_ms_pytorch_4_threads": 56.05,
+      "cpu_ms_onnxruntime_1_thread": 69.63,
+      "cpu_ms_onnxruntime_4_thread": 36.34
+    },
+    {
+      "architecture": "yolo11n",
+      "parameters": 2590425,
+      "epochs_run": 40,
+      "best_epoch": 40,
+      "train_seconds": 3056.3,
+      "val": {
+        "map50": 0.8646,
+        "map50_95": 0.5544,
+        "precision": 0.8388,
+        "recall": 0.83,
+        "per_class": {
+          "phone": {
+            "precision": 0.8669,
+            "recall": 0.9014,
+            "map50": 0.9077,
+            "map50_95": 0.5911
+          },
+          "cigarette": {
+            "precision": 0.8024,
+            "recall": 0.747,
+            "map50": 0.7947,
+            "map50_95": 0.472
+          },
+          "drink": {
+            "precision": 0.8471,
+            "recall": 0.8417,
+            "map50": 0.8915,
+            "map50_95": 0.6
+          }
+        },
+        "instances_per_class": {
+          "phone": 1084,
+          "cigarette": 664,
+          "drink": 556
+        },
+        "images": 2569,
+        "images_per_class": {
+          "phone": 882,
+          "cigarette": 645,
+          "drink": 554
+        }
+      },
+      "test": {
+        "map50": 0.8773,
+        "map50_95": 0.5682,
+        "precision": 0.8553,
+        "recall": 0.8204,
+        "per_class": {
+          "phone": {
+            "precision": 0.8988,
+            "recall": 0.8773,
+            "map50": 0.9387,
+            "map50_95": 0.6273
+          },
+          "cigarette": {
+            "precision": 0.8211,
+            "recall": 0.7692,
+            "map50": 0.8053,
+            "map50_95": 0.4546
+          },
+          "drink": {
+            "precision": 0.846,
+            "recall": 0.8146,
+            "map50": 0.8878,
+            "map50_95": 0.6225
+          }
+        },
+        "instances_per_class": {
+          "phone": 497,
+          "cigarette": 689,
+          "drink": 410
+        },
+        "images": 1998,
+        "images_per_class": {
+          "phone": 473,
+          "cigarette": 641,
+          "drink": 408
+        }
+      },
+      "cpu_ms_pytorch_4_threads": 61.82,
+      "cpu_ms_onnxruntime_1_thread": 61.61,
+      "cpu_ms_onnxruntime_4_thread": 33.24
+    },
+    {
+      "architecture": "yolo11s",
+      "parameters": 9428953,
+      "epochs_run": 40,
+      "best_epoch": 40,
+      "train_seconds": 4876.7,
+      "val": {
+        "map50": 0.8682,
+        "map50_95": 0.5568,
+        "precision": 0.8627,
+        "recall": 0.8179,
+        "per_class": {
+          "phone": {
+            "precision": 0.8731,
+            "recall": 0.8736,
+            "map50": 0.9049,
+            "map50_95": 0.5974
+          },
+          "cigarette": {
+            "precision": 0.8392,
+            "recall": 0.7726,
+            "map50": 0.8245,
+            "map50_95": 0.4943
+          },
+          "drink": {
+            "precision": 0.8759,
+            "recall": 0.8076,
+            "map50": 0.8754,
+            "map50_95": 0.5788
+          }
+        },
+        "instances_per_class": {
+          "phone": 1084,
+          "cigarette": 664,
+          "drink": 556
+        },
+        "images": 2569,
+        "images_per_class": {
+          "phone": 882,
+          "cigarette": 645,
+          "drink": 554
+        }
+      },
+      "test": {
+        "map50": 0.8744,
+        "map50_95": 0.5528,
+        "precision": 0.8684,
+        "recall": 0.8035,
+        "per_class": {
+          "phone": {
+            "precision": 0.8639,
+            "recall": 0.8558,
+            "map50": 0.9204,
+            "map50_95": 0.6046
+          },
+          "cigarette": {
+            "precision": 0.8512,
+            "recall": 0.7888,
+            "map50": 0.8218,
+            "map50_95": 0.4753
+          },
+          "drink": {
+            "precision": 0.89,
+            "recall": 0.7659,
+            "map50": 0.8808,
+            "map50_95": 0.5784
+          }
+        },
+        "instances_per_class": {
+          "phone": 497,
+          "cigarette": 689,
+          "drink": 410
+        },
+        "images": 1998,
+        "images_per_class": {
+          "phone": 473,
+          "cigarette": 641,
+          "drink": 408
+        }
+      },
+      "cpu_ms_pytorch_4_threads": 109.89,
+      "cpu_ms_onnxruntime_1_thread": 179.1,
+      "cpu_ms_onnxruntime_4_thread": 88.52
+    }
+  ],
+  "note": "GPU dùng chung với tác vụ huấn luyện khác nên thời gian huấn luyện bị kéo dài; ms CPU đo trên ảnh 640×640 không gồm NMS: PyTorch 4 luồng qua model.predict và ONNX Runtime (opset 17, không NMS) 1/4 luồng, các mô hình chạy xen kẽ 60 vòng lấy trung vị. yolov8n có 4 dòng thừa đầu results.csv từ lần chạy cache=ram bị hủy, đã bỏ khi đọc"
+}

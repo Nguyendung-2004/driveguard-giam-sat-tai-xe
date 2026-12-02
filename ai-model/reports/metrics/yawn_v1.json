@@ -1,0 +1,137 @@
+{
+  "name": "yawn",
+  "architecture": "mobilenet_v3_small",
+  "input_crop": "mouth",
+  "input_size": [
+    96,
+    96
+  ],
+  "color": "gray",
+  "dataset": "c3rl/yawning-people (HuggingFace)",
+  "evaluation": "ONNX FP32 (onnxruntime CPU) trên tập test; tiền xử lý bằng dgcore.preprocess.prepare_array trên vùng cắt bởi dgcore.face_geometry.crop_regions",
+  "classes": [
+    "no_yawn",
+    "yawn"
+  ],
+  "accuracy": 0.983607,
+  "precision_macro": 0.983607,
+  "recall_macro": 0.983607,
+  "f1_macro": 0.983607,
+  "specificity_macro": 0.983607,
+  "roc_auc": 0.995008,
+  "per_class": {
+    "no_yawn": {
+      "precision": 0.983629,
+      "recall": 0.983629,
+      "f1": 0.983629,
+      "specificity": 0.983584,
+      "support": 733
+    },
+    "yawn": {
+      "precision": 0.983584,
+      "recall": 0.983584,
+      "f1": 0.983584,
+      "specificity": 0.983629,
+      "support": 731
+    }
+  },
+  "confusion_matrix": [
+    [
+      721,
+      12
+    ],
+    [
+      12,
+      719
+    ]
+  ],
+  "confusion_matrix_labels": {
+    "rows": "thực tế",
+    "columns": "dự đoán",
+    "order": [
+      "no_yawn",
+      "yawn"
+    ]
+  },
+  "per_crop_test_metrics": null,
+  "int8_test_metrics": {
+    "accuracy": 0.971311,
+    "precision_macro": 0.971448,
+    "recall_macro": 0.9713,
+    "f1_macro": 0.971308
+  },
+  "val_metrics": {
+    "accuracy": 0.98429,
+    "precision_macro": 0.98429,
+    "recall_macro": 0.984298,
+    "f1_macro": 0.98429
+  },
+  "samples": {
+    "train_images": 6828,
+    "train_crops": 6828,
+    "val_images": 1464,
+    "test_images": 1464,
+    "crops_per_image": 1,
+    "split_counts_by_class": {
+      "train": {
+        "no_yawn": 3428,
+        "yawn": 3400
+      },
+      "val": {
+        "no_yawn": 735,
+        "yawn": 729
+      },
+      "test": {
+        "no_yawn": 733,
+        "yawn": 731
+      }
+    },
+    "images_downloaded": 10000,
+    "no_face_dropped": 244,
+    "no_face_by_label": {
+      "yawn": 233,
+      "no_yawn": 11
+    }
+  },
+  "split_method": "Chia theo nhóm gần trùng: dataset không có định danh người (ảnh sinh bằng AI) nên không chia theo người được. Mỗi ảnh tính perceptual hash DCT 64 bit trên ảnh gốc; các cặp có khoảng cách Hamming <= 10 được gộp bằng union-find thành một nhóm và cả nhóm nằm trọn trong một tập. Nhóm được gán tham lam (lớn trước, vào tập thiếu nhiều nhất) để đạt tỷ lệ 70/15/15 trong từng lớp, seed cố định. Ảnh không phát hiện được khuôn mặt bằng FaceLandmarker(static_image_mode=True) bị loại trước khi chia. Kiểm tra sau chia: không ảnh val/test nào có ảnh train cách <= ngưỡng. Hạn chế: không loại được trường hợp cùng một 'người ảo' xuất hiện trong ảnh khác bố cục (hash khác xa).",
+  "grouping": {
+    "source_groups_used": true,
+    "phash_hamming_threshold": 10,
+    "leakage_audit": {
+      "val": {
+        "images_with_train_hamming_le_10": 0,
+        "images_with_train_hamming_le_12": 55,
+        "min_hamming_to_train_median": 16.0
+      },
+      "test": {
+        "images_with_train_hamming_le_10": 0,
+        "images_with_train_hamming_le_12": 79,
+        "min_hamming_to_train_median": 16.0
+      }
+    },
+    "near_duplicate_pairs": 47,
+    "near_duplicate_cross_label_pairs": 17,
+    "groups": 9709,
+    "largest_group": 3,
+    "groups_larger_than_one": 46
+  },
+  "seed": 20260914,
+  "training": {
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "label_smoothing": 0.05,
+    "batch_size": 128,
+    "max_epochs": 40,
+    "early_stopping_patience": 7,
+    "early_stopping_monitor": "F1 macro trên val (hòa thì val loss thấp hơn)",
+    "best_epoch": 29,
+    "epochs_run": 36,
+    "amp": "float16",
+    "augmentation_train_only": "lật ngang, xoay ±15°, tỉ lệ ±15%, dịch ±8%, làm mờ, giảm độ phân giải, độ sáng/tương phản/gamma, nhiễu Gauss",
+    "pretrained": "ImageNet (torchvision), conv đầu cộng trọng số 3 kênh thành 1 kênh xám"
+  },
+  "crop_selection": "F1 macro tốt nhất trên val: 'mouth' 0.9857, 'face' 0.9911. Vùng khác không vượt 'mouth' quá 0.01 (không tốt hơn rõ rệt) nên giữ 'mouth' vì ảnh nhỏ hơn, ít phụ thuộc bối cảnh/tóc/nền và suy luận nhanh hơn.",
+  "model_selection": "Chọn kiến trúc có F1 macro trên val cao nhất; các kiến trúc trong phạm vi 0.003 so với mức cao nhất được xem là tương đương, trong nhóm đó ưu tiên mô hình có INT8 giảm độ chính xác val <= 2 điểm % (triển khai được bản INT8), rồi đến thời gian suy luận CPU của bản triển khai (INT8 nếu đạt, ngược lại FP32) nhanh nhất. Chỉ dùng số đo val, không dùng test. Kết quả: mobilenet_v3_small (val F1 0.9843).",
+  "trained_at": "2026-09-14T18:00:09"
+}

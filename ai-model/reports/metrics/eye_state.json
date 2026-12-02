@@ -1,0 +1,781 @@
+{
+  "name": "eye_state",
+  "version": "2.0.0",
+  "architecture": "resnet18",
+  "input_crop": "eye",
+  "input_size": [
+    64,
+    64
+  ],
+  "color": "gray",
+  "dataset": "MichalMlodawski/closed-open-eyes (HuggingFace) + MRL Eye Dataset (hồng ngoại thật, chia theo người) + Ezra23/eye_closed_data (HuggingFace, apache-2.0)",
+  "evaluation": "ONNX FP32 onnxruntime CPU. closed-open-eyes: vùng cắt dgcore.face_geometry.crop_regions, prepare_array, trung bình xác suất 2 mắt mỗi ảnh. MRL và Ezra23: ảnh vùng mắt cắt sẵn, chỉ prepare_array (mỗi ảnh 1 mắt).",
+  "classes": [
+    "closed",
+    "open"
+  ],
+  "accuracy": 0.993028,
+  "precision_macro": 0.99304,
+  "recall_macro": 0.99303,
+  "f1_macro": 0.993028,
+  "specificity_macro": 0.99303,
+  "roc_auc": 0.999875,
+  "per_class": {
+    "closed": {
+      "precision": 0.995737,
+      "recall": 0.990309,
+      "f1": 0.993015,
+      "specificity": 0.995752,
+      "support": 1651
+    },
+    "open": {
+      "precision": 0.990344,
+      "recall": 0.995752,
+      "f1": 0.993041,
+      "specificity": 0.990309,
+      "support": 1648
+    }
+  },
+  "confusion_matrix": [
+    [
+      1635,
+      16
+    ],
+    [
+      7,
+      1641
+    ]
+  ],
+  "confusion_matrix_labels": {
+    "rows": "thực tế",
+    "columns": "dự đoán",
+    "order": [
+      "closed",
+      "open"
+    ]
+  },
+  "top_level_metrics_source": "closed-open-eyes test (3.299 ảnh, giống hệt tập test v1)",
+  "test_by_source_fp32": {
+    "coe": {
+      "accuracy": 0.993028,
+      "precision_macro": 0.99304,
+      "recall_macro": 0.99303,
+      "f1_macro": 0.993028,
+      "specificity_macro": 0.99303,
+      "per_class": {
+        "closed": {
+          "precision": 0.995737,
+          "recall": 0.990309,
+          "f1": 0.993015,
+          "specificity": 0.995752,
+          "support": 1651
+        },
+        "open": {
+          "precision": 0.990344,
+          "recall": 0.995752,
+          "f1": 0.993041,
+          "specificity": 0.990309,
+          "support": 1648
+        }
+      },
+      "confusion_matrix": [
+        [
+          1635,
+          16
+        ],
+        [
+          7,
+          1641
+        ]
+      ],
+      "confusion_matrix_labels": {
+        "rows": "thực tế",
+        "columns": "dự đoán",
+        "order": [
+          "closed",
+          "open"
+        ]
+      },
+      "samples": 3299,
+      "roc_auc": 0.999875
+    },
+    "mrl": {
+      "accuracy": 0.982423,
+      "precision_macro": 0.982109,
+      "recall_macro": 0.982661,
+      "f1_macro": 0.982361,
+      "specificity_macro": 0.982661,
+      "per_class": {
+        "closed": {
+          "precision": 0.976303,
+          "recall": 0.986391,
+          "f1": 0.981321,
+          "specificity": 0.978931,
+          "support": 7936
+        },
+        "open": {
+          "precision": 0.987914,
+          "recall": 0.978931,
+          "f1": 0.983402,
+          "specificity": 0.986391,
+          "support": 9018
+        }
+      },
+      "confusion_matrix": [
+        [
+          7828,
+          108
+        ],
+        [
+          190,
+          8828
+        ]
+      ],
+      "confusion_matrix_labels": {
+        "rows": "thực tế",
+        "columns": "dự đoán",
+        "order": [
+          "closed",
+          "open"
+        ]
+      },
+      "samples": 16954,
+      "roc_auc": 0.998514
+    },
+    "ezra": {
+      "accuracy": 0.990476,
+      "precision_macro": 0.991073,
+      "recall_macro": 0.989642,
+      "f1_macro": 0.990323,
+      "specificity_macro": 0.989642,
+      "per_class": {
+        "closed": {
+          "precision": 0.995614,
+          "recall": 0.982684,
+          "f1": 0.989107,
+          "specificity": 0.996599,
+          "support": 231
+        },
+        "open": {
+          "precision": 0.986532,
+          "recall": 0.996599,
+          "f1": 0.99154,
+          "specificity": 0.982684,
+          "support": 294
+        }
+      },
+      "confusion_matrix": [
+        [
+          227,
+          4
+        ],
+        [
+          1,
+          293
+        ]
+      ],
+      "confusion_matrix_labels": {
+        "rows": "thực tế",
+        "columns": "dự đoán",
+        "order": [
+          "closed",
+          "open"
+        ]
+      },
+      "samples": 525,
+      "roc_auc": 0.999838
+    }
+  },
+  "test_by_source_int8": {
+    "coe": {
+      "accuracy": 0.993331,
+      "precision_macro": 0.993341,
+      "recall_macro": 0.993333,
+      "f1_macro": 0.993331,
+      "specificity_macro": 0.993333,
+      "per_class": {
+        "closed": {
+          "precision": 0.99574,
+          "recall": 0.990915,
+          "f1": 0.993321,
+          "specificity": 0.995752,
+          "support": 1651
+        },
+        "open": {
+          "precision": 0.990942,
+          "recall": 0.995752,
+          "f1": 0.993341,
+          "specificity": 0.990915,
+          "support": 1648
+        }
+      },
+      "confusion_matrix": [
+        [
+          1636,
+          15
+        ],
+        [
+          7,
+          1641
+        ]
+      ],
+      "confusion_matrix_labels": {
+        "rows": "thực tế",
+        "columns": "dự đoán",
+        "order": [
+          "closed",
+          "open"
+        ]
+      },
+      "samples": 3299,
+      "roc_auc": 0.999878
+    },
+    "mrl": {
+      "accuracy": 0.982069,
+      "precision_macro": 0.981726,
+      "recall_macro": 0.982351,
+      "f1_macro": 0.982009,
+      "specificity_macro": 0.982351,
+      "per_class": {
+        "closed": {
+          "precision": 0.975218,
+          "recall": 0.986769,
+          "f1": 0.98096,
+          "specificity": 0.977933,
+          "support": 7936
+        },
+        "open": {
+          "precision": 0.988234,
+          "recall": 0.977933,
+          "f1": 0.983057,
+          "specificity": 0.986769,
+          "support": 9018
+        }
+      },
+      "confusion_matrix": [
+        [
+          7831,
+          105
+        ],
+        [
+          199,
+          8819
+        ]
+      ],
+      "confusion_matrix_labels": {
+        "rows": "thực tế",
+        "columns": "dự đoán",
+        "order": [
+          "closed",
+          "open"
+        ]
+      },
+      "samples": 16954,
+      "roc_auc": 0.998532
+    },
+    "ezra": {
+      "accuracy": 0.990476,
+      "precision_macro": 0.991073,
+      "recall_macro": 0.989642,
+      "f1_macro": 0.990323,
+      "specificity_macro": 0.989642,
+      "per_class": {
+        "closed": {
+          "precision": 0.995614,
+          "recall": 0.982684,
+          "f1": 0.989107,
+          "specificity": 0.996599,
+          "support": 231
+        },
+        "open": {
+          "precision": 0.986532,
+          "recall": 0.996599,
+          "f1": 0.99154,
+          "specificity": 0.982684,
+          "support": 294
+        }
+      },
+      "confusion_matrix": [
+        [
+          227,
+          4
+        ],
+        [
+          1,
+          293
+        ]
+      ],
+      "confusion_matrix_labels": {
+        "rows": "thực tế",
+        "columns": "dự đoán",
+        "order": [
+          "closed",
+          "open"
+        ]
+      },
+      "samples": 525,
+      "roc_auc": 0.999838
+    }
+  },
+  "val_by_source_fp32": {
+    "coe": {
+      "accuracy": 0.997878,
+      "precision_macro": 0.997882,
+      "recall_macro": 0.997876,
+      "f1_macro": 0.997879,
+      "specificity_macro": 0.997876,
+      "per_class": {
+        "closed": {
+          "precision": 0.998783,
+          "recall": 0.996962,
+          "f1": 0.997872,
+          "specificity": 0.99879,
+          "support": 1646
+        },
+        "open": {
+          "precision": 0.996981,
+          "recall": 0.99879,
+          "f1": 0.997885,
+          "specificity": 0.996962,
+          "support": 1653
+        }
+      },
+      "confusion_matrix": [
+        [
+          1641,
+          5
+        ],
+        [
+          2,
+          1651
+        ]
+      ],
+      "confusion_matrix_labels": {
+        "rows": "thực tế",
+        "columns": "dự đoán",
+        "order": [
+          "closed",
+          "open"
+        ]
+      },
+      "samples": 3299,
+      "roc_auc": 0.999984
+    },
+    "mrl": {
+      "accuracy": 0.981801,
+      "precision_macro": 0.981761,
+      "recall_macro": 0.981832,
+      "f1_macro": 0.981793,
+      "specificity_macro": 0.981832,
+      "per_class": {
+        "closed": {
+          "precision": 0.979648,
+          "recall": 0.983179,
+          "f1": 0.98141,
+          "specificity": 0.980485,
+          "support": 5826
+        },
+        "open": {
+          "precision": 0.983874,
+          "recall": 0.980485,
+          "f1": 0.982177,
+          "specificity": 0.983179,
+          "support": 6098
+        }
+      },
+      "confusion_matrix": [
+        [
+          5728,
+          98
+        ],
+        [
+          119,
+          5979
+        ]
+      ],
+      "confusion_matrix_labels": {
+        "rows": "thực tế",
+        "columns": "dự đoán",
+        "order": [
+          "closed",
+          "open"
+        ]
+      },
+      "samples": 11924,
+      "roc_auc": 0.998098
+    },
+    "ezra": {
+      "accuracy": 0.988571,
+      "precision_macro": 0.988463,
+      "recall_macro": 0.988463,
+      "f1_macro": 0.988463,
+      "specificity_macro": 0.988463,
+      "per_class": {
+        "closed": {
+          "precision": 0.987342,
+          "recall": 0.987342,
+          "f1": 0.987342,
+          "specificity": 0.989583,
+          "support": 237
+        },
+        "open": {
+          "precision": 0.989583,
+          "recall": 0.989583,
+          "f1": 0.989583,
+          "specificity": 0.987342,
+          "support": 288
+        }
+      },
+      "confusion_matrix": [
+        [
+          234,
+          3
+        ],
+        [
+          3,
+          285
+        ]
+      ],
+      "confusion_matrix_labels": {
+        "rows": "thực tế",
+        "columns": "dự đoán",
+        "order": [
+          "closed",
+          "open"
+        ]
+      },
+      "samples": 525,
+      "roc_auc": 0.999619
+    }
+  },
+  "val_weighted_f1": 0.988757,
+  "mrl_test_breakdown_fp32": {
+    "glasses": {
+      "không kính": {
+        "images": 11658,
+        "accuracy": 0.986533,
+        "closed_recall": 0.989127,
+        "open_recall": 0.983624
+      },
+      "có kính": {
+        "images": 5296,
+        "accuracy": 0.973376,
+        "closed_recall": 0.976888,
+        "open_recall": 0.971607
+      }
+    },
+    "sensor": {
+      "RealSense SR300 640x480": {
+        "images": 10792,
+        "accuracy": 0.981838,
+        "closed_recall": 0.988451,
+        "open_recall": 0.964655
+      },
+      "IDS Imaging 1280x1024": {
+        "images": 6162,
+        "accuracy": 0.983447,
+        "closed_recall": 0.874126,
+        "open_recall": 0.986044
+      }
+    },
+    "reflections": {
+      "không phản xạ": {
+        "images": 11472,
+        "accuracy": 0.985966,
+        "closed_recall": 0.988344,
+        "open_recall": 0.981681
+      },
+      "phản xạ thấp": {
+        "images": 1036,
+        "accuracy": 0.997104,
+        "closed_recall": 0.996226,
+        "open_recall": 0.997406
+      },
+      "phản xạ cao": {
+        "images": 4446,
+        "accuracy": 0.969861,
+        "closed_recall": 0.928328,
+        "open_recall": 0.972791
+      }
+    },
+    "lighting": {
+      "ánh sáng kém": {
+        "images": 6239,
+        "accuracy": 0.979484,
+        "closed_recall": 0.984962,
+        "open_recall": 0.970613
+      },
+      "ánh sáng tốt": {
+        "images": 10715,
+        "accuracy": 0.984134,
+        "closed_recall": 0.987742,
+        "open_recall": 0.981917
+      }
+    },
+    "subject": {
+      "s0003": {
+        "images": 679,
+        "accuracy": 0.988218,
+        "closed_recall": 1.0,
+        "open_recall": 0.933333
+      },
+      "s0004": {
+        "images": 1069,
+        "accuracy": 0.990645,
+        "closed_recall": 0.990645,
+        "open_recall": null
+      },
+      "s0007": {
+        "images": 624,
+        "accuracy": 0.996795,
+        "closed_recall": 0.996737,
+        "open_recall": 1.0
+      },
+      "s0016": {
+        "images": 1889,
+        "accuracy": 0.977237,
+        "closed_recall": 0.988928,
+        "open_recall": 0.861272
+      },
+      "s0018": {
+        "images": 4410,
+        "accuracy": 0.976871,
+        "closed_recall": 0.989699,
+        "open_recall": 0.911234
+      },
+      "s0020": {
+        "images": 704,
+        "accuracy": 0.997159,
+        "closed_recall": 0.92,
+        "open_recall": 1.0
+      },
+      "s0028": {
+        "images": 736,
+        "accuracy": 0.98913,
+        "closed_recall": 0.923077,
+        "open_recall": 0.990318
+      },
+      "s0032": {
+        "images": 6162,
+        "accuracy": 0.983447,
+        "closed_recall": 0.874126,
+        "open_recall": 0.986044
+      },
+      "s0033": {
+        "images": 681,
+        "accuracy": 0.969163,
+        "closed_recall": 0.834862,
+        "open_recall": 0.994755
+      }
+    }
+  },
+  "int8_test_metrics": {
+    "accuracy": 0.993331,
+    "precision_macro": 0.993341,
+    "recall_macro": 0.993333,
+    "f1_macro": 0.993331
+  },
+  "int8_published": true,
+  "int8_decision": "INT8 đạt ngưỡng trên val gộp và từng nguồn, và trên test mọi nguồn (gồm MRL) giảm ≤ 2 điểm %.",
+  "samples": {
+    "train_crops": {
+      "coe": 30788,
+      "mrl": 35871,
+      "ezra": 2436
+    },
+    "val_images": {
+      "coe": 3299,
+      "mrl": 11924,
+      "ezra": 525
+    },
+    "test_images": {
+      "coe": 3299,
+      "mrl": 16954,
+      "ezra": 525
+    }
+  },
+  "split": {
+    "sources": {
+      "coe": {
+        "dataset": "MichalMlodawski/closed-open-eyes",
+        "split": "Giữ nguyên chia tập của v1 (nhóm gần trùng pHash ≤ 10) để tập test closed-open-eyes giống hệt v1",
+        "split_counts": {
+          "train": {
+            "closed": 7699,
+            "open": 7695
+          },
+          "val": {
+            "open": 1653,
+            "closed": 1646
+          },
+          "test": {
+            "closed": 1651,
+            "open": 1648
+          }
+        }
+      },
+      "mrl": {
+        "dataset": "MRL Eye Dataset mrlEyes_2018_01",
+        "split": "Chia THEO NGƯỜI (37 người). Tìm ngẫu nhiên 40.000 phương án (seed cố định) gán 6–9 người vào test và 5–7 người vào val, chọn phương án có tỷ lệ ảnh closed/open/có kính gần 22%/15% nhất, test và val đều có cảm biến 02 và người nữ, không người nào > 7.000 ảnh trong test/val",
+        "split_cost": 0.250848,
+        "subjects": {
+          "train": [
+            "s0001",
+            "s0005",
+            "s0006",
+            "s0009",
+            "s0011",
+            "s0012",
+            "s0013",
+            "s0014",
+            "s0015",
+            "s0019",
+            "s0021",
+            "s0022",
+            "s0023",
+            "s0024",
+            "s0025",
+            "s0026",
+            "s0027",
+            "s0029",
+            "s0030",
+            "s0034",
+            "s0035",
+            "s0037"
+          ],
+          "val": [
+            "s0002",
+            "s0008",
+            "s0010",
+            "s0017",
+            "s0031",
+            "s0036"
+          ],
+          "test": [
+            "s0003",
+            "s0004",
+            "s0007",
+            "s0016",
+            "s0018",
+            "s0020",
+            "s0028",
+            "s0032",
+            "s0033"
+          ]
+        },
+        "train_cap_per_subject": 3500,
+        "train_subjects_capped": {
+          "s0012": 8728,
+          "s0013": 3605,
+          "s0014": 8884,
+          "s0019": 6175,
+          "s0037": 10257
+        },
+        "framing": "Ảnh MRL là vùng mắt vuông cắt sẵn (54–248 px, trung vị 87 px). Kiểm tra trực quan: khoảng cách hai khóe mắt chiếm khoảng 50–65% cạnh ảnh, tương đương eye_box scale 1,8 (1/1,8 ≈ 56%). Vì vậy dùng nguyên khung, chỉ áp dụng prepare_array; tăng cường tỷ lệ ±30% khi huấn luyện để bù sai khác khung.",
+        "split_counts": {
+          "train": {
+            "images": 35871,
+            "closed": 17919,
+            "open": 17952
+          },
+          "val": {
+            "images": 11924,
+            "closed": 5826,
+            "open": 6098
+          },
+          "test": {
+            "images": 16954,
+            "closed": 7936,
+            "open": 9018
+          }
+        }
+      },
+      "ezra": {
+        "dataset": "Ezra23/eye_closed_data (apache-2.0)",
+        "split": "Mỗi ảnh gốc có 3 bản tăng cường Roboflow (tên *_jpg.rf.<hash>.jpg): nhóm theo tên gốc + gộp gần trùng pHash ≤ 8 bằng union-find, chia 70/15/15 theo nhóm trong từng lớp",
+        "label_check": "Xem tận mắt 80 ảnh ngẫu nhiên (40 Closed, 40 Open): nhãn đúng với mọi ảnh nhìn rõ; khoảng 2/80 ảnh tối gần như đen không xác định được. Ảnh là vùng mắt người thật cắt sát (mắt chiếm ~70–80% cạnh ảnh, chặt hơn eye_box 1,8), đã bị Roboflow xoay/nhiễu muối tiêu/làm tối.",
+        "stats": {
+          "images": 3486,
+          "base_groups": 1162,
+          "copies_per_base": {
+            "3": 1162
+          },
+          "phash_hamming_threshold": 8,
+          "near_duplicate_pairs": 221,
+          "near_duplicate_cross_label_pairs": 27,
+          "split_groups": 1019,
+          "base_names_in_both_classes": 456
+        },
+        "split_counts": {
+          "train": {
+            "images": 2436,
+            "closed": 1086,
+            "open": 1350
+          },
+          "val": {
+            "images": 525,
+            "closed": 237,
+            "open": 288
+          },
+          "test": {
+            "images": 525,
+            "closed": 231,
+            "open": 294
+          }
+        }
+      }
+    },
+    "framing_probe_v1_on_train": {
+      "mô_tả": "Độ chính xác của mô hình v1 (chưa từng thấy MRL/Ezra) khi cắt tâm (<1) hoặc đệm biên (>1) ảnh, chỉ trên tập train. Dùng để phân tích độ nhạy khung cắt, không dùng để chọn tiền xử lý cho test.",
+      "mrl": {
+        "model": "eye_state_v1_fp32.onnx",
+        "images": 6000,
+        "accuracy_by_factor": {
+          "0.7": 0.879167,
+          "0.8": 0.866833,
+          "0.9": 0.853333,
+          "1.0": 0.833667,
+          "1.15": 0.809333,
+          "1.3": 0.784833
+        }
+      },
+      "ezra": {
+        "model": "eye_state_v1_fp32.onnx",
+        "images": 2436,
+        "accuracy_by_factor": {
+          "0.7": 0.886289,
+          "0.8": 0.900246,
+          "0.9": 0.909688,
+          "1.0": 0.91092,
+          "1.15": 0.894499,
+          "1.3": 0.866995
+        }
+      }
+    },
+    "seed": 20260914
+  },
+  "seed": 20260914,
+  "training": {
+    "optimizer": "AdamW",
+    "learning_rate": 0.0005,
+    "weight_decay": 0.02,
+    "label_smoothing": 0.05,
+    "batch_size": 256,
+    "max_epochs": 30,
+    "early_stopping_patience": 7,
+    "samples_per_epoch": 64000,
+    "train_mix": {
+      "coe": 0.4,
+      "mrl": 0.45,
+      "ezra": 0.15
+    },
+    "early_stopping_monitor": "F1 macro val gộp có trọng số",
+    "best_epoch": 17,
+    "epochs_run": 24,
+    "amp": "float16",
+    "augmentation_train_only": "lật ngang, xoay ±15°, phóng/thu ±30%, dịch ±10%, gọng kính giả (10%), hồng ngoại giả lập: giảm tương phản + nâng sáng + điểm phản xạ đèn IR (25%), làm mờ Gauss 1–2 lần và mờ chuyển động (30%), giảm độ phân giải 2–4 lần (25%), tương phản/độ sáng/gamma, thiếu sáng ×0,3–0,65 (20%), nhiễu Gauss",
+    "pretrained": "ImageNet (torchvision), conv đầu cộng trọng số 3 kênh thành 1 kênh xám"
+  },
+  "model_selection": "Điểm chọn = F1 macro val gộp có trọng số (closed-open-eyes 0.35, MRL (IR thật) 0.45, Ezra23 0.2). Các kiến trúc cách mức cao nhất ≤ 0.003 coi là tương đương; trong nhóm đó ưu tiên mô hình có INT8 đạt (độ chính xác val gộp và val TỪNG nguồn, gồm MRL, giảm ≤ 2 điểm %), rồi đến thời gian CPU của bản triển khai nhanh nhất. Chỉ dùng val, không dùng test. Kết quả: resnet18 (điểm val 0.9888).",
+  "trained_at": "2026-09-15T00:58:39"
+}

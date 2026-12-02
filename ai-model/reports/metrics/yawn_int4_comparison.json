@@ -1,0 +1,135 @@
+{
+  "model": "yawn",
+  "spec_version": "3.0.0",
+  "method": "onnxruntime quantize_static QDQ per-channel; INT8 là file đang triển khai, INT4 lượng tử lại từ cùng file FP32 với cùng tập hiệu chỉnh trên val; độ chính xác test là trung bình có trọng số theo nguồn (trọng số val)",
+  "latency_setup": "CPUExecutionProvider, batch 1, 1 luồng, trung vị 200 lần chạy sau 20 lần khởi động",
+  "variants": {
+    "fp32": {
+      "file": "yawn_fp32.onnx",
+      "size_mb": 1.1247,
+      "val_weighted_accuracy": 0.990345,
+      "test": {
+        "yp": {
+          "accuracy": 0.974044,
+          "f1_macro": 0.97404,
+          "samples": 1464
+        },
+        "bigamma": {
+          "accuracy": 0.999054,
+          "f1_macro": 0.986246,
+          "samples": 1057
+        },
+        "dmd": {
+          "accuracy": 0.996787,
+          "f1_macro": 0.990494,
+          "samples": 7470
+        }
+      },
+      "test_weighted_accuracy": 0.991668,
+      "agreement_with_fp32": 1.0,
+      "ms_per_frame_1_thread": 1.738
+    },
+    "int8": {
+      "file": "yawn_int8.onnx",
+      "size_mb": 0.3089,
+      "val_weighted_accuracy": 0.990174,
+      "test": {
+        "yp": {
+          "accuracy": 0.974044,
+          "f1_macro": 0.97404,
+          "samples": 1464
+        },
+        "bigamma": {
+          "accuracy": 0.999054,
+          "f1_macro": 0.986246,
+          "samples": 1057
+        },
+        "dmd": {
+          "accuracy": 0.996653,
+          "f1_macro": 0.990104,
+          "samples": 7470
+        }
+      },
+      "test_weighted_accuracy": 0.991601,
+      "agreement_with_fp32": 0.9999,
+      "ms_per_frame_1_thread": 0.959
+    },
+    "int4_w4a8_minmax": {
+      "file": "yawn_int4_w4a8_minmax.onnx",
+      "config": {
+        "name": "w4a8_minmax",
+        "weight": "QInt4",
+        "activation": "QUInt8",
+        "method": "MinMax"
+      },
+      "size_mb": 0.1696,
+      "val_weighted_accuracy": 0.988287,
+      "test": {
+        "yp": {
+          "accuracy": 0.974044,
+          "f1_macro": 0.974039,
+          "samples": 1464
+        },
+        "bigamma": {
+          "accuracy": 1.0,
+          "f1_macro": 1.0,
+          "samples": 1057
+        },
+        "dmd": {
+          "accuracy": 0.996519,
+          "f1_macro": 0.989727,
+          "samples": 7470
+        }
+      },
+      "test_weighted_accuracy": 0.99177,
+      "agreement_with_fp32": 0.998699,
+      "ms_per_frame_1_thread": 3.255
+    },
+    "int4_w4a8_percentile": {
+      "file": "yawn_int4_w4a8_percentile.onnx",
+      "config": {
+        "name": "w4a8_percentile",
+        "weight": "QInt4",
+        "activation": "QUInt8",
+        "method": "Percentile"
+      },
+      "size_mb": 0.1696,
+      "val_weighted_accuracy": 0.987712,
+      "test": {
+        "yp": {
+          "accuracy": 0.974727,
+          "f1_macro": 0.974722,
+          "samples": 1464
+        },
+        "bigamma": {
+          "accuracy": 1.0,
+          "f1_macro": 1.0,
+          "samples": 1057
+        },
+        "dmd": {
+          "accuracy": 0.996519,
+          "f1_macro": 0.989727,
+          "samples": 7470
+        }
+      },
+      "test_weighted_accuracy": 0.991941,
+      "agreement_with_fp32": 0.998599,
+      "ms_per_frame_1_thread": 4.379
+    },
+    "int4_w4a4_minmax": {
+      "config": {
+        "name": "w4a4_minmax",
+        "weight": "QInt4",
+        "activation": "QUInt4",
+        "method": "MinMax",
+        "op_types": [
+          "Conv",
+          "Gemm",
+          "MatMul"
+        ]
+      },
+      "runnable": false,
+      "error": "[ONNXRuntimeError] : 10 : INVALID_GRAPH : This is an invalid model. Type Error: Type 'tensor(uint4)' of input parameter (/features/features.0/features.0.5/Relu_output_0_q_to_dq) of operator (MaxPool) in node (/features/features.0/features.0.6/MaxPool) is invalid."
+    }
+  }
+}

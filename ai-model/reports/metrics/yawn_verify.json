@@ -1,0 +1,40 @@
+{
+  "name": "yawn",
+  "pipeline": "FaceLandmarker(static_image_mode=True) → crop_regions → prepare_batch → onnxruntime → softmax → trung bình vùng cắt → signal_probabilities",
+  "spec": {
+    "architecture": "small_cnn",
+    "input_crop": "mouth",
+    "input_size": [
+      96,
+      96
+    ],
+    "color": "gray",
+    "onnx_fp32": "yawn_fp32.onnx",
+    "onnx_int8": "yawn_int8.onnx",
+    "classes": [
+      "no_yawn",
+      "yawn"
+    ],
+    "class_to_signal": {
+      "yawn": "yawn"
+    }
+  },
+  "test_images_in_manifest": 1464,
+  "evaluated": 1464,
+  "no_face_now": 0,
+  "no_face_uids": [],
+  "accuracy": {
+    "fp32": 0.974044,
+    "int8": 0.974044
+  },
+  "signal_consistency": {
+    "fp32": 1.0,
+    "int8": 1.0
+  },
+  "reported_accuracy_fp32": 0.974044,
+  "reported_accuracy_int8": 0.974044,
+  "reported_source": "yawning-people test (verify_specs chạy lại từ ảnh gốc qua FaceMesh)",
+  "difference_fp32_points": 0.0,
+  "difference_int8_points": 0.0,
+  "seconds": 20.8
+}

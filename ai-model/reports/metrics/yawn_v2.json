@@ -1,0 +1,796 @@
+{
+  "name": "yawn",
+  "version": "2.0.0",
+  "architecture": "small_cnn",
+  "input_crop": "mouth",
+  "input_size": [
+    96,
+    96
+  ],
+  "color": "gray",
+  "dataset": "c3rl/yawning-people (HuggingFace, ảnh AI) + bigamma cabin videos (HuggingFace, video tổng hợp do AI sinh, chia theo nhóm danh tính)",
+  "data_warning": "bigamma là video TỔNG HỢP do AI sinh (VWU AI), không phải quay thật; kết quả trên bigamma không thay thế đánh giá trên video thật",
+  "evaluation": "ONNX FP32 onnxruntime CPU; vùng miệng cắt bằng dgcore.face_geometry.crop_regions, chuẩn hóa prepare_array",
+  "classes": [
+    "no_yawn",
+    "yawn"
+  ],
+  "accuracy": 0.98429,
+  "precision_macro": 0.984301,
+  "recall_macro": 0.984287,
+  "f1_macro": 0.98429,
+  "specificity_macro": 0.984287,
+  "roc_auc": 0.998354,
+  "per_class": {
+    "no_yawn": {
+      "precision": 0.982337,
+      "recall": 0.986357,
+      "f1": 0.984343,
+      "specificity": 0.982216,
+      "support": 733
+    },
+    "yawn": {
+      "precision": 0.986264,
+      "recall": 0.982216,
+      "f1": 0.984236,
+      "specificity": 0.986357,
+      "support": 731
+    }
+  },
+  "confusion_matrix": [
+    [
+      723,
+      10
+    ],
+    [
+      13,
+      718
+    ]
+  ],
+  "confusion_matrix_labels": {
+    "rows": "thực tế",
+    "columns": "dự đoán",
+    "order": [
+      "no_yawn",
+      "yawn"
+    ]
+  },
+  "top_level_metrics_source": "yawning-people test (1.464 ảnh, giống v1)",
+  "test_by_source_fp32": {
+    "yp": {
+      "accuracy": 0.98429,
+      "precision_macro": 0.984301,
+      "recall_macro": 0.984287,
+      "f1_macro": 0.98429,
+      "specificity_macro": 0.984287,
+      "per_class": {
+        "no_yawn": {
+          "precision": 0.982337,
+          "recall": 0.986357,
+          "f1": 0.984343,
+          "specificity": 0.982216,
+          "support": 733
+        },
+        "yawn": {
+          "precision": 0.986264,
+          "recall": 0.982216,
+          "f1": 0.984236,
+          "specificity": 0.986357,
+          "support": 731
+        }
+      },
+      "confusion_matrix": [
+        [
+          723,
+          10
+        ],
+        [
+          13,
+          718
+        ]
+      ],
+      "confusion_matrix_labels": {
+        "rows": "thực tế",
+        "columns": "dự đoán",
+        "order": [
+          "no_yawn",
+          "yawn"
+        ]
+      },
+      "samples": 1464,
+      "roc_auc": 0.998354
+    },
+    "bigamma": {
+      "accuracy": 1.0,
+      "precision_macro": 1.0,
+      "recall_macro": 1.0,
+      "f1_macro": 1.0,
+      "specificity_macro": 1.0,
+      "per_class": {
+        "no_yawn": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "specificity": 1.0,
+          "support": 1039
+        },
+        "yawn": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "specificity": 1.0,
+          "support": 18
+        }
+      },
+      "confusion_matrix": [
+        [
+          1039,
+          0
+        ],
+        [
+          0,
+          18
+        ]
+      ],
+      "confusion_matrix_labels": {
+        "rows": "thực tế",
+        "columns": "dự đoán",
+        "order": [
+          "no_yawn",
+          "yawn"
+        ]
+      },
+      "samples": 1057,
+      "roc_auc": 1.0
+    }
+  },
+  "test_by_source_int8": {
+    "yp": {
+      "accuracy": 0.983607,
+      "precision_macro": 0.983612,
+      "recall_macro": 0.983604,
+      "f1_macro": 0.983607,
+      "specificity_macro": 0.983604,
+      "per_class": {
+        "no_yawn": {
+          "precision": 0.982313,
+          "recall": 0.984993,
+          "f1": 0.983651,
+          "specificity": 0.982216,
+          "support": 733
+        },
+        "yawn": {
+          "precision": 0.984911,
+          "recall": 0.982216,
+          "f1": 0.983562,
+          "specificity": 0.984993,
+          "support": 731
+        }
+      },
+      "confusion_matrix": [
+        [
+          722,
+          11
+        ],
+        [
+          13,
+          718
+        ]
+      ],
+      "confusion_matrix_labels": {
+        "rows": "thực tế",
+        "columns": "dự đoán",
+        "order": [
+          "no_yawn",
+          "yawn"
+        ]
+      },
+      "samples": 1464,
+      "roc_auc": 0.998344
+    },
+    "bigamma": {
+      "accuracy": 1.0,
+      "precision_macro": 1.0,
+      "recall_macro": 1.0,
+      "f1_macro": 1.0,
+      "specificity_macro": 1.0,
+      "per_class": {
+        "no_yawn": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "specificity": 1.0,
+          "support": 1039
+        },
+        "yawn": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "specificity": 1.0,
+          "support": 18
+        }
+      },
+      "confusion_matrix": [
+        [
+          1039,
+          0
+        ],
+        [
+          0,
+          18
+        ]
+      ],
+      "confusion_matrix_labels": {
+        "rows": "thực tế",
+        "columns": "dự đoán",
+        "order": [
+          "no_yawn",
+          "yawn"
+        ]
+      },
+      "samples": 1057,
+      "roc_auc": 1.0
+    }
+  },
+  "val_by_source_fp32": {
+    "yp": {
+      "accuracy": 0.980874,
+      "precision_macro": 0.980899,
+      "recall_macro": 0.980862,
+      "f1_macro": 0.980873,
+      "specificity_macro": 0.980862,
+      "per_class": {
+        "no_yawn": {
+          "precision": 0.978349,
+          "recall": 0.983673,
+          "f1": 0.981004,
+          "specificity": 0.978052,
+          "support": 735
+        },
+        "yawn": {
+          "precision": 0.983448,
+          "recall": 0.978052,
+          "f1": 0.980743,
+          "specificity": 0.983673,
+          "support": 729
+        }
+      },
+      "confusion_matrix": [
+        [
+          723,
+          12
+        ],
+        [
+          16,
+          713
+        ]
+      ],
+      "confusion_matrix_labels": {
+        "rows": "thực tế",
+        "columns": "dự đoán",
+        "order": [
+          "no_yawn",
+          "yawn"
+        ]
+      },
+      "samples": 1464,
+      "roc_auc": 0.997262
+    },
+    "bigamma": {
+      "accuracy": 1.0,
+      "precision_macro": 1.0,
+      "recall_macro": 1.0,
+      "f1_macro": 1.0,
+      "specificity_macro": 1.0,
+      "per_class": {
+        "no_yawn": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "specificity": 1.0,
+          "support": 1072
+        },
+        "yawn": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "specificity": 1.0,
+          "support": 18
+        }
+      },
+      "confusion_matrix": [
+        [
+          1072,
+          0
+        ],
+        [
+          0,
+          18
+        ]
+      ],
+      "confusion_matrix_labels": {
+        "rows": "thực tế",
+        "columns": "dự đoán",
+        "order": [
+          "no_yawn",
+          "yawn"
+        ]
+      },
+      "samples": 1090,
+      "roc_auc": 1.0
+    }
+  },
+  "bigamma_test_roles_fp32": {
+    "no_yawn_behavior": {
+      "frames": 81,
+      "videos": 7,
+      "predicted_yawn_rate": 0.0,
+      "mean_p_yawn": 0.033592
+    },
+    "no_yawn_passenger": {
+      "frames": 257,
+      "videos": 11,
+      "predicted_yawn_rate": 0.0,
+      "mean_p_yawn": 0.02753
+    },
+    "no_yawn_phone": {
+      "frames": 256,
+      "videos": 30,
+      "predicted_yawn_rate": 0.0,
+      "mean_p_yawn": 0.036593
+    },
+    "no_yawn_safe_drive": {
+      "frames": 149,
+      "videos": 7,
+      "predicted_yawn_rate": 0.0,
+      "mean_p_yawn": 0.026868
+    },
+    "no_yawn_yawn_video_driver": {
+      "frames": 296,
+      "videos": 16,
+      "predicted_yawn_rate": 0.0,
+      "mean_p_yawn": 0.027065
+    },
+    "yawn_visible": {
+      "frames": 18,
+      "videos": 3,
+      "predicted_yawn_rate": 1.0,
+      "mean_p_yawn": 0.884821
+    }
+  },
+  "bigamma_test_roles_int8": {
+    "no_yawn_behavior": {
+      "frames": 81,
+      "videos": 7,
+      "predicted_yawn_rate": 0.0,
+      "mean_p_yawn": 0.033319
+    },
+    "no_yawn_passenger": {
+      "frames": 257,
+      "videos": 11,
+      "predicted_yawn_rate": 0.0,
+      "mean_p_yawn": 0.027638
+    },
+    "no_yawn_phone": {
+      "frames": 256,
+      "videos": 30,
+      "predicted_yawn_rate": 0.0,
+      "mean_p_yawn": 0.036709
+    },
+    "no_yawn_safe_drive": {
+      "frames": 149,
+      "videos": 7,
+      "predicted_yawn_rate": 0.0,
+      "mean_p_yawn": 0.026774
+    },
+    "no_yawn_yawn_video_driver": {
+      "frames": 296,
+      "videos": 16,
+      "predicted_yawn_rate": 0.0,
+      "mean_p_yawn": 0.027001
+    },
+    "yawn_visible": {
+      "frames": 18,
+      "videos": 3,
+      "predicted_yawn_rate": 1.0,
+      "mean_p_yawn": 0.885181
+    }
+  },
+  "covered_yawn_diagnostic_fp32": {
+    "tay_che_mieng_khi_ngap": {
+      "train": {
+        "frames": 1261,
+        "predicted_yawn_rate": 0.0
+      },
+      "val": {
+        "frames": 400,
+        "predicted_yawn_rate": 0.0
+      },
+      "test": {
+        "frames": 477,
+        "predicted_yawn_rate": 0.0
+      }
+    },
+    "mieng_mo_khong_phai_ngap_da_loai_khi_duyet": {
+      "train": {
+        "frames": 16,
+        "predicted_yawn_rate": 0.375
+      },
+      "val": {
+        "frames": 3,
+        "predicted_yawn_rate": 0.666667
+      },
+      "test": {
+        "frames": 10,
+        "predicted_yawn_rate": 0.6
+      }
+    }
+  },
+  "mar_baseline_bigamma_test": {
+    "threshold": 0.5,
+    "canh_bao": "VÒNG TRÒN: nhãn bigamma được tạo từ ngưỡng MAR (ngáp MAR ≥ 0,5; không ngáp MAR < 0,3/0,45/0,5) nên MAR đạt gần tuyệt đối theo cách xây dựng, không phải so sánh công bằng với CNN",
+    "accuracy": 1.0,
+    "precision_macro": 1.0,
+    "recall_macro": 1.0,
+    "f1_macro": 1.0,
+    "specificity_macro": 1.0,
+    "per_class": {
+      "no_yawn": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "specificity": 1.0,
+        "support": 1039
+      },
+      "yawn": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "specificity": 1.0,
+        "support": 18
+      }
+    },
+    "confusion_matrix": [
+      [
+        1039,
+        0
+      ],
+      [
+        0,
+        18
+      ]
+    ],
+    "samples": 1057
+  },
+  "diagnostics_note": "tay_che_mieng_khi_ngap: khung ngáp bị tay che (không huấn luyện); mieng_mo_khong_phai_ngap_da_loai_khi_duyet: 29 khung MAR cao bị loại khi duyệt tận mắt (nói/cười lộ răng, tay che một phần) — tập âm khó không phụ thuộc MAR, chia theo tập của video",
+  "int8_test_metrics": {
+    "accuracy": 0.983607,
+    "precision_macro": 0.983612,
+    "recall_macro": 0.983604,
+    "f1_macro": 0.983607
+  },
+  "int8_published": true,
+  "int8_decision": "INT8 đạt ngưỡng trên val từng nguồn và test từng nguồn giảm ≤ 2 điểm %.",
+  "split": {
+    "source": "bigamma (HuggingFace, gated) — VIDEO TỔNG HỢP DO AI SINH (VWU AI), không phải quay thật",
+    "datasets": {
+      "bigamma_yawn": "Yawning_due_to_fatigue_while_driving_inside_the_car: 93 video 6 s 1920×1080 24 fps; thư mục 1288 = video màu, 1295 = video xám kiểu hồng ngoại, cả hai đều là cảnh ngáp (không phải 2 lớp)",
+      "bigamma_safe_drive": "In_Cabin_Behavior_Driver_safe_drive: 49 video, chỉ làm mẫu âm",
+      "bigamma_phone": "Driver_Videos_Phone-Device_Distraction: 30 video (bỏ 30 bản mã hóa lại trùng lặp trong videos_20260817141018/task_files, tương quan khung ≈ 0,993), chỉ làm mẫu âm",
+      "bigamma_behavior": "In_Cabin_Human_Behavior_Video: 50 video, chỉ làm mẫu âm"
+    },
+    "face_selection": "MediaPipe FaceMesh static_image_mode, tối đa 2 mặt, sắp theo tâm x (f0 = mặt bên trái = ghế lái); vùng miệng cắt bằng dgcore.face_geometry.crop_regions('mouth'); bỏ vùng miệng < 40 px",
+    "labeling": {
+      "yawn_visible": "Ứng viên: khung người lái trong video ngáp có MAR ≥ 0,5 thuộc chuỗi ≥ 3 khung liên tiếp MAR ≥ 0,45; DUYỆT TẬN MẮT toàn bộ 120 ứng viên, loại 29 khung (lý do trong review_rejects.json)",
+      "no_yawn_yawn_video_driver": "Người lái trong video ngáp, t ≤ 0.8 s hoặc t ≥ 4.3 s, MAR < 0.3, cách mọi ứng viên > 0.5 s, lấy 1/3 khung",
+      "no_yawn_passenger": "Hành khách (f1) trong video ngáp, MAR < 0.45, lấy 1/3 khung",
+      "no_yawn_other_datasets": "Mọi mặt trong 3 dataset cabin còn lại (lấy 1/6 khung), MAR < 0.5",
+      "covered_yawn_diagnostic": "Người lái trong video ngáp, 2.0–3.6 s, không gần ứng viên: pha lấy tay che miệng khi ngáp. KHÔNG huấn luyện (miệng không nhìn thấy, gán 'ngáp' sẽ dạy mô hình coi tay che miệng là ngáp → báo nhầm khi hút thuốc/điện thoại); chỉ báo cáo tỷ lệ mô hình báo ngáp",
+      "excluded": "Các khung còn lại (vùng chuyển tiếp, MAR mơ hồ) không dùng"
+    },
+    "split": "Chia THEO NHÓM DANH TÍNH: nhúng khuôn mặt insightface buffalo_l (w600k_r50) trên 5 khung mỗi video, gộp video có mặt (lái hoặc khách) cosine ≥ ngưỡng bằng union-find; tìm ngẫu nhiên 20.000 phương án gán nhóm cho train/val/test gần 60/20/20 số khung ngáp và không ngáp, val/test mỗi tập ≥ 3 video có ngáp",
+    "split_cost": 0.025814,
+    "identity_groups": [
+      {
+        "identity_group": "i0",
+        "positives": 0,
+        "negatives": 584,
+        "positive_videos": 0,
+        "split": "train"
+      },
+      {
+        "identity_group": "i1",
+        "positives": 0,
+        "negatives": 175,
+        "positive_videos": 0,
+        "split": "val"
+      },
+      {
+        "identity_group": "i10",
+        "positives": 8,
+        "negatives": 404,
+        "positive_videos": 1,
+        "split": "test"
+      },
+      {
+        "identity_group": "i106",
+        "positives": 0,
+        "negatives": 6,
+        "positive_videos": 0,
+        "split": "train"
+      },
+      {
+        "identity_group": "i11",
+        "positives": 13,
+        "negatives": 178,
+        "positive_videos": 2,
+        "split": "train"
+      },
+      {
+        "identity_group": "i12",
+        "positives": 0,
+        "negatives": 434,
+        "positive_videos": 0,
+        "split": "train"
+      },
+      {
+        "identity_group": "i121",
+        "positives": 0,
+        "negatives": 2,
+        "positive_videos": 0,
+        "split": "train"
+      },
+      {
+        "identity_group": "i13",
+        "positives": 0,
+        "negatives": 171,
+        "positive_videos": 0,
+        "split": "test"
+      },
+      {
+        "identity_group": "i130",
+        "positives": 0,
+        "negatives": 12,
+        "positive_videos": 0,
+        "split": "train"
+      },
+      {
+        "identity_group": "i176",
+        "positives": 0,
+        "negatives": 6,
+        "positive_videos": 0,
+        "split": "train"
+      },
+      {
+        "identity_group": "i182",
+        "positives": 0,
+        "negatives": 3,
+        "positive_videos": 0,
+        "split": "train"
+      },
+      {
+        "identity_group": "i197",
+        "positives": 0,
+        "negatives": 2,
+        "positive_videos": 0,
+        "split": "train"
+      },
+      {
+        "identity_group": "i2",
+        "positives": 12,
+        "negatives": 294,
+        "positive_videos": 2,
+        "split": "train"
+      },
+      {
+        "identity_group": "i200",
+        "positives": 0,
+        "negatives": 2,
+        "positive_videos": 0,
+        "split": "train"
+      },
+      {
+        "identity_group": "i206",
+        "positives": 0,
+        "negatives": 10,
+        "positive_videos": 0,
+        "split": "train"
+      },
+      {
+        "identity_group": "i215",
+        "positives": 0,
+        "negatives": 3,
+        "positive_videos": 0,
+        "split": "train"
+      },
+      {
+        "identity_group": "i3",
+        "positives": 10,
+        "negatives": 208,
+        "positive_videos": 2,
+        "split": "test"
+      },
+      {
+        "identity_group": "i4",
+        "positives": 30,
+        "negatives": 305,
+        "positive_videos": 5,
+        "split": "train"
+      },
+      {
+        "identity_group": "i5",
+        "positives": 0,
+        "negatives": 449,
+        "positive_videos": 0,
+        "split": "train"
+      },
+      {
+        "identity_group": "i53",
+        "positives": 0,
+        "negatives": 4,
+        "positive_videos": 0,
+        "split": "train"
+      },
+      {
+        "identity_group": "i56",
+        "positives": 0,
+        "negatives": 1,
+        "positive_videos": 0,
+        "split": "train"
+      },
+      {
+        "identity_group": "i57",
+        "positives": 3,
+        "negatives": 175,
+        "positive_videos": 1,
+        "split": "val"
+      },
+      {
+        "identity_group": "i6",
+        "positives": 0,
+        "negatives": 333,
+        "positive_videos": 0,
+        "split": "train"
+      },
+      {
+        "identity_group": "i68",
+        "positives": 0,
+        "negatives": 3,
+        "positive_videos": 0,
+        "split": "train"
+      },
+      {
+        "identity_group": "i7",
+        "positives": 0,
+        "negatives": 368,
+        "positive_videos": 0,
+        "split": "train"
+      },
+      {
+        "identity_group": "i71",
+        "positives": 0,
+        "negatives": 2,
+        "positive_videos": 0,
+        "split": "train"
+      },
+      {
+        "identity_group": "i8",
+        "positives": 0,
+        "negatives": 379,
+        "positive_videos": 0,
+        "split": "val"
+      },
+      {
+        "identity_group": "i83",
+        "positives": 0,
+        "negatives": 1,
+        "positive_videos": 0,
+        "split": "train"
+      },
+      {
+        "identity_group": "i86",
+        "positives": 0,
+        "negatives": 3,
+        "positive_videos": 0,
+        "split": "train"
+      },
+      {
+        "identity_group": "i9",
+        "positives": 15,
+        "negatives": 343,
+        "positive_videos": 2,
+        "split": "val"
+      },
+      {
+        "identity_group": "phone_all",
+        "positives": 0,
+        "negatives": 256,
+        "positive_videos": 0,
+        "split": "test"
+      }
+    ],
+    "split_counts": {
+      "train": {
+        "frames": 3060,
+        "yawn": 55,
+        "no_yawn": 3005,
+        "videos": 121,
+        "videos_with_yawn": 9,
+        "identity_groups": 23,
+        "roles": {
+          "no_yawn_passenger": 1007,
+          "no_yawn_yawn_video_driver": 975,
+          "no_yawn_safe_drive": 642,
+          "no_yawn_behavior": 381,
+          "yawn_visible": 55
+        }
+      },
+      "val": {
+        "frames": 1090,
+        "yawn": 18,
+        "no_yawn": 1072,
+        "videos": 40,
+        "videos_with_yawn": 3,
+        "identity_groups": 4,
+        "roles": {
+          "no_yawn_yawn_video_driver": 364,
+          "no_yawn_passenger": 291,
+          "no_yawn_safe_drive": 249,
+          "no_yawn_behavior": 168,
+          "yawn_visible": 18
+        }
+      },
+      "test": {
+        "frames": 1057,
+        "yawn": 18,
+        "no_yawn": 1039,
+        "videos": 60,
+        "videos_with_yawn": 3,
+        "identity_groups": 4,
+        "roles": {
+          "no_yawn_yawn_video_driver": 296,
+          "no_yawn_passenger": 257,
+          "no_yawn_phone": 256,
+          "no_yawn_safe_drive": 149,
+          "no_yawn_behavior": 81,
+          "yawn_visible": 18
+        }
+      }
+    },
+    "covered_yawn_diagnostic_frames": {
+      "train": 1261,
+      "val": 400,
+      "test": 477
+    },
+    "seed": 20260914
+  },
+  "training": {
+    "learning_rate": 0.002,
+    "weight_decay": 0.02,
+    "label_smoothing": 0.05,
+    "batch_size": 128,
+    "max_epochs": 25,
+    "patience": 7,
+    "samples_per_epoch": 24000,
+    "train_mix": {
+      "yp": 0.55,
+      "bigamma_neg": 0.3,
+      "bigamma_pos": 0.15
+    },
+    "val_weights": {
+      "yp": 0.5,
+      "bigamma": 0.5
+    },
+    "best_epoch": 19,
+    "epochs_run": 25,
+    "train_samples": {
+      "yp_images": 6828,
+      "bigamma_frames": 3060,
+      "bigamma_yawn_frames": 55
+    }
+  },
+  "augmentation_train_only": "lật ngang, xoay ±15°, phóng/thu ±30%, dịch ±10%, hồng ngoại giả lập (20%), làm mờ Gauss/chuyển động (30%), giảm độ phân giải 2–4 lần (25%), tương phản/độ sáng/gamma, thiếu sáng, nhiễu Gauss",
+  "model_selection": "Điểm chọn = F1 macro val gộp có trọng số (yawning-people 0.5, bigamma 0.5); các kiến trúc cách mức cao nhất ≤ 0.003 coi là tương đương, ưu tiên INT8 đạt (accuracy và F1 val từng nguồn giảm ≤ 2 điểm %), rồi thời gian CPU bản triển khai nhanh nhất. Chỉ dùng val. Kết quả: small_cnn (điểm val 0.9904).",
+  "trained_at": "2026-09-15T01:11:39",
+  "seed": 20260914
+}

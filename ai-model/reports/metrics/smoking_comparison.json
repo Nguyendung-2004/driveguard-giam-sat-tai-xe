@@ -1,0 +1,62 @@
+{
+  "model": "smoking",
+  "selection": "Trong các kiến trúc có f1_macro trên val cách mức cao nhất không quá 0.01, chọn kiến trúc có ty_le_canh_bao_gia_nguong thấp nhất trên nguồn âm ngoài miền 'statefarm_val_drivers' (ảnh mặt tài xế thuộc tập val State Farm, không trùng tài xế test). Độ đo test và các nguồn ngoài miền còn lại chỉ để báo cáo",
+  "selected_architecture": "resnet18",
+  "latency_setup": "onnxruntime CPUExecutionProvider, batch 1, 4 luồng intra-op, trung vị 100 lần chạy sau 15 lần khởi động; máy dùng chung với tác vụ khác nên có dao động",
+  "rows": [
+    {
+      "architecture": "mobilenet_v3_large",
+      "label": "MobileNetV3-Large",
+      "parameters": 4204594,
+      "best_epoch": 4,
+      "epochs_run": 8,
+      "training_seconds": 205.3,
+      "val_accuracy": 0.8347,
+      "val_f1_macro": 0.7911,
+      "test_accuracy": 0.8126,
+      "test_precision_macro": 0.7492,
+      "test_recall_macro": 0.7689,
+      "test_f1_macro": 0.7578,
+      "cpu_ms_per_image": 2.51,
+      "onnx_fp32_size_mb": 16.03,
+      "onnx_vs_pytorch_max_abs_diff": 3.166496753692627e-06,
+      "selected": false
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "label": "EfficientNet-B0",
+      "parameters": 4010110,
+      "best_epoch": 6,
+      "epochs_run": 10,
+      "training_seconds": 436.1,
+      "val_accuracy": 0.8371,
+      "val_f1_macro": 0.7918,
+      "test_accuracy": 0.8612,
+      "test_precision_macro": 0.8135,
+      "test_recall_macro": 0.8125,
+      "test_f1_macro": 0.813,
+      "cpu_ms_per_image": 4.538,
+      "onnx_fp32_size_mb": 15.288,
+      "onnx_vs_pytorch_max_abs_diff": 2.86102294921875e-06,
+      "selected": false
+    },
+    {
+      "architecture": "resnet18",
+      "label": "ResNet18",
+      "parameters": 11177538,
+      "best_epoch": 5,
+      "epochs_run": 9,
+      "training_seconds": 141.5,
+      "val_accuracy": 0.8347,
+      "val_f1_macro": 0.7851,
+      "test_accuracy": 0.8351,
+      "test_precision_macro": 0.7773,
+      "test_recall_macro": 0.7936,
+      "test_f1_macro": 0.7847,
+      "cpu_ms_per_image": 7.168,
+      "onnx_fp32_size_mb": 42.63,
+      "onnx_vs_pytorch_max_abs_diff": 1.6391277313232422e-06,
+      "selected": true
+    }
+  ]
+}

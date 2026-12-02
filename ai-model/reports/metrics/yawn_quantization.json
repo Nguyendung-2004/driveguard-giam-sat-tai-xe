@@ -1,0 +1,543 @@
+{
+  "name": "yawn",
+  "version": "2.0.0",
+  "method": "onnxruntime quantize_static QDQ, trọng số QInt8; hiệu chỉnh 600 ảnh val yawning-people + 424 khung val bigamma; dừng khi accuracy và F1 val từng nguồn giảm ≤ 2 điểm %",
+  "selected_arch": "small_cnn",
+  "onnx_int8_published": true,
+  "decision": "INT8 đạt ngưỡng trên val từng nguồn và test từng nguồn giảm ≤ 2 điểm %.",
+  "models": [
+    {
+      "arch": "small_cnn",
+      "fp32_mb": 1.1247,
+      "int8_mb": 0.3089,
+      "test_fp32_by_source": {
+        "yp": {
+          "accuracy": 0.98429,
+          "precision_macro": 0.984301,
+          "recall_macro": 0.984287,
+          "f1_macro": 0.98429,
+          "specificity_macro": 0.984287,
+          "roc_auc": 0.998354,
+          "yawn_precision": 0.986264,
+          "yawn_recall": 0.982216,
+          "no_yawn_recall": 0.986357,
+          "samples": 1464
+        },
+        "bigamma": {
+          "accuracy": 1.0,
+          "precision_macro": 1.0,
+          "recall_macro": 1.0,
+          "f1_macro": 1.0,
+          "specificity_macro": 1.0,
+          "roc_auc": 1.0,
+          "yawn_precision": 1.0,
+          "yawn_recall": 1.0,
+          "no_yawn_recall": 1.0,
+          "samples": 1057
+        }
+      },
+      "test_int8_by_source": {
+        "yp": {
+          "accuracy": 0.983607,
+          "precision_macro": 0.983612,
+          "recall_macro": 0.983604,
+          "f1_macro": 0.983607,
+          "specificity_macro": 0.983604,
+          "roc_auc": 0.998344,
+          "yawn_precision": 0.984911,
+          "yawn_recall": 0.982216,
+          "no_yawn_recall": 0.984993,
+          "samples": 1464
+        },
+        "bigamma": {
+          "accuracy": 1.0,
+          "precision_macro": 1.0,
+          "recall_macro": 1.0,
+          "f1_macro": 1.0,
+          "specificity_macro": 1.0,
+          "roc_auc": 1.0,
+          "yawn_precision": 1.0,
+          "yawn_recall": 1.0,
+          "no_yawn_recall": 1.0,
+          "samples": 1057
+        }
+      },
+      "fp32_ms_per_frame_median": 1.6915,
+      "int8_ms_per_frame_median": 0.812,
+      "int8_config": "qdq_per_channel_minmax",
+      "int8_meets_threshold_on_val": true,
+      "attempts": [
+        {
+          "config": "qdq_per_channel_minmax",
+          "excluded_nodes": [],
+          "val_drop_by_source": {
+            "yp": {
+              "accuracy": 0.0,
+              "f1_macro": 0.0
+            },
+            "bigamma": {
+              "accuracy": 0.0,
+              "f1_macro": 0.0
+            }
+          },
+          "passed": true,
+          "path": "yawn_v2_small_cnn_int8_qdq_per_channel_minmax.onnx"
+        }
+      ]
+    },
+    {
+      "arch": "mobilenet_v3_small",
+      "fp32_mb": 5.8061,
+      "int8_mb": 3.441,
+      "test_fp32_by_source": {
+        "yp": {
+          "accuracy": 0.98429,
+          "precision_macro": 0.98429,
+          "recall_macro": 0.98429,
+          "f1_macro": 0.98429,
+          "specificity_macro": 0.98429,
+          "roc_auc": 0.998602,
+          "yawn_precision": 0.983607,
+          "yawn_recall": 0.984952,
+          "no_yawn_recall": 0.983629,
+          "samples": 1464
+        },
+        "bigamma": {
+          "accuracy": 0.998108,
+          "precision_macro": 0.99904,
+          "recall_macro": 0.944445,
+          "f1_macro": 0.970107,
+          "specificity_macro": 0.944445,
+          "roc_auc": 0.999893,
+          "yawn_precision": 1.0,
+          "yawn_recall": 0.888889,
+          "no_yawn_recall": 1.0,
+          "samples": 1057
+        }
+      },
+      "test_int8_by_source": {
+        "yp": {
+          "accuracy": 0.977459,
+          "precision_macro": 0.977672,
+          "recall_macro": 0.977445,
+          "f1_macro": 0.977456,
+          "specificity_macro": 0.977445,
+          "roc_auc": 0.997146,
+          "yawn_precision": 0.98743,
+          "yawn_recall": 0.967168,
+          "no_yawn_recall": 0.987722,
+          "samples": 1464
+        },
+        "bigamma": {
+          "accuracy": 0.99527,
+          "precision_macro": 0.964747,
+          "recall_macro": 0.888408,
+          "f1_macro": 0.923041,
+          "specificity_macro": 0.888408,
+          "roc_auc": 0.999786,
+          "yawn_precision": 0.933333,
+          "yawn_recall": 0.777778,
+          "no_yawn_recall": 0.999038,
+          "samples": 1057
+        }
+      },
+      "fp32_ms_per_frame_median": 0.4858,
+      "int8_ms_per_frame_median": 0.4713,
+      "int8_config": "qdq_per_channel_conv_only_exclude_first_last",
+      "int8_meets_threshold_on_val": false,
+      "attempts": [
+        {
+          "config": "qdq_per_channel_minmax",
+          "excluded_nodes": [],
+          "val_drop_by_source": {
+            "yp": {
+              "accuracy": 0.335383,
+              "f1_macro": 0.373731
+            },
+            "bigamma": {
+              "accuracy": 0.022936,
+              "f1_macro": 0.409042
+            }
+          },
+          "passed": false,
+          "path": "yawn_v2_mobilenet_v3_small_int8_qdq_per_channel_minmax.onnx"
+        },
+        {
+          "config": "qdq_per_channel_percentile",
+          "excluded_nodes": [],
+          "val_drop_by_source": {
+            "yp": {
+              "accuracy": 0.038252,
+              "f1_macro": 0.038357
+            },
+            "bigamma": {
+              "accuracy": 0.00367,
+              "f1_macro": 0.063431
+            }
+          },
+          "passed": false,
+          "path": "yawn_v2_mobilenet_v3_small_int8_qdq_per_channel_percentile.onnx"
+        },
+        {
+          "config": "qdq_per_channel_minmax_exclude_first_last",
+          "excluded_nodes": [
+            "/features/features.0/features.0.0/Conv",
+            "/classifier/classifier.3/Gemm"
+          ],
+          "val_drop_by_source": {
+            "yp": {
+              "accuracy": 0.327186,
+              "f1_macro": 0.364641
+            },
+            "bigamma": {
+              "accuracy": 0.024771,
+              "f1_macro": 0.441766
+            }
+          },
+          "passed": false,
+          "path": "yawn_v2_mobilenet_v3_small_int8_qdq_per_channel_minmax_exclude_first_last.onnx"
+        },
+        {
+          "config": "qdq_per_channel_entropy",
+          "excluded_nodes": [],
+          "val_drop_by_source": {
+            "yp": {
+              "accuracy": 0.335383,
+              "f1_macro": 0.373731
+            },
+            "bigamma": {
+              "accuracy": 0.022936,
+              "f1_macro": 0.409042
+            }
+          },
+          "passed": false,
+          "path": "yawn_v2_mobilenet_v3_small_int8_qdq_per_channel_entropy.onnx"
+        },
+        {
+          "config": "qdq_per_tensor_minmax",
+          "excluded_nodes": [],
+          "val_drop_by_source": {
+            "yp": {
+              "accuracy": 0.086749,
+              "f1_macro": 0.086767
+            },
+            "bigamma": {
+              "accuracy": 0.047706,
+              "f1_macro": 0.329466
+            }
+          },
+          "passed": false,
+          "path": "yawn_v2_mobilenet_v3_small_int8_qdq_per_tensor_minmax.onnx"
+        },
+        {
+          "config": "qdq_per_channel_conv_gemm_only",
+          "excluded_nodes": [],
+          "val_drop_by_source": {
+            "yp": {
+              "accuracy": 0.363388,
+              "f1_macro": 0.419191
+            },
+            "bigamma": {
+              "accuracy": 0.017431,
+              "f1_macro": 0.417448
+            }
+          },
+          "passed": false,
+          "path": "yawn_v2_mobilenet_v3_small_int8_qdq_per_channel_conv_gemm_only.onnx"
+        },
+        {
+          "config": "qdq_per_channel_percentile_symmetric_qint8",
+          "excluded_nodes": [],
+          "val_drop_by_source": {
+            "yp": {
+              "accuracy": 0.047815,
+              "f1_macro": 0.04793
+            },
+            "bigamma": {
+              "accuracy": 0.007339,
+              "f1_macro": 0.126862
+            }
+          },
+          "passed": false,
+          "path": "yawn_v2_mobilenet_v3_small_int8_qdq_per_channel_percentile_symmetric_qint8.onnx"
+        },
+        {
+          "config": "qdq_per_channel_conv_only_exclude_first_last",
+          "excluded_nodes": [
+            "/features/features.0/features.0.0/Conv",
+            "/classifier/classifier.3/Gemm"
+          ],
+          "val_drop_by_source": {
+            "yp": {
+              "accuracy": 0.012296,
+              "f1_macro": 0.012305
+            },
+            "bigamma": {
+              "accuracy": 0.002752,
+              "f1_macro": 0.046153
+            }
+          },
+          "passed": false,
+          "path": "yawn_v2_mobilenet_v3_small_int8_qdq_per_channel_conv_only_exclude_first_last.onnx"
+        }
+      ]
+    },
+    {
+      "arch": "resnet18",
+      "fp32_mb": 42.6059,
+      "int8_mb": 10.7657,
+      "test_fp32_by_source": {
+        "yp": {
+          "accuracy": 0.983607,
+          "precision_macro": 0.983612,
+          "recall_macro": 0.983604,
+          "f1_macro": 0.983607,
+          "specificity_macro": 0.983604,
+          "roc_auc": 0.998819,
+          "yawn_precision": 0.984911,
+          "yawn_recall": 0.982216,
+          "no_yawn_recall": 0.984993,
+          "samples": 1464
+        },
+        "bigamma": {
+          "accuracy": 0.998108,
+          "precision_macro": 0.99904,
+          "recall_macro": 0.944445,
+          "f1_macro": 0.970107,
+          "specificity_macro": 0.944445,
+          "roc_auc": 1.0,
+          "yawn_precision": 1.0,
+          "yawn_recall": 0.888889,
+          "no_yawn_recall": 1.0,
+          "samples": 1057
+        }
+      },
+      "test_int8_by_source": {
+        "yp": {
+          "accuracy": 0.98429,
+          "precision_macro": 0.984301,
+          "recall_macro": 0.984287,
+          "f1_macro": 0.98429,
+          "specificity_macro": 0.984287,
+          "roc_auc": 0.998838,
+          "yawn_precision": 0.986264,
+          "yawn_recall": 0.982216,
+          "no_yawn_recall": 0.986357,
+          "samples": 1464
+        },
+        "bigamma": {
+          "accuracy": 0.999054,
+          "precision_macro": 0.999519,
+          "recall_macro": 0.972222,
+          "f1_macro": 0.985474,
+          "specificity_macro": 0.972222,
+          "roc_auc": 1.0,
+          "yawn_precision": 1.0,
+          "yawn_recall": 0.944444,
+          "no_yawn_recall": 1.0,
+          "samples": 1057
+        }
+      },
+      "fp32_ms_per_frame_median": 5.7186,
+      "int8_ms_per_frame_median": 1.5376,
+      "int8_config": "qdq_per_channel_minmax",
+      "int8_meets_threshold_on_val": true,
+      "attempts": [
+        {
+          "config": "qdq_per_channel_minmax",
+          "excluded_nodes": [],
+          "val_drop_by_source": {
+            "yp": {
+              "accuracy": 0.000683,
+              "f1_macro": 0.000684
+            },
+            "bigamma": {
+              "accuracy": 0.0,
+              "f1_macro": 0.0
+            }
+          },
+          "passed": true,
+          "path": "yawn_v2_resnet18_int8_qdq_per_channel_minmax.onnx"
+        }
+      ]
+    },
+    {
+      "arch": "efficientnet_b0",
+      "fp32_mb": 15.2856,
+      "int8_mb": 4.6616,
+      "test_fp32_by_source": {
+        "yp": {
+          "accuracy": 0.986339,
+          "precision_macro": 0.986341,
+          "recall_macro": 0.986341,
+          "f1_macro": 0.986339,
+          "specificity_macro": 0.986341,
+          "roc_auc": 0.998875,
+          "yawn_precision": 0.984993,
+          "yawn_recall": 0.987688,
+          "no_yawn_recall": 0.984993,
+          "samples": 1464
+        },
+        "bigamma": {
+          "accuracy": 0.994324,
+          "precision_macro": 0.899036,
+          "recall_macro": 0.942519,
+          "f1_macro": 0.919608,
+          "specificity_macro": 0.942519,
+          "roc_auc": 0.998289,
+          "yawn_precision": 0.8,
+          "yawn_recall": 0.888889,
+          "no_yawn_recall": 0.99615,
+          "samples": 1057
+        }
+      },
+      "test_int8_by_source": {
+        "yp": {
+          "accuracy": 0.972678,
+          "precision_macro": 0.972978,
+          "recall_macro": 0.97266,
+          "f1_macro": 0.972673,
+          "specificity_macro": 0.97266,
+          "roc_auc": 0.997516,
+          "yawn_precision": 0.984572,
+          "yawn_recall": 0.960328,
+          "no_yawn_recall": 0.984993,
+          "samples": 1464
+        },
+        "bigamma": {
+          "accuracy": 0.989593,
+          "precision_macro": 0.994762,
+          "recall_macro": 0.694445,
+          "f1_macro": 0.777367,
+          "specificity_macro": 0.694445,
+          "roc_auc": 0.997166,
+          "yawn_precision": 1.0,
+          "yawn_recall": 0.388889,
+          "no_yawn_recall": 1.0,
+          "samples": 1057
+        }
+      },
+      "fp32_ms_per_frame_median": 2.676,
+      "int8_ms_per_frame_median": 7.2701,
+      "int8_config": "qdq_per_channel_percentile_symmetric_qint8",
+      "int8_meets_threshold_on_val": true,
+      "attempts": [
+        {
+          "config": "qdq_per_channel_minmax",
+          "excluded_nodes": [],
+          "val_drop_by_source": {
+            "yp": {
+              "accuracy": 0.019809,
+              "f1_macro": 0.019809
+            },
+            "bigamma": {
+              "accuracy": 0.015597,
+              "f1_macro": 0.177203
+            }
+          },
+          "passed": false,
+          "path": "yawn_v2_efficientnet_b0_int8_qdq_per_channel_minmax.onnx"
+        },
+        {
+          "config": "qdq_per_channel_percentile",
+          "excluded_nodes": [],
+          "val_drop_by_source": {
+            "yp": {
+              "accuracy": 0.006148,
+              "f1_macro": 0.006147
+            },
+            "bigamma": {
+              "accuracy": 0.002753,
+              "f1_macro": 0.045237
+            }
+          },
+          "passed": false,
+          "path": "yawn_v2_efficientnet_b0_int8_qdq_per_channel_percentile.onnx"
+        },
+        {
+          "config": "qdq_per_channel_minmax_exclude_first_last",
+          "excluded_nodes": [
+            "/features/features.0/features.0.0/Conv",
+            "/classifier/classifier.1/Gemm"
+          ],
+          "val_drop_by_source": {
+            "yp": {
+              "accuracy": 0.01571,
+              "f1_macro": 0.015711
+            },
+            "bigamma": {
+              "accuracy": 0.023854,
+              "f1_macro": 0.267327
+            }
+          },
+          "passed": false,
+          "path": "yawn_v2_efficientnet_b0_int8_qdq_per_channel_minmax_exclude_first_last.onnx"
+        },
+        {
+          "config": "qdq_per_channel_entropy",
+          "excluded_nodes": [],
+          "val_drop_by_source": {
+            "yp": {
+              "accuracy": 0.019809,
+              "f1_macro": 0.019809
+            },
+            "bigamma": {
+              "accuracy": 0.015597,
+              "f1_macro": 0.177203
+            }
+          },
+          "passed": false,
+          "path": "yawn_v2_efficientnet_b0_int8_qdq_per_channel_entropy.onnx"
+        },
+        {
+          "config": "qdq_per_tensor_minmax",
+          "excluded_nodes": [],
+          "val_drop_by_source": {
+            "yp": {
+              "accuracy": 0.118853,
+              "f1_macro": 0.120519
+            },
+            "bigamma": {
+              "accuracy": 0.015597,
+              "f1_macro": 0.489645
+            }
+          },
+          "passed": false,
+          "path": "yawn_v2_efficientnet_b0_int8_qdq_per_tensor_minmax.onnx"
+        },
+        {
+          "config": "qdq_per_channel_conv_gemm_only",
+          "excluded_nodes": [],
+          "val_drop_by_source": {
+            "yp": {
+              "accuracy": 0.019809,
+              "f1_macro": 0.019815
+            },
+            "bigamma": {
+              "accuracy": 0.020184,
+              "f1_macro": 0.199985
+            }
+          },
+          "passed": false,
+          "path": "yawn_v2_efficientnet_b0_int8_qdq_per_channel_conv_gemm_only.onnx"
+        },
+        {
+          "config": "qdq_per_channel_percentile_symmetric_qint8",
+          "excluded_nodes": [],
+          "val_drop_by_source": {
+            "yp": {
+              "accuracy": 0.01571,
+              "f1_macro": 0.015716
+            },
+            "bigamma": {
+              "accuracy": 0.000918,
+              "f1_macro": 0.01536
+            }
+          },
+          "passed": true,
+          "path": "yawn_v2_efficientnet_b0_int8_qdq_per_channel_percentile_symmetric_qint8.onnx"
+        }
+      ]
+    }
+  ]
+}

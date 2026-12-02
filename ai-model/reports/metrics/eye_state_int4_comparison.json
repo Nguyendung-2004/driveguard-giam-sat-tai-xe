@@ -1,0 +1,135 @@
+{
+  "model": "eye_state",
+  "spec_version": "2.0.0",
+  "method": "onnxruntime quantize_static QDQ per-channel; INT8 là file đang triển khai, INT4 lượng tử lại từ cùng file FP32 với cùng tập hiệu chỉnh trên val; độ chính xác test là trung bình có trọng số theo nguồn (trọng số val)",
+  "latency_setup": "CPUExecutionProvider, batch 1, 1 luồng, trung vị 200 lần chạy sau 20 lần khởi động",
+  "variants": {
+    "fp32": {
+      "file": "eye_state_fp32.onnx",
+      "size_mb": 42.6059,
+      "val_weighted_accuracy": 0.988782,
+      "test": {
+        "coe": {
+          "accuracy": 0.993028,
+          "f1_macro": 0.993028,
+          "samples": 3299
+        },
+        "mrl": {
+          "accuracy": 0.982423,
+          "f1_macro": 0.982361,
+          "samples": 16954
+        },
+        "ezra": {
+          "accuracy": 0.990476,
+          "f1_macro": 0.990323,
+          "samples": 525
+        }
+      },
+      "test_weighted_accuracy": 0.987745,
+      "agreement_with_fp32": 1.0,
+      "ms_per_frame_1_thread": 3.58
+    },
+    "int8": {
+      "file": "eye_state_int8.onnx",
+      "size_mb": 10.7657,
+      "val_weighted_accuracy": 0.988775,
+      "test": {
+        "coe": {
+          "accuracy": 0.993331,
+          "f1_macro": 0.993331,
+          "samples": 3299
+        },
+        "mrl": {
+          "accuracy": 0.982069,
+          "f1_macro": 0.982009,
+          "samples": 16954
+        },
+        "ezra": {
+          "accuracy": 0.990476,
+          "f1_macro": 0.990323,
+          "samples": 525
+        }
+      },
+      "test_weighted_accuracy": 0.987692,
+      "agreement_with_fp32": 0.999182,
+      "ms_per_frame_1_thread": 0.781
+    },
+    "int4_w4a8_minmax": {
+      "file": "eye_state_int4_w4a8_minmax.onnx",
+      "config": {
+        "name": "w4a8_minmax",
+        "weight": "QInt4",
+        "activation": "QUInt8",
+        "method": "MinMax"
+      },
+      "size_mb": 5.4427,
+      "val_weighted_accuracy": 0.986291,
+      "test": {
+        "coe": {
+          "accuracy": 0.994241,
+          "f1_macro": 0.994241,
+          "samples": 3299
+        },
+        "mrl": {
+          "accuracy": 0.97794,
+          "f1_macro": 0.97788,
+          "samples": 16954
+        },
+        "ezra": {
+          "accuracy": 0.988571,
+          "f1_macro": 0.988394,
+          "samples": 525
+        }
+      },
+      "test_weighted_accuracy": 0.985772,
+      "agreement_with_fp32": 0.993214,
+      "ms_per_frame_1_thread": 12.098
+    },
+    "int4_w4a8_percentile": {
+      "file": "eye_state_int4_w4a8_percentile.onnx",
+      "config": {
+        "name": "w4a8_percentile",
+        "weight": "QInt4",
+        "activation": "QUInt8",
+        "method": "Percentile"
+      },
+      "size_mb": 5.4427,
+      "val_weighted_accuracy": 0.987091,
+      "test": {
+        "coe": {
+          "accuracy": 0.993938,
+          "f1_macro": 0.993938,
+          "samples": 3299
+        },
+        "mrl": {
+          "accuracy": 0.978294,
+          "f1_macro": 0.978233,
+          "samples": 16954
+        },
+        "ezra": {
+          "accuracy": 0.988571,
+          "f1_macro": 0.988394,
+          "samples": 525
+        }
+      },
+      "test_weighted_accuracy": 0.985825,
+      "agreement_with_fp32": 0.993166,
+      "ms_per_frame_1_thread": 14.488
+    },
+    "int4_w4a4_minmax": {
+      "config": {
+        "name": "w4a4_minmax",
+        "weight": "QInt4",
+        "activation": "QUInt4",
+        "method": "MinMax",
+        "op_types": [
+          "Conv",
+          "Gemm",
+          "MatMul"
+        ]
+      },
+      "runnable": false,
+      "error": "[ONNXRuntimeError] : 10 : INVALID_GRAPH : This is an invalid model. Type Error: Type 'tensor(uint4)' of input parameter (/relu/Relu_output_0_q_to_dq) of operator (MaxPool) in node (/maxpool/MaxPool) is invalid."
+    }
+  }
+}
