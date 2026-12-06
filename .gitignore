@@ -1,6 +1,7 @@
 *.txt
 *.sh
 *.md
+!/README.md
 
 !taikhoan.txt
 !requirements.txt
