@@ -1,0 +1,61 @@
+{
+  "video": "sample_drive.mp4",
+  "fps": 15,
+  "frames": 300,
+  "segments": [
+    {
+      "kind": "normal",
+      "start_frame": 0,
+      "frames": 60,
+      "start_seconds": 0.0
+    },
+    {
+      "kind": "yawn",
+      "start_frame": 60,
+      "frames": 24,
+      "start_seconds": 4.0
+    },
+    {
+      "kind": "normal",
+      "start_frame": 84,
+      "frames": 15,
+      "start_seconds": 5.6
+    },
+    {
+      "kind": "yawn",
+      "start_frame": 99,
+      "frames": 24,
+      "start_seconds": 6.6
+    },
+    {
+      "kind": "normal",
+      "start_frame": 123,
+      "frames": 15,
+      "start_seconds": 8.2
+    },
+    {
+      "kind": "closed",
+      "start_frame": 138,
+      "frames": 51,
+      "start_seconds": 9.2
+    },
+    {
+      "kind": "normal",
+      "start_frame": 189,
+      "frames": 12,
+      "start_seconds": 12.6
+    },
+    {
+      "kind": "empty",
+      "start_frame": 201,
+      "frames": 84,
+      "start_seconds": 13.4
+    },
+    {
+      "kind": "normal",
+      "start_frame": 285,
+      "frames": 15,
+      "start_seconds": 19.0
+    }
+  ]
+}

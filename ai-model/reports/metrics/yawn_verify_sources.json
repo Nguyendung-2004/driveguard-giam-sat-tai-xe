@@ -1,0 +1,28 @@
+{
+  "name": "yawn",
+  "version": "3.0.0",
+  "loaded_by": "dgcore.preprocess.load_model_specs",
+  "onnx_int8": "yawn_int8.onnx",
+  "sources": {
+    "bigamma": {
+      "frames_in_manifest": 1057,
+      "frames_evaluated": 1057,
+      "faces_missing_now": 0,
+      "pipeline": "giải mã lại khung video → FaceMesh(static, tối đa 2 mặt, sắp theo x) → crop_regions('mouth') ảnh màu → prepare_batch → onnxruntime → softmax → signal_probabilities['yawn'] > 0,5",
+      "accuracy": {
+        "fp32": 0.999054,
+        "int8": 0.999054
+      },
+      "reported_accuracy": {
+        "fp32": 0.999054,
+        "int8": 0.999054
+      },
+      "difference_points": {
+        "fp32": 0.0,
+        "int8": 0.0
+      },
+      "note": "Báo cáo huấn luyện đọc vùng miệng PNG xám đã lưu (cv2 BGR→GRAY khi lưu); ở đây prepare_batch tự đổi BGR→GRAY nên kết quả phải trùng.",
+      "seconds": 36.9
+    }
+  }
+}

@@ -1,0 +1,2818 @@
+{
+  "backend": "uvicorn app.main:app cổng 8001, database driveguard (không chạy lại seed vì DB đã có dữ liệu)",
+  "device_key": "dgk_demo_001 (DG-EDGE-001, xe 51B-123.45, tài xế Trần Văn Bình)",
+  "source": "edge-client/data/demo/scenario.mp4 phát 15 khung/giây (--fps-limit 15), mô hình FP32",
+  "step3_normal_run": {
+    "tag": "backend",
+    "started_at": "2026-09-14T19:31:19",
+    "command": "C:\\Users\\Admin\\Music\\2026\\NgocDung\\.venv\\Scripts\\python.exe -m edge_client.main --source C:\\Users\\Admin\\Music\\2026\\NgocDung\\edge-client\\data\\demo\\scenario.mp4 --device-key dgk_demo_001 --api http://localhost:8001 --no-show --mute --precision fp32 --fps-limit 15 --log-file C:\\Users\\Admin\\Music\\2026\\NgocDung\\edge-client\\reports\\run_scenario_backend.log",
+    "edge_exit_code": 0,
+    "edge_wall_seconds": 109.69,
+    "outbox_leftover_before": 0,
+    "outbox_after": 0,
+    "outage": {
+      "planned": false,
+      "samples": []
+    },
+    "fleet_samples": [
+      {
+        "t": 0.0,
+        "device_status": "offline",
+        "trip_id": null,
+        "state": null,
+        "active_alerts": null,
+        "face_detected": null,
+        "ear": null,
+        "fps": null,
+        "latency_ms": null,
+        "model_version": null,
+        "telemetry_trip_id": null,
+        "updated_at": null,
+        "last_event_type": "drowsiness"
+      },
+      {
+        "t": 2.06,
+        "device_status": "offline",
+        "trip_id": null,
+        "state": null,
+        "active_alerts": null,
+        "face_detected": null,
+        "ear": null,
+        "fps": null,
+        "latency_ms": null,
+        "model_version": null,
+        "telemetry_trip_id": null,
+        "updated_at": null,
+        "last_event_type": "drowsiness"
+      },
+      {
+        "t": 4.08,
+        "device_status": "offline",
+        "trip_id": null,
+        "state": null,
+        "active_alerts": null,
+        "face_detected": null,
+        "ear": null,
+        "fps": null,
+        "latency_ms": null,
+        "model_version": null,
+        "telemetry_trip_id": null,
+        "updated_at": null,
+        "last_event_type": "drowsiness"
+      },
+      {
+        "t": 6.12,
+        "device_status": "online",
+        "trip_id": 156,
+        "state": null,
+        "active_alerts": null,
+        "face_detected": null,
+        "ear": null,
+        "fps": null,
+        "latency_ms": null,
+        "model_version": null,
+        "telemetry_trip_id": null,
+        "updated_at": null,
+        "last_event_type": "drowsiness"
+      },
+      {
+        "t": 8.14,
+        "device_status": "online",
+        "trip_id": 156,
+        "state": "calibrating",
+        "active_alerts": [],
+        "face_detected": true,
+        "ear": 0.3383,
+        "fps": 16.0,
+        "latency_ms": 4.9,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 156,
+        "updated_at": "2026-09-14T19:31:26",
+        "last_event_type": "drowsiness"
+      },
+      {
+        "t": 10.17,
+        "device_status": "online",
+        "trip_id": 156,
+        "state": "normal",
+        "active_alerts": [],
+        "face_detected": true,
+        "ear": 0.3446,
+        "fps": 15.3,
+        "latency_ms": 62.4,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 156,
+        "updated_at": "2026-09-14T19:31:28",
+        "last_event_type": "drowsiness"
+      },
+      {
+        "t": 12.2,
+        "device_status": "online",
+        "trip_id": 156,
+        "state": "normal",
+        "active_alerts": [],
+        "face_detected": true,
+        "ear": 0.3503,
+        "fps": 14.9,
+        "latency_ms": 5.1,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 156,
+        "updated_at": "2026-09-14T19:31:31",
+        "last_event_type": "drowsiness"
+      },
+      {
+        "t": 14.22,
+        "device_status": "online",
+        "trip_id": 156,
+        "state": "normal",
+        "active_alerts": [],
+        "face_detected": true,
+        "ear": 0.3393,
+        "fps": 15.8,
+        "latency_ms": 6.5,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 156,
+        "updated_at": "2026-09-14T19:31:33",
+        "last_event_type": "drowsiness"
+      },
+      {
+        "t": 16.25,
+        "device_status": "online",
+        "trip_id": 156,
+        "state": "normal",
+        "active_alerts": [],
+        "face_detected": true,
+        "ear": 0.3681,
+        "fps": 15.4,
+        "latency_ms": 37.7,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 156,
+        "updated_at": "2026-09-14T19:31:35",
+        "last_event_type": "drowsiness"
+      },
+      {
+        "t": 18.27,
+        "device_status": "online",
+        "trip_id": 156,
+        "state": "normal",
+        "active_alerts": [],
+        "face_detected": true,
+        "ear": 0.0179,
+        "fps": 15.8,
+        "latency_ms": 5.4,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 156,
+        "updated_at": "2026-09-14T19:31:37",
+        "last_event_type": "drowsiness"
+      },
+      {
+        "t": 20.3,
+        "device_status": "online",
+        "trip_id": 156,
+        "state": "level3",
+        "active_alerts": [
+          {
+            "event_type": "drowsiness",
+            "level": 3
+          }
+        ],
+        "face_detected": true,
+        "ear": 0.0375,
+        "fps": 13.6,
+        "latency_ms": 231.6,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 156,
+        "updated_at": "2026-09-14T19:31:39",
+        "last_event_type": "drowsiness"
+      },
+      {
+        "t": 22.31,
+        "device_status": "online",
+        "trip_id": 156,
+        "state": "level3",
+        "active_alerts": [
+          {
+            "event_type": "drowsiness",
+            "level": 3
+          }
+        ],
+        "face_detected": true,
+        "ear": 0.3019,
+        "fps": 15.8,
+        "latency_ms": 6.5,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 156,
+        "updated_at": "2026-09-14T19:31:41",
+        "last_event_type": "drowsiness"
+      },
+      {
+        "t": 24.34,
+        "device_status": "online",
+        "trip_id": 156,
+        "state": "normal",
+        "active_alerts": [],
+        "face_detected": true,
+        "ear": 0.4077,
+        "fps": 13.8,
+        "latency_ms": 6.3,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 156,
+        "updated_at": "2026-09-14T19:31:43",
+        "last_event_type": "drowsiness"
+      },
+      {
+        "t": 26.36,
+        "device_status": "online",
+        "trip_id": 156,
+        "state": "normal",
+        "active_alerts": [],
+        "face_detected": true,
+        "ear": 0.2725,
+        "fps": 16.6,
+        "latency_ms": 8.1,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 156,
+        "updated_at": "2026-09-14T19:31:45",
+        "last_event_type": "drowsiness"
+      },
+      {
+        "t": 28.38,
+        "device_status": "online",
+        "trip_id": 156,
+        "state": "normal",
+        "active_alerts": [],
+        "face_detected": true,
+        "ear": 0.4229,
+        "fps": 15.2,
+        "latency_ms": 4.9,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 156,
+        "updated_at": "2026-09-14T19:31:47",
+        "last_event_type": "drowsiness"
+      },
+      {
+        "t": 30.41,
+        "device_status": "online",
+        "trip_id": 156,
+        "state": "normal",
+        "active_alerts": [],
+        "face_detected": true,
+        "ear": 0.3175,
+        "fps": 15.8,
+        "latency_ms": 43.0,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 156,
+        "updated_at": "2026-09-14T19:31:49",
+        "last_event_type": "drowsiness"
+      },
+      {
+        "t": 32.42,
+        "device_status": "online",
+        "trip_id": 156,
+        "state": "normal",
+        "active_alerts": [],
+        "face_detected": true,
+        "ear": 0.5074,
+        "fps": 15.6,
+        "latency_ms": 6.8,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 156,
+        "updated_at": "2026-09-14T19:31:51",
+        "last_event_type": "drowsiness"
+      },
+      {
+        "t": 34.45,
+        "device_status": "online",
+        "trip_id": 156,
+        "state": "normal",
+        "active_alerts": [],
+        "face_detected": true,
+        "ear": 0.2975,
+        "fps": 15.7,
+        "latency_ms": 5.1,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 156,
+        "updated_at": "2026-09-14T19:31:53",
+        "last_event_type": "drowsiness"
+      },
+      {
+        "t": 36.47,
+        "device_status": "online",
+        "trip_id": 156,
+        "state": "normal",
+        "active_alerts": [],
+        "face_detected": true,
+        "ear": 0.3689,
+        "fps": 14.1,
+        "latency_ms": 6.2,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 156,
+        "updated_at": "2026-09-14T19:31:55",
+        "last_event_type": "yawning"
+      },
+      {
+        "t": 38.5,
+        "device_status": "online",
+        "trip_id": 156,
+        "state": "level1",
+        "active_alerts": [
+          {
+            "event_type": "drowsiness",
+            "level": 1
+          },
+          {
+            "event_type": "yawning",
+            "level": 1
+          }
+        ],
+        "face_detected": true,
+        "ear": 0.3379,
+        "fps": 16.9,
+        "latency_ms": 56.4,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 156,
+        "updated_at": "2026-09-14T19:31:57",
+        "last_event_type": "yawning"
+      },
+      {
+        "t": 40.62,
+        "device_status": "online",
+        "trip_id": 156,
+        "state": "level1",
+        "active_alerts": [
+          {
+            "event_type": "drowsiness",
+            "level": 1
+          },
+          {
+            "event_type": "yawning",
+            "level": 1
+          }
+        ],
+        "face_detected": true,
+        "ear": 0.2594,
+        "fps": 16.0,
+        "latency_ms": 6.9,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 156,
+        "updated_at": "2026-09-14T19:31:59",
+        "last_event_type": "yawning"
+      },
+      {
+        "t": 42.67,
+        "device_status": "online",
+        "trip_id": 156,
+        "state": "level1",
+        "active_alerts": [
+          {
+            "event_type": "drowsiness",
+            "level": 1
+          },
+          {
+            "event_type": "yawning",
+            "level": 1
+          }
+        ],
+        "face_detected": true,
+        "ear": 0.3196,
+        "fps": 15.3,
+        "latency_ms": 5.9,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 156,
+        "updated_at": "2026-09-14T19:32:01",
+        "last_event_type": "yawning"
+      },
+      {
+        "t": 44.7,
+        "device_status": "online",
+        "trip_id": 156,
+        "state": "level1",
+        "active_alerts": [
+          {
+            "event_type": "drowsiness",
+            "level": 1
+          },
+          {
+            "event_type": "yawning",
+            "level": 1
+          }
+        ],
+        "face_detected": true,
+        "ear": 0.3568,
+        "fps": 15.5,
+        "latency_ms": 149.0,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 156,
+        "updated_at": "2026-09-14T19:32:03",
+        "last_event_type": "yawning"
+      },
+      {
+        "t": 46.72,
+        "device_status": "online",
+        "trip_id": 156,
+        "state": "level1",
+        "active_alerts": [
+          {
+            "event_type": "drowsiness",
+            "level": 1
+          },
+          {
+            "event_type": "yawning",
+            "level": 1
+          }
+        ],
+        "face_detected": true,
+        "ear": 0.4408,
+        "fps": 15.4,
+        "latency_ms": 5.2,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 156,
+        "updated_at": "2026-09-14T19:32:05",
+        "last_event_type": "yawning"
+      },
+      {
+        "t": 48.75,
+        "device_status": "online",
+        "trip_id": 156,
+        "state": "level2",
+        "active_alerts": [
+          {
+            "event_type": "hands_off_wheel",
+            "level": 2
+          },
+          {
+            "event_type": "yawning",
+            "level": 1
+          }
+        ],
+        "face_detected": false,
+        "ear": null,
+        "fps": 14.8,
+        "latency_ms": 92.6,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 156,
+        "updated_at": "2026-09-14T19:32:07",
+        "last_event_type": "hands_off_wheel"
+      },
+      {
+        "t": 50.77,
+        "device_status": "online",
+        "trip_id": 156,
+        "state": "level2",
+        "active_alerts": [
+          {
+            "event_type": "yawning",
+            "level": 2
+          }
+        ],
+        "face_detected": true,
+        "ear": 0.3297,
+        "fps": 14.7,
+        "latency_ms": 5.4,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 156,
+        "updated_at": "2026-09-14T19:32:09",
+        "last_event_type": "hands_off_wheel"
+      },
+      {
+        "t": 52.8,
+        "device_status": "online",
+        "trip_id": 156,
+        "state": "level2",
+        "active_alerts": [
+          {
+            "event_type": "yawning",
+            "level": 2
+          }
+        ],
+        "face_detected": true,
+        "ear": 0.4718,
+        "fps": 15.1,
+        "latency_ms": 55.7,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 156,
+        "updated_at": "2026-09-14T19:32:11",
+        "last_event_type": "hands_off_wheel"
+      },
+      {
+        "t": 54.83,
+        "device_status": "online",
+        "trip_id": 156,
+        "state": "level2",
+        "active_alerts": [
+          {
+            "event_type": "head_turned",
+            "level": 1
+          },
+          {
+            "event_type": "yawning",
+            "level": 2
+          }
+        ],
+        "face_detected": false,
+        "ear": null,
+        "fps": 13.9,
+        "latency_ms": 206.0,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 156,
+        "updated_at": "2026-09-14T19:32:13",
+        "last_event_type": "hands_off_wheel"
+      },
+      {
+        "t": 56.94,
+        "device_status": "online",
+        "trip_id": 156,
+        "state": "level2",
+        "active_alerts": [
+          {
+            "event_type": "head_turned",
+            "level": 2
+          },
+          {
+            "event_type": "hands_off_wheel",
+            "level": 2
+          },
+          {
+            "event_type": "yawning",
+            "level": 2
+          }
+        ],
+        "face_detected": true,
+        "ear": 0.2911,
+        "fps": 16.0,
+        "latency_ms": 7.9,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 156,
+        "updated_at": "2026-09-14T19:32:16",
+        "last_event_type": "hands_off_wheel"
+      },
+      {
+        "t": 59.0,
+        "device_status": "online",
+        "trip_id": 156,
+        "state": "level3",
+        "active_alerts": [
+          {
+            "event_type": "head_turned",
+            "level": 3
+          },
+          {
+            "event_type": "yawning",
+            "level": 2
+          }
+        ],
+        "face_detected": true,
+        "ear": 0.3276,
+        "fps": 15.4,
+        "latency_ms": 6.2,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 156,
+        "updated_at": "2026-09-14T19:32:18",
+        "last_event_type": "head_turned"
+      },
+      {
+        "t": 61.03,
+        "device_status": "online",
+        "trip_id": 156,
+        "state": "level2",
+        "active_alerts": [
+          {
+            "event_type": "yawning",
+            "level": 2
+          }
+        ],
+        "face_detected": true,
+        "ear": 0.4325,
+        "fps": 15.4,
+        "latency_ms": 5.3,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 156,
+        "updated_at": "2026-09-14T19:32:20",
+        "last_event_type": "head_turned"
+      },
+      {
+        "t": 63.06,
+        "device_status": "online",
+        "trip_id": 156,
+        "state": "level2",
+        "active_alerts": [
+          {
+            "event_type": "yawning",
+            "level": 2
+          }
+        ],
+        "face_detected": false,
+        "ear": null,
+        "fps": 15.7,
+        "latency_ms": 2.2,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 156,
+        "updated_at": "2026-09-14T19:32:22",
+        "last_event_type": "head_turned"
+      },
+      {
+        "t": 65.08,
+        "device_status": "online",
+        "trip_id": 156,
+        "state": "level2",
+        "active_alerts": [
+          {
+            "event_type": "yawning",
+            "level": 2
+          }
+        ],
+        "face_detected": false,
+        "ear": null,
+        "fps": 15.1,
+        "latency_ms": 3.5,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 156,
+        "updated_at": "2026-09-14T19:32:24",
+        "last_event_type": "head_turned"
+      },
+      {
+        "t": 67.11,
+        "device_status": "online",
+        "trip_id": 156,
+        "state": "level2",
+        "active_alerts": [
+          {
+            "event_type": "yawning",
+            "level": 2
+          }
+        ],
+        "face_detected": true,
+        "ear": 0.204,
+        "fps": 14.5,
+        "latency_ms": 6.8,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 156,
+        "updated_at": "2026-09-14T19:32:26",
+        "last_event_type": "head_turned"
+      },
+      {
+        "t": 69.14,
+        "device_status": "online",
+        "trip_id": 156,
+        "state": "level2",
+        "active_alerts": [
+          {
+            "event_type": "yawning",
+            "level": 2
+          }
+        ],
+        "face_detected": true,
+        "ear": 0.2565,
+        "fps": 14.7,
+        "latency_ms": 64.4,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 156,
+        "updated_at": "2026-09-14T19:32:28",
+        "last_event_type": "head_turned"
+      },
+      {
+        "t": 71.27,
+        "device_status": "online",
+        "trip_id": 156,
+        "state": "level2",
+        "active_alerts": [
+          {
+            "event_type": "phone_usage",
+            "level": 2
+          },
+          {
+            "event_type": "yawning",
+            "level": 2
+          }
+        ],
+        "face_detected": false,
+        "ear": null,
+        "fps": 15.5,
+        "latency_ms": 14.5,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 156,
+        "updated_at": "2026-09-14T19:32:30",
+        "last_event_type": "drowsiness"
+      },
+      {
+        "t": 73.28,
+        "device_status": "online",
+        "trip_id": 156,
+        "state": "level3",
+        "active_alerts": [
+          {
+            "event_type": "phone_usage",
+            "level": 3
+          },
+          {
+            "event_type": "no_face",
+            "level": 1
+          },
+          {
+            "event_type": "yawning",
+            "level": 2
+          }
+        ],
+        "face_detected": false,
+        "ear": null,
+        "fps": 15.0,
+        "latency_ms": 3.4,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 156,
+        "updated_at": "2026-09-14T19:32:32",
+        "last_event_type": "drowsiness"
+      },
+      {
+        "t": 75.3,
+        "device_status": "online",
+        "trip_id": 156,
+        "state": "level2",
+        "active_alerts": [
+          {
+            "event_type": "no_face",
+            "level": 1
+          },
+          {
+            "event_type": "yawning",
+            "level": 2
+          }
+        ],
+        "face_detected": false,
+        "ear": null,
+        "fps": 15.1,
+        "latency_ms": 1.9,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 156,
+        "updated_at": "2026-09-14T19:32:34",
+        "last_event_type": "drowsiness"
+      },
+      {
+        "t": 77.33,
+        "device_status": "online",
+        "trip_id": 156,
+        "state": "level2",
+        "active_alerts": [
+          {
+            "event_type": "no_face",
+            "level": 1
+          },
+          {
+            "event_type": "yawning",
+            "level": 2
+          }
+        ],
+        "face_detected": false,
+        "ear": null,
+        "fps": 14.9,
+        "latency_ms": 8.1,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 156,
+        "updated_at": "2026-09-14T19:32:36",
+        "last_event_type": "drowsiness"
+      },
+      {
+        "t": 79.34,
+        "device_status": "online",
+        "trip_id": 156,
+        "state": "level2",
+        "active_alerts": [
+          {
+            "event_type": "no_face",
+            "level": 2
+          },
+          {
+            "event_type": "yawning",
+            "level": 2
+          }
+        ],
+        "face_detected": false,
+        "ear": null,
+        "fps": 15.0,
+        "latency_ms": 8.9,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 156,
+        "updated_at": "2026-09-14T19:32:38",
+        "last_event_type": "drowsiness"
+      },
+      {
+        "t": 81.38,
+        "device_status": "online",
+        "trip_id": 156,
+        "state": "level2",
+        "active_alerts": [
+          {
+            "event_type": "drinking",
+            "level": 1
+          },
+          {
+            "event_type": "no_face",
+            "level": 2
+          },
+          {
+            "event_type": "yawning",
+            "level": 2
+          }
+        ],
+        "face_detected": false,
+        "ear": null,
+        "fps": 14.9,
+        "latency_ms": 2.2,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 156,
+        "updated_at": "2026-09-14T19:32:40",
+        "last_event_type": "drinking"
+      },
+      {
+        "t": 83.41,
+        "device_status": "online",
+        "trip_id": 156,
+        "state": "level2",
+        "active_alerts": [
+          {
+            "event_type": "drinking",
+            "level": 1
+          },
+          {
+            "event_type": "no_face",
+            "level": 2
+          },
+          {
+            "event_type": "yawning",
+            "level": 2
+          }
+        ],
+        "face_detected": false,
+        "ear": null,
+        "fps": 14.5,
+        "latency_ms": 57.1,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 156,
+        "updated_at": "2026-09-14T19:32:42",
+        "last_event_type": "drinking"
+      },
+      {
+        "t": 85.42,
+        "device_status": "online",
+        "trip_id": 156,
+        "state": "level2",
+        "active_alerts": [
+          {
+            "event_type": "no_face",
+            "level": 2
+          },
+          {
+            "event_type": "yawning",
+            "level": 2
+          }
+        ],
+        "face_detected": false,
+        "ear": null,
+        "fps": 15.9,
+        "latency_ms": 6.4,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 156,
+        "updated_at": "2026-09-14T19:32:44",
+        "last_event_type": "drinking"
+      },
+      {
+        "t": 87.45,
+        "device_status": "online",
+        "trip_id": 156,
+        "state": "level2",
+        "active_alerts": [
+          {
+            "event_type": "no_face",
+            "level": 2
+          },
+          {
+            "event_type": "yawning",
+            "level": 2
+          }
+        ],
+        "face_detected": false,
+        "ear": null,
+        "fps": 15.1,
+        "latency_ms": 2.3,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 156,
+        "updated_at": "2026-09-14T19:32:46",
+        "last_event_type": "drinking"
+      },
+      {
+        "t": 89.48,
+        "device_status": "online",
+        "trip_id": 156,
+        "state": "level2",
+        "active_alerts": [
+          {
+            "event_type": "hands_off_wheel",
+            "level": 2
+          },
+          {
+            "event_type": "no_face",
+            "level": 2
+          },
+          {
+            "event_type": "yawning",
+            "level": 2
+          }
+        ],
+        "face_detected": false,
+        "ear": null,
+        "fps": 15.1,
+        "latency_ms": 1.9,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 156,
+        "updated_at": "2026-09-14T19:32:48",
+        "last_event_type": "drinking"
+      },
+      {
+        "t": 91.5,
+        "device_status": "online",
+        "trip_id": 156,
+        "state": "level2",
+        "active_alerts": [
+          {
+            "event_type": "hands_off_wheel",
+            "level": 2
+          },
+          {
+            "event_type": "no_face",
+            "level": 2
+          },
+          {
+            "event_type": "yawning",
+            "level": 2
+          }
+        ],
+        "face_detected": false,
+        "ear": null,
+        "fps": 14.9,
+        "latency_ms": 14.0,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 156,
+        "updated_at": "2026-09-14T19:32:50",
+        "last_event_type": "drinking"
+      },
+      {
+        "t": 93.53,
+        "device_status": "online",
+        "trip_id": 156,
+        "state": "level3",
+        "active_alerts": [
+          {
+            "event_type": "hands_off_wheel",
+            "level": 3
+          },
+          {
+            "event_type": "no_face",
+            "level": 2
+          },
+          {
+            "event_type": "yawning",
+            "level": 2
+          }
+        ],
+        "face_detected": false,
+        "ear": null,
+        "fps": 14.9,
+        "latency_ms": 15.1,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 156,
+        "updated_at": "2026-09-14T19:32:52",
+        "last_event_type": "hands_off_wheel"
+      },
+      {
+        "t": 95.55,
+        "device_status": "online",
+        "trip_id": 156,
+        "state": "level2",
+        "active_alerts": [
+          {
+            "event_type": "drowsiness",
+            "level": 1
+          },
+          {
+            "event_type": "yawning",
+            "level": 2
+          }
+        ],
+        "face_detected": true,
+        "ear": 0.4211,
+        "fps": 15.1,
+        "latency_ms": 6.2,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 156,
+        "updated_at": "2026-09-14T19:32:54",
+        "last_event_type": "hands_off_wheel"
+      },
+      {
+        "t": 97.56,
+        "device_status": "online",
+        "trip_id": 156,
+        "state": "level2",
+        "active_alerts": [
+          {
+            "event_type": "drowsiness",
+            "level": 1
+          },
+          {
+            "event_type": "yawning",
+            "level": 2
+          }
+        ],
+        "face_detected": true,
+        "ear": 0.4687,
+        "fps": 15.5,
+        "latency_ms": 25.4,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 156,
+        "updated_at": "2026-09-14T19:32:56",
+        "last_event_type": "drowsiness"
+      },
+      {
+        "t": 99.59,
+        "device_status": "online",
+        "trip_id": 156,
+        "state": "level2",
+        "active_alerts": [
+          {
+            "event_type": "drowsiness",
+            "level": 1
+          },
+          {
+            "event_type": "yawning",
+            "level": 2
+          }
+        ],
+        "face_detected": true,
+        "ear": 0.2614,
+        "fps": 15.5,
+        "latency_ms": 5.1,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 156,
+        "updated_at": "2026-09-14T19:32:58",
+        "last_event_type": "drowsiness"
+      },
+      {
+        "t": 101.61,
+        "device_status": "online",
+        "trip_id": 156,
+        "state": "level2",
+        "active_alerts": [
+          {
+            "event_type": "drowsiness",
+            "level": 1
+          },
+          {
+            "event_type": "yawning",
+            "level": 2
+          }
+        ],
+        "face_detected": true,
+        "ear": 0.4554,
+        "fps": 15.9,
+        "latency_ms": 5.2,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 156,
+        "updated_at": "2026-09-14T19:33:00",
+        "last_event_type": "drowsiness"
+      },
+      {
+        "t": 103.62,
+        "device_status": "online",
+        "trip_id": 156,
+        "state": "level2",
+        "active_alerts": [
+          {
+            "event_type": "drowsiness",
+            "level": 1
+          },
+          {
+            "event_type": "yawning",
+            "level": 2
+          }
+        ],
+        "face_detected": true,
+        "ear": 0.402,
+        "fps": 15.6,
+        "latency_ms": 5.0,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 156,
+        "updated_at": "2026-09-14T19:33:03",
+        "last_event_type": "drowsiness"
+      },
+      {
+        "t": 105.64,
+        "device_status": "online",
+        "trip_id": 156,
+        "state": "level2",
+        "active_alerts": [
+          {
+            "event_type": "drowsiness",
+            "level": 1
+          },
+          {
+            "event_type": "yawning",
+            "level": 2
+          }
+        ],
+        "face_detected": true,
+        "ear": 0.3516,
+        "fps": 14.5,
+        "latency_ms": 140.3,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 156,
+        "updated_at": "2026-09-14T19:33:05",
+        "last_event_type": "drowsiness"
+      },
+      {
+        "t": 107.67,
+        "device_status": "online",
+        "trip_id": 156,
+        "state": "level2",
+        "active_alerts": [
+          {
+            "event_type": "drowsiness",
+            "level": 1
+          },
+          {
+            "event_type": "yawning",
+            "level": 2
+          }
+        ],
+        "face_detected": true,
+        "ear": 0.3309,
+        "fps": 15.6,
+        "latency_ms": 32.9,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 156,
+        "updated_at": "2026-09-14T19:33:07",
+        "last_event_type": "drowsiness"
+      }
+    ],
+    "fleet_samples_with_telemetry": 50,
+    "fleet_states_seen": [
+      "calibrating",
+      "level1",
+      "level2",
+      "level3",
+      "normal"
+    ],
+    "trips": [
+      {
+        "id": 156,
+        "status": "completed",
+        "started_at": "2026-09-14T19:31:25",
+        "ended_at": "2026-09-14T19:33:07",
+        "event_count": 13,
+        "max_level": 3,
+        "driver": {
+          "id": 1,
+          "full_name": "Trần Văn Bình"
+        },
+        "vehicle": {
+          "id": 1,
+          "plate_number": "51B-123.45"
+        },
+        "api_events": 13
+      }
+    ],
+    "events_in_db": 13,
+    "events_logged_by_edge": 13,
+    "local_alerts_logged_by_edge": 21,
+    "unique_client_event_ids": 13,
+    "duplicate_client_event_ids_global": [],
+    "events": [
+      {
+        "id": 598,
+        "trip_id": 156,
+        "event_type": "drowsiness",
+        "event_label": "Buồn ngủ",
+        "level": 3,
+        "level_label": "Nguy hiểm",
+        "confidence": 0.9364,
+        "duration_seconds": 3.0,
+        "started_at": "2026-09-14T19:31:30",
+        "created_at": "2026-09-14T19:31:39",
+        "client_event_id": "e288c257-5cef-46e9-942a-f233ef1140b6",
+        "snapshot": {
+          "url": "/uploads/snapshots/2026/09/0739506142974049a6a15ef708f89c31.jpg",
+          "status": 200,
+          "content_type": "image/jpeg",
+          "bytes": 35683,
+          "jpeg": true
+        },
+        "metrics": {
+          "ear": 0.0391,
+          "yaw": 2.29,
+          "pitch": 7.73,
+          "perclos": 0.2312,
+          "eye_closed_prob": 0.9805,
+          "eye_closed_seconds": 3.0
+        }
+      },
+      {
+        "id": 599,
+        "trip_id": 156,
+        "event_type": "yawning",
+        "event_label": "Ngáp nhiều lần",
+        "level": 1,
+        "level_label": "Nhắc nhở",
+        "confidence": 0.8808,
+        "duration_seconds": 7.733,
+        "started_at": "2026-09-14T19:31:41",
+        "created_at": "2026-09-14T19:31:56",
+        "client_event_id": "7fb0c3f9-c5aa-4e4e-91f5-a01204159859",
+        "snapshot": {
+          "url": "/uploads/snapshots/2026/09/98d85034dd1f475dafab7a63854f56fe.jpg",
+          "status": 200,
+          "content_type": "image/jpeg",
+          "bytes": 21399,
+          "jpeg": true
+        },
+        "metrics": {
+          "ear": 0.2969,
+          "mar": 1.1048,
+          "yawn_prob": 0.9715,
+          "yawn_count": 2
+        }
+      },
+      {
+        "id": 600,
+        "trip_id": 156,
+        "event_type": "drowsiness",
+        "event_label": "Buồn ngủ",
+        "level": 1,
+        "level_label": "Nhắc nhở",
+        "confidence": 0.5416,
+        "duration_seconds": 11.133,
+        "started_at": "2026-09-14T19:31:49",
+        "created_at": "2026-09-14T19:32:07",
+        "client_event_id": "40f2d9b5-10b5-43f4-ba4e-a3bf4b3e25e4",
+        "snapshot": {
+          "url": "/uploads/snapshots/2026/09/a86c2db9d5e24b2fb5dcecfda1c877fb.jpg",
+          "status": 200,
+          "content_type": "image/jpeg",
+          "bytes": 36184,
+          "jpeg": true
+        },
+        "metrics": {
+          "ear": 0.3046,
+          "yaw": -1.56,
+          "pitch": 4.81,
+          "perclos": 0.1689,
+          "eye_closed_prob": 0.0213,
+          "eye_closed_seconds": 0.0
+        }
+      },
+      {
+        "id": 601,
+        "trip_id": 156,
+        "event_type": "yawning",
+        "event_label": "Ngáp nhiều lần",
+        "level": 2,
+        "level_label": "Cảnh báo",
+        "confidence": 0.8882,
+        "duration_seconds": 19.667,
+        "started_at": "2026-09-14T19:31:41",
+        "created_at": "2026-09-14T19:32:08",
+        "client_event_id": "83c46813-c259-46e7-9b81-710723f08d44",
+        "snapshot": {
+          "url": "/uploads/snapshots/2026/09/2fe1582a84234f18964e0b0b1faa34ea.jpg",
+          "status": 200,
+          "content_type": "image/jpeg",
+          "bytes": 26122,
+          "jpeg": true
+        },
+        "metrics": {
+          "ear": 0.4411,
+          "mar": 1.2752,
+          "yawn_prob": 0.9717,
+          "yawn_count": 4
+        }
+      },
+      {
+        "id": 602,
+        "trip_id": 156,
+        "event_type": "hands_off_wheel",
+        "event_label": "Rời tay khỏi vô lăng",
+        "level": 2,
+        "level_label": "Cảnh báo",
+        "confidence": 0.7865,
+        "duration_seconds": 2.267,
+        "started_at": "2026-09-14T19:31:59",
+        "created_at": "2026-09-14T19:32:08",
+        "client_event_id": "7b0cedba-542b-4d0c-8647-5e14f576a974",
+        "snapshot": {
+          "url": "/uploads/snapshots/2026/09/7686b3184793400e950b085868fd5d45.jpg",
+          "status": 200,
+          "content_type": "image/jpeg",
+          "bytes": 36412,
+          "jpeg": true
+        },
+        "metrics": {
+          "hands_off_wheel_prob": 0.6952
+        }
+      },
+      {
+        "id": 603,
+        "trip_id": 156,
+        "event_type": "head_turned",
+        "event_label": "Quay mặt khỏi hướng đường",
+        "level": 3,
+        "level_label": "Nguy hiểm",
+        "confidence": 0.7205,
+        "duration_seconds": 6.0,
+        "started_at": "2026-09-14T19:32:04",
+        "created_at": "2026-09-14T19:32:16",
+        "client_event_id": "e4c0bcb9-04fc-4216-9840-68e4f367ae58",
+        "snapshot": {
+          "url": "/uploads/snapshots/2026/09/b3379ec59f884f6fa005a087df00f640.jpg",
+          "status": 200,
+          "content_type": "image/jpeg",
+          "bytes": 35072,
+          "jpeg": true
+        },
+        "metrics": {
+          "yaw": 38.02,
+          "pitch": -5.29,
+          "yaw_offset": 37.66,
+          "pitch_offset": -12.84
+        }
+      },
+      {
+        "id": 604,
+        "trip_id": 156,
+        "event_type": "drowsiness",
+        "event_label": "Buồn ngủ",
+        "level": 1,
+        "level_label": "Nhắc nhở",
+        "confidence": 0.7729,
+        "duration_seconds": 0.2,
+        "started_at": "2026-09-14T19:32:22",
+        "created_at": "2026-09-14T19:32:28",
+        "client_event_id": "da28e7d6-0f52-434c-8c88-2134805235ff",
+        "snapshot": {
+          "url": "/uploads/snapshots/2026/09/5c72abc1f10e45acb6c6bf6401e78cb5.jpg",
+          "status": 200,
+          "content_type": "image/jpeg",
+          "bytes": 53533,
+          "jpeg": true
+        },
+        "metrics": {
+          "ear": 0.2544,
+          "yaw": -49.26,
+          "pitch": -14.19,
+          "perclos": 0.1512,
+          "eye_closed_prob": 0.7157,
+          "eye_closed_seconds": 0.067
+        }
+      },
+      {
+        "id": 605,
+        "trip_id": 156,
+        "event_type": "phone_usage",
+        "event_label": "Sử dụng điện thoại",
+        "level": 3,
+        "level_label": "Nguy hiểm",
+        "confidence": 0.9085,
+        "duration_seconds": 4.0,
+        "started_at": "2026-09-14T19:32:21",
+        "created_at": "2026-09-14T19:32:31",
+        "client_event_id": "0a5735b0-b9db-4950-8646-1124f077abcd",
+        "snapshot": {
+          "url": "/uploads/snapshots/2026/09/f5e24d18e4864f7d80bec1b2f7394049.jpg",
+          "status": 200,
+          "content_type": "image/jpeg",
+          "bytes": 46453,
+          "jpeg": true
+        },
+        "metrics": {
+          "phone_usage_prob": 0.9087
+        }
+      },
+      {
+        "id": 606,
+        "trip_id": 156,
+        "event_type": "no_face",
+        "event_label": "Không nhận diện được tài xế",
+        "level": 2,
+        "level_label": "Cảnh báo",
+        "confidence": 1.0,
+        "duration_seconds": 10.0,
+        "started_at": "2026-09-14T19:32:20",
+        "created_at": "2026-09-14T19:32:36",
+        "client_event_id": "db4265ae-43b0-41ae-a8d9-f8bc7fd7ffcb",
+        "snapshot": {
+          "url": "/uploads/snapshots/2026/09/19e5db79dbdd4fe08e3faecf20f3b9d6.jpg",
+          "status": 200,
+          "content_type": "image/jpeg",
+          "bytes": 50021,
+          "jpeg": true
+        },
+        "metrics": {}
+      },
+      {
+        "id": 607,
+        "trip_id": 156,
+        "event_type": "drinking",
+        "event_label": "Ăn uống khi lái xe",
+        "level": 1,
+        "level_label": "Nhắc nhở",
+        "confidence": 0.8559,
+        "duration_seconds": 2.0,
+        "started_at": "2026-09-14T19:32:31",
+        "created_at": "2026-09-14T19:32:39",
+        "client_event_id": "d3c0bacd-7578-401c-b1bd-e6b5516bf531",
+        "snapshot": {
+          "url": "/uploads/snapshots/2026/09/adc04d051845484aa3140b1e046f3f6b.jpg",
+          "status": 200,
+          "content_type": "image/jpeg",
+          "bytes": 61142,
+          "jpeg": true
+        },
+        "metrics": {
+          "mar": 0.1766,
+          "drinking_prob": 0.8685
+        }
+      },
+      {
+        "id": 608,
+        "trip_id": 156,
+        "event_type": "hands_off_wheel",
+        "event_label": "Rời tay khỏi vô lăng",
+        "level": 3,
+        "level_label": "Nguy hiểm",
+        "confidence": 0.8958,
+        "duration_seconds": 5.0,
+        "started_at": "2026-09-14T19:32:40",
+        "created_at": "2026-09-14T19:32:51",
+        "client_event_id": "8755bda0-e442-4ced-919a-2de91af2f45e",
+        "snapshot": {
+          "url": "/uploads/snapshots/2026/09/8ca279b4c04b4da8817c55a7553c8765.jpg",
+          "status": 200,
+          "content_type": "image/jpeg",
+          "bytes": 50138,
+          "jpeg": true
+        },
+        "metrics": {
+          "hands_off_wheel_prob": 0.9206
+        }
+      },
+      {
+        "id": 609,
+        "trip_id": 156,
+        "event_type": "drowsiness",
+        "event_label": "Buồn ngủ",
+        "level": 1,
+        "level_label": "Nhắc nhở",
+        "confidence": 0.7103,
+        "duration_seconds": 1.0,
+        "started_at": "2026-09-14T19:32:47",
+        "created_at": "2026-09-14T19:32:55",
+        "client_event_id": "7ea2c366-5651-4797-b7b1-8cd82a0f658b",
+        "snapshot": {
+          "url": "/uploads/snapshots/2026/09/fde665febf52487482650a5ea8f5b656.jpg",
+          "status": 200,
+          "content_type": "image/jpeg",
+          "bytes": 57668,
+          "jpeg": true
+        },
+        "metrics": {
+          "ear": 0.4911,
+          "yaw": -43.06,
+          "pitch": -13.0,
+          "perclos": 0.1507,
+          "eye_closed_prob": 0.6913,
+          "eye_closed_seconds": 0.6
+        }
+      },
+      {
+        "id": 610,
+        "trip_id": 156,
+        "event_type": "drowsiness",
+        "event_label": "Buồn ngủ",
+        "level": 1,
+        "level_label": "Nhắc nhở",
+        "confidence": 0.8205,
+        "duration_seconds": 10.933,
+        "started_at": "2026-09-14T19:32:50",
+        "created_at": "2026-09-14T19:33:07",
+        "client_event_id": "d14a150d-d68f-4c11-ba62-0fd524c344ef",
+        "snapshot": {
+          "url": "/uploads/snapshots/2026/09/76d6d6724f2e4d34912c96e20b400b03.jpg",
+          "status": 200,
+          "content_type": "image/jpeg",
+          "bytes": 26265,
+          "jpeg": true
+        },
+        "metrics": {
+          "ear": 0.4283,
+          "yaw": 26.28,
+          "pitch": -28.26,
+          "perclos": 0.1767,
+          "eye_closed_prob": 0.9503,
+          "eye_closed_seconds": 0.0
+        }
+      }
+    ],
+    "edge_event_lines": [
+      "19:31:39 WARNING edge_client: SỰ KIỆN Buồn ngủ · M3 Nguy hiểm — tin cậy 0,94, thời lượng 3,0 giây, bắt đầu 2026-09-14T19:31:30, chỉ số {'ear': 0.0391, 'perclos': 0.2312, 'eye_closed_seconds': 3.0, 'eye_closed_prob': 0.9805, 'yaw': 2.29, 'pitch': 7.73}",
+      "19:31:55 WARNING edge_client: SỰ KIỆN Ngáp nhiều lần · M1 Nhắc nhở — tin cậy 0,88, thời lượng 7,7 giây, bắt đầu 2026-09-14T19:31:41, chỉ số {'mar': 1.1048, 'ear': 0.2969, 'yawn_prob': 0.9715, 'yawn_count': 2}",
+      "19:32:07 WARNING edge_client: SỰ KIỆN Buồn ngủ · M1 Nhắc nhở — tin cậy 0,54, thời lượng 11,1 giây, bắt đầu 2026-09-14T19:31:49, chỉ số {'ear': 0.3046, 'perclos': 0.1689, 'eye_closed_seconds': 0.0, 'eye_closed_prob': 0.0213, 'yaw': -1.56, 'pitch': 4.81}",
+      "19:32:07 WARNING edge_client: SỰ KIỆN Ngáp nhiều lần · M2 Cảnh báo — tin cậy 0,89, thời lượng 19,7 giây, bắt đầu 2026-09-14T19:31:41, chỉ số {'mar': 1.2752, 'ear': 0.4411, 'yawn_prob': 0.9717, 'yawn_count': 4}",
+      "19:32:08 WARNING edge_client: SỰ KIỆN Rời tay khỏi vô lăng · M2 Cảnh báo — tin cậy 0,79, thời lượng 2,3 giây, bắt đầu 2026-09-14T19:31:59, chỉ số {'hands_off_wheel_prob': 0.6952}",
+      "19:32:16 WARNING edge_client: SỰ KIỆN Quay mặt khỏi hướng đường · M3 Nguy hiểm — tin cậy 0,72, thời lượng 6,0 giây, bắt đầu 2026-09-14T19:32:04, chỉ số {'yaw': 38.02, 'pitch': -5.29, 'yaw_offset': 37.66, 'pitch_offset': -12.84}",
+      "19:32:28 WARNING edge_client: SỰ KIỆN Buồn ngủ · M1 Nhắc nhở — tin cậy 0,77, thời lượng 0,2 giây, bắt đầu 2026-09-14T19:32:22, chỉ số {'ear': 0.2544, 'perclos': 0.1512, 'eye_closed_seconds': 0.067, 'eye_closed_prob': 0.7157, 'yaw': -49.26, 'pitch': -14.19}",
+      "19:32:31 WARNING edge_client: SỰ KIỆN Sử dụng điện thoại · M3 Nguy hiểm — tin cậy 0,91, thời lượng 4,0 giây, bắt đầu 2026-09-14T19:32:21, chỉ số {'phone_usage_prob': 0.9087}",
+      "19:32:36 WARNING edge_client: SỰ KIỆN Không nhận diện được tài xế · M2 Cảnh báo — tin cậy 1,00, thời lượng 10,0 giây, bắt đầu 2026-09-14T19:32:20, chỉ số {}",
+      "19:32:39 WARNING edge_client: SỰ KIỆN Ăn uống khi lái xe · M1 Nhắc nhở — tin cậy 0,86, thời lượng 2,0 giây, bắt đầu 2026-09-14T19:32:31, chỉ số {'drinking_prob': 0.8685, 'mar': 0.1766}",
+      "19:32:51 WARNING edge_client: SỰ KIỆN Rời tay khỏi vô lăng · M3 Nguy hiểm — tin cậy 0,90, thời lượng 5,0 giây, bắt đầu 2026-09-14T19:32:40, chỉ số {'hands_off_wheel_prob': 0.9206}",
+      "19:32:55 WARNING edge_client: SỰ KIỆN Buồn ngủ · M1 Nhắc nhở — tin cậy 0,71, thời lượng 1,0 giây, bắt đầu 2026-09-14T19:32:47, chỉ số {'ear': 0.4911, 'perclos': 0.1507, 'eye_closed_seconds': 0.6, 'eye_closed_prob': 0.6913, 'yaw': -43.06, 'pitch': -13.0}",
+      "19:33:07 WARNING edge_client: SỰ KIỆN Buồn ngủ · M1 Nhắc nhở — tin cậy 0,82, thời lượng 10,9 giây, bắt đầu 2026-09-14T19:32:50, chỉ số {'ear': 0.4283, 'perclos': 0.1767, 'eye_closed_seconds': 0.0, 'eye_closed_prob': 0.9503, 'yaw': 26.28, 'pitch': -28.26}"
+    ],
+    "edge_summary_lines": [
+      "19:31:25 INFO    edge_client.backend: Bắt đầu hành trình #156",
+      "19:31:39 INFO    edge_client.backend: Đã gửi 1 sự kiện lên trung tâm (còn chờ 0)",
+      "19:31:56 INFO    edge_client.backend: Đã gửi 1 sự kiện lên trung tâm (còn chờ 0)",
+      "19:32:07 INFO    edge_client.backend: Đã gửi 1 sự kiện lên trung tâm (còn chờ 0)",
+      "19:32:08 INFO    edge_client.backend: Đã gửi 1 sự kiện lên trung tâm (còn chờ 0)",
+      "19:32:08 INFO    edge_client.backend: Đã gửi 1 sự kiện lên trung tâm (còn chờ 0)",
+      "19:32:17 INFO    edge_client.backend: Đã gửi 1 sự kiện lên trung tâm (còn chờ 0)",
+      "19:32:29 INFO    edge_client.backend: Đã gửi 1 sự kiện lên trung tâm (còn chờ 0)",
+      "19:32:31 INFO    edge_client.backend: Đã gửi 1 sự kiện lên trung tâm (còn chờ 0)",
+      "19:32:36 INFO    edge_client.backend: Đã gửi 1 sự kiện lên trung tâm (còn chờ 0)",
+      "19:32:39 INFO    edge_client.backend: Đã gửi 1 sự kiện lên trung tâm (còn chờ 0)",
+      "19:32:51 INFO    edge_client.backend: Đã gửi 1 sự kiện lên trung tâm (còn chờ 0)",
+      "19:32:55 INFO    edge_client.backend: Đã gửi 1 sự kiện lên trung tâm (còn chờ 0)",
+      "19:33:07 INFO    edge_client.backend: Đã gửi 1 sự kiện lên trung tâm (còn chờ 0)",
+      "19:33:07 INFO    edge_client.backend: Đã kết thúc hành trình #156",
+      "19:33:07 INFO    edge_client: Tổng kết: 1530 khung trong 102,1 giây (15,0 khung/giây), phát hiện mặt 68,3%, trễ trung bình 37,8 ms, 21 cảnh báo tại chỗ, 13 sự kiện",
+      "19:33:07 INFO    edge_client: Đồng bộ backend: {'heartbeats': 99, 'heartbeat_failures': 0, 'frames': 174, 'events_sent': 13, 'events_rejected': 0}"
+    ]
+  },
+  "step4_outage_run": {
+    "tag": "outage",
+    "started_at": "2026-09-14T19:43:08",
+    "command": "C:\\Users\\Admin\\Music\\2026\\NgocDung\\.venv\\Scripts\\python.exe -m edge_client.main --source C:\\Users\\Admin\\Music\\2026\\NgocDung\\edge-client\\data\\demo\\scenario.mp4 --device-key dgk_demo_001 --api http://localhost:8001 --no-show --mute --precision fp32 --fps-limit 15 --log-file C:\\Users\\Admin\\Music\\2026\\NgocDung\\edge-client\\reports\\run_scenario_outage.log",
+    "edge_exit_code": 0,
+    "edge_wall_seconds": 109.12,
+    "outbox_leftover_before": 0,
+    "outbox_after": 0,
+    "outage": {
+      "planned": true,
+      "killed_at": 36.78,
+      "kill_output": "SUCCESS: The process with PID 18076 (child process of PID 37140) has been terminated.\nSUCCESS: The process with PID 28840 (child process of PID 37140) has been terminated.",
+      "port_listening_after_kill": false,
+      "pending_before_restart": 3,
+      "outbox_files_before_restart": [
+        "01789389838855356500_000003_718dc112-0a80-4cc1-9665-81ab10bb1c2b.jpg",
+        "01789389838855356500_000003_718dc112-0a80-4cc1-9665-81ab10bb1c2b.json",
+        "01789389838857358900_000004_00a30890-21c0-47f4-889b-e392736df58e.jpg",
+        "01789389838857358900_000004_00a30890-21c0-47f4-889b-e392736df58e.json",
+        "01789389838868240300_000005_a0a3cba1-909e-42d3-b4e0-08ec253fee51.jpg",
+        "01789389838868240300_000005_a0a3cba1-909e-42d3-b4e0-08ec253fee51.json"
+      ],
+      "restarted_at": 64.06,
+      "samples": [
+        {
+          "t": 36.78,
+          "pending": 3
+        },
+        {
+          "t": 58.45,
+          "pending": 3
+        },
+        {
+          "t": 60.5,
+          "pending": 3
+        },
+        {
+          "t": 62.53,
+          "pending": 3
+        }
+      ]
+    },
+    "fleet_samples": [
+      {
+        "t": 0.0,
+        "device_status": "offline",
+        "trip_id": null,
+        "state": null,
+        "active_alerts": null,
+        "face_detected": null,
+        "ear": null,
+        "fps": null,
+        "latency_ms": null,
+        "model_version": null,
+        "telemetry_trip_id": null,
+        "updated_at": null,
+        "last_event_type": "drowsiness"
+      },
+      {
+        "t": 2.05,
+        "device_status": "offline",
+        "trip_id": null,
+        "state": null,
+        "active_alerts": null,
+        "face_detected": null,
+        "ear": null,
+        "fps": null,
+        "latency_ms": null,
+        "model_version": null,
+        "telemetry_trip_id": null,
+        "updated_at": null,
+        "last_event_type": "drowsiness"
+      },
+      {
+        "t": 4.08,
+        "device_status": "offline",
+        "trip_id": null,
+        "state": null,
+        "active_alerts": null,
+        "face_detected": null,
+        "ear": null,
+        "fps": null,
+        "latency_ms": null,
+        "model_version": null,
+        "telemetry_trip_id": null,
+        "updated_at": null,
+        "last_event_type": "drowsiness"
+      },
+      {
+        "t": 6.09,
+        "device_status": "online",
+        "trip_id": 157,
+        "state": "calibrating",
+        "active_alerts": [],
+        "face_detected": true,
+        "ear": 0.4042,
+        "fps": null,
+        "latency_ms": 26.5,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 157,
+        "updated_at": "2026-09-14T19:43:14",
+        "last_event_type": "drowsiness"
+      },
+      {
+        "t": 8.12,
+        "device_status": "online",
+        "trip_id": 157,
+        "state": "calibrating",
+        "active_alerts": [],
+        "face_detected": true,
+        "ear": 0.4216,
+        "fps": 13.8,
+        "latency_ms": 8.0,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 157,
+        "updated_at": "2026-09-14T19:43:15",
+        "last_event_type": "drowsiness"
+      },
+      {
+        "t": 10.17,
+        "device_status": "online",
+        "trip_id": 157,
+        "state": "normal",
+        "active_alerts": [],
+        "face_detected": true,
+        "ear": 0.338,
+        "fps": 16.5,
+        "latency_ms": 5.3,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 157,
+        "updated_at": "2026-09-14T19:43:17",
+        "last_event_type": "drowsiness"
+      },
+      {
+        "t": 12.19,
+        "device_status": "online",
+        "trip_id": 157,
+        "state": "normal",
+        "active_alerts": [],
+        "face_detected": true,
+        "ear": 0.411,
+        "fps": 14.5,
+        "latency_ms": 6.4,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 157,
+        "updated_at": "2026-09-14T19:43:19",
+        "last_event_type": "drowsiness"
+      },
+      {
+        "t": 14.42,
+        "device_status": "online",
+        "trip_id": 157,
+        "state": "normal",
+        "active_alerts": [],
+        "face_detected": true,
+        "ear": 0.3347,
+        "fps": 14.8,
+        "latency_ms": 181.9,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 157,
+        "updated_at": "2026-09-14T19:43:21",
+        "last_event_type": "drowsiness"
+      },
+      {
+        "t": 16.44,
+        "device_status": "online",
+        "trip_id": 157,
+        "state": "normal",
+        "active_alerts": [],
+        "face_detected": true,
+        "ear": 0.3681,
+        "fps": 16.1,
+        "latency_ms": 6.5,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 157,
+        "updated_at": "2026-09-14T19:43:23",
+        "last_event_type": "drowsiness"
+      },
+      {
+        "t": 18.45,
+        "device_status": "online",
+        "trip_id": 157,
+        "state": "normal",
+        "active_alerts": [],
+        "face_detected": true,
+        "ear": 0.0179,
+        "fps": 16.0,
+        "latency_ms": 4.7,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 157,
+        "updated_at": "2026-09-14T19:43:26",
+        "last_event_type": "drowsiness"
+      },
+      {
+        "t": 20.47,
+        "device_status": "online",
+        "trip_id": 157,
+        "state": "level3",
+        "active_alerts": [
+          {
+            "event_type": "drowsiness",
+            "level": 3
+          }
+        ],
+        "face_detected": true,
+        "ear": 0.0375,
+        "fps": 15.8,
+        "latency_ms": 22.9,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 157,
+        "updated_at": "2026-09-14T19:43:28",
+        "last_event_type": "drowsiness"
+      },
+      {
+        "t": 22.5,
+        "device_status": "online",
+        "trip_id": 157,
+        "state": "level3",
+        "active_alerts": [
+          {
+            "event_type": "drowsiness",
+            "level": 3
+          }
+        ],
+        "face_detected": true,
+        "ear": 0.3019,
+        "fps": 15.6,
+        "latency_ms": 6.4,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 157,
+        "updated_at": "2026-09-14T19:43:30",
+        "last_event_type": "drowsiness"
+      },
+      {
+        "t": 24.52,
+        "device_status": "online",
+        "trip_id": 157,
+        "state": "normal",
+        "active_alerts": [],
+        "face_detected": true,
+        "ear": 0.4072,
+        "fps": 13.8,
+        "latency_ms": 5.1,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 157,
+        "updated_at": "2026-09-14T19:43:32",
+        "last_event_type": "drowsiness"
+      },
+      {
+        "t": 26.55,
+        "device_status": "online",
+        "trip_id": 157,
+        "state": "normal",
+        "active_alerts": [],
+        "face_detected": true,
+        "ear": 0.3672,
+        "fps": 19.7,
+        "latency_ms": 6.8,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 157,
+        "updated_at": "2026-09-14T19:43:34",
+        "last_event_type": "drowsiness"
+      },
+      {
+        "t": 28.69,
+        "device_status": "online",
+        "trip_id": 157,
+        "state": "normal",
+        "active_alerts": [],
+        "face_detected": true,
+        "ear": 0.4238,
+        "fps": 16.3,
+        "latency_ms": 6.6,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 157,
+        "updated_at": "2026-09-14T19:43:36",
+        "last_event_type": "drowsiness"
+      },
+      {
+        "t": 30.72,
+        "device_status": "online",
+        "trip_id": 157,
+        "state": "normal",
+        "active_alerts": [],
+        "face_detected": true,
+        "ear": 0.3516,
+        "fps": 15.4,
+        "latency_ms": 6.2,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 157,
+        "updated_at": "2026-09-14T19:43:38",
+        "last_event_type": "drowsiness"
+      },
+      {
+        "t": 32.73,
+        "device_status": "online",
+        "trip_id": 157,
+        "state": "normal",
+        "active_alerts": [],
+        "face_detected": true,
+        "ear": 0.4402,
+        "fps": 16.4,
+        "latency_ms": 6.6,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 157,
+        "updated_at": "2026-09-14T19:43:40",
+        "last_event_type": "drowsiness"
+      },
+      {
+        "t": 34.75,
+        "device_status": "online",
+        "trip_id": 157,
+        "state": "normal",
+        "active_alerts": [],
+        "face_detected": true,
+        "ear": 0.2972,
+        "fps": 16.2,
+        "latency_ms": 5.3,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 157,
+        "updated_at": "2026-09-14T19:43:42",
+        "last_event_type": "drowsiness"
+      },
+      {
+        "t": 62.53,
+        "device_status": "online",
+        "trip_id": 157,
+        "state": null,
+        "active_alerts": null,
+        "face_detected": null,
+        "ear": null,
+        "fps": null,
+        "latency_ms": null,
+        "model_version": null,
+        "telemetry_trip_id": null,
+        "updated_at": null,
+        "last_event_type": "yawning"
+      },
+      {
+        "t": 66.33,
+        "device_status": "online",
+        "trip_id": 157,
+        "state": "level2",
+        "active_alerts": [
+          {
+            "event_type": "yawning",
+            "level": 2
+          }
+        ],
+        "face_detected": false,
+        "ear": null,
+        "fps": 15.0,
+        "latency_ms": 4.3,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 157,
+        "updated_at": "2026-09-14T19:44:14",
+        "last_event_type": "head_turned"
+      },
+      {
+        "t": 68.36,
+        "device_status": "online",
+        "trip_id": 157,
+        "state": "level2",
+        "active_alerts": [
+          {
+            "event_type": "yawning",
+            "level": 2
+          }
+        ],
+        "face_detected": false,
+        "ear": null,
+        "fps": 14.9,
+        "latency_ms": 7.9,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 157,
+        "updated_at": "2026-09-14T19:44:16",
+        "last_event_type": "head_turned"
+      },
+      {
+        "t": 70.55,
+        "device_status": "online",
+        "trip_id": 157,
+        "state": "level2",
+        "active_alerts": [
+          {
+            "event_type": "phone_usage",
+            "level": 2
+          },
+          {
+            "event_type": "yawning",
+            "level": 2
+          }
+        ],
+        "face_detected": false,
+        "ear": null,
+        "fps": 15.1,
+        "latency_ms": 10.1,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 157,
+        "updated_at": "2026-09-14T19:44:18",
+        "last_event_type": "drowsiness"
+      },
+      {
+        "t": 72.56,
+        "device_status": "online",
+        "trip_id": 157,
+        "state": "level3",
+        "active_alerts": [
+          {
+            "event_type": "phone_usage",
+            "level": 3
+          },
+          {
+            "event_type": "no_face",
+            "level": 1
+          },
+          {
+            "event_type": "yawning",
+            "level": 2
+          }
+        ],
+        "face_detected": false,
+        "ear": null,
+        "fps": 15.0,
+        "latency_ms": 2.2,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 157,
+        "updated_at": "2026-09-14T19:44:20",
+        "last_event_type": "phone_usage"
+      },
+      {
+        "t": 74.58,
+        "device_status": "online",
+        "trip_id": 157,
+        "state": "level2",
+        "active_alerts": [
+          {
+            "event_type": "no_face",
+            "level": 1
+          },
+          {
+            "event_type": "yawning",
+            "level": 2
+          }
+        ],
+        "face_detected": false,
+        "ear": null,
+        "fps": 15.0,
+        "latency_ms": 1.8,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 157,
+        "updated_at": "2026-09-14T19:44:22",
+        "last_event_type": "phone_usage"
+      },
+      {
+        "t": 76.61,
+        "device_status": "online",
+        "trip_id": 157,
+        "state": "level2",
+        "active_alerts": [
+          {
+            "event_type": "no_face",
+            "level": 1
+          },
+          {
+            "event_type": "yawning",
+            "level": 2
+          }
+        ],
+        "face_detected": false,
+        "ear": null,
+        "fps": 15.0,
+        "latency_ms": 2.8,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 157,
+        "updated_at": "2026-09-14T19:44:24",
+        "last_event_type": "phone_usage"
+      },
+      {
+        "t": 78.64,
+        "device_status": "online",
+        "trip_id": 157,
+        "state": "level2",
+        "active_alerts": [
+          {
+            "event_type": "no_face",
+            "level": 2
+          },
+          {
+            "event_type": "yawning",
+            "level": 2
+          }
+        ],
+        "face_detected": false,
+        "ear": null,
+        "fps": 15.0,
+        "latency_ms": 7.7,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 157,
+        "updated_at": "2026-09-14T19:44:27",
+        "last_event_type": "phone_usage"
+      },
+      {
+        "t": 80.67,
+        "device_status": "online",
+        "trip_id": 157,
+        "state": "level2",
+        "active_alerts": [
+          {
+            "event_type": "no_face",
+            "level": 2
+          },
+          {
+            "event_type": "yawning",
+            "level": 2
+          }
+        ],
+        "face_detected": false,
+        "ear": null,
+        "fps": 15.0,
+        "latency_ms": 10.7,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 157,
+        "updated_at": "2026-09-14T19:44:28",
+        "last_event_type": "drinking"
+      },
+      {
+        "t": 82.69,
+        "device_status": "online",
+        "trip_id": 157,
+        "state": "level2",
+        "active_alerts": [
+          {
+            "event_type": "drinking",
+            "level": 1
+          },
+          {
+            "event_type": "no_face",
+            "level": 2
+          },
+          {
+            "event_type": "yawning",
+            "level": 2
+          }
+        ],
+        "face_detected": false,
+        "ear": null,
+        "fps": 15.3,
+        "latency_ms": 2.2,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 157,
+        "updated_at": "2026-09-14T19:44:30",
+        "last_event_type": "drinking"
+      },
+      {
+        "t": 84.7,
+        "device_status": "online",
+        "trip_id": 157,
+        "state": "level2",
+        "active_alerts": [
+          {
+            "event_type": "no_face",
+            "level": 2
+          },
+          {
+            "event_type": "yawning",
+            "level": 2
+          }
+        ],
+        "face_detected": false,
+        "ear": null,
+        "fps": 15.0,
+        "latency_ms": 2.1,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 157,
+        "updated_at": "2026-09-14T19:44:32",
+        "last_event_type": "drinking"
+      },
+      {
+        "t": 86.73,
+        "device_status": "online",
+        "trip_id": 157,
+        "state": "level2",
+        "active_alerts": [
+          {
+            "event_type": "no_face",
+            "level": 2
+          },
+          {
+            "event_type": "yawning",
+            "level": 2
+          }
+        ],
+        "face_detected": false,
+        "ear": null,
+        "fps": 15.0,
+        "latency_ms": 5.5,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 157,
+        "updated_at": "2026-09-14T19:44:34",
+        "last_event_type": "drinking"
+      },
+      {
+        "t": 88.75,
+        "device_status": "online",
+        "trip_id": 157,
+        "state": "level2",
+        "active_alerts": [
+          {
+            "event_type": "no_face",
+            "level": 2
+          },
+          {
+            "event_type": "yawning",
+            "level": 2
+          }
+        ],
+        "face_detected": false,
+        "ear": null,
+        "fps": 15.1,
+        "latency_ms": 2.8,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 157,
+        "updated_at": "2026-09-14T19:44:36",
+        "last_event_type": "drinking"
+      },
+      {
+        "t": 90.77,
+        "device_status": "online",
+        "trip_id": 157,
+        "state": "level2",
+        "active_alerts": [
+          {
+            "event_type": "hands_off_wheel",
+            "level": 2
+          },
+          {
+            "event_type": "no_face",
+            "level": 2
+          },
+          {
+            "event_type": "yawning",
+            "level": 2
+          }
+        ],
+        "face_detected": false,
+        "ear": null,
+        "fps": 15.0,
+        "latency_ms": 2.7,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 157,
+        "updated_at": "2026-09-14T19:44:38",
+        "last_event_type": "drinking"
+      },
+      {
+        "t": 92.78,
+        "device_status": "online",
+        "trip_id": 157,
+        "state": "level3",
+        "active_alerts": [
+          {
+            "event_type": "hands_off_wheel",
+            "level": 3
+          },
+          {
+            "event_type": "no_face",
+            "level": 2
+          },
+          {
+            "event_type": "yawning",
+            "level": 2
+          }
+        ],
+        "face_detected": false,
+        "ear": null,
+        "fps": 15.0,
+        "latency_ms": 7.8,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 157,
+        "updated_at": "2026-09-14T19:44:40",
+        "last_event_type": "hands_off_wheel"
+      },
+      {
+        "t": 94.8,
+        "device_status": "online",
+        "trip_id": 157,
+        "state": "level3",
+        "active_alerts": [
+          {
+            "event_type": "hands_off_wheel",
+            "level": 3
+          },
+          {
+            "event_type": "no_face",
+            "level": 2
+          },
+          {
+            "event_type": "yawning",
+            "level": 2
+          }
+        ],
+        "face_detected": false,
+        "ear": null,
+        "fps": 15.0,
+        "latency_ms": 4.3,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 157,
+        "updated_at": "2026-09-14T19:44:42",
+        "last_event_type": "hands_off_wheel"
+      },
+      {
+        "t": 96.95,
+        "device_status": "online",
+        "trip_id": 157,
+        "state": "level2",
+        "active_alerts": [
+          {
+            "event_type": "yawning",
+            "level": 2
+          }
+        ],
+        "face_detected": false,
+        "ear": null,
+        "fps": 15.0,
+        "latency_ms": 7.5,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 157,
+        "updated_at": "2026-09-14T19:44:44",
+        "last_event_type": "drowsiness"
+      },
+      {
+        "t": 98.98,
+        "device_status": "online",
+        "trip_id": 157,
+        "state": "level2",
+        "active_alerts": [
+          {
+            "event_type": "drowsiness",
+            "level": 1
+          },
+          {
+            "event_type": "yawning",
+            "level": 2
+          }
+        ],
+        "face_detected": false,
+        "ear": null,
+        "fps": 14.0,
+        "latency_ms": 80.4,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 157,
+        "updated_at": "2026-09-14T19:44:46",
+        "last_event_type": "drowsiness"
+      },
+      {
+        "t": 101.03,
+        "device_status": "online",
+        "trip_id": 157,
+        "state": "level2",
+        "active_alerts": [
+          {
+            "event_type": "drowsiness",
+            "level": 1
+          },
+          {
+            "event_type": "yawning",
+            "level": 2
+          }
+        ],
+        "face_detected": true,
+        "ear": 0.2614,
+        "fps": 15.6,
+        "latency_ms": 7.3,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 157,
+        "updated_at": "2026-09-14T19:44:47",
+        "last_event_type": "drowsiness"
+      },
+      {
+        "t": 103.05,
+        "device_status": "online",
+        "trip_id": 157,
+        "state": "level2",
+        "active_alerts": [
+          {
+            "event_type": "drowsiness",
+            "level": 1
+          },
+          {
+            "event_type": "yawning",
+            "level": 2
+          }
+        ],
+        "face_detected": true,
+        "ear": 0.4937,
+        "fps": 15.6,
+        "latency_ms": 4.9,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 157,
+        "updated_at": "2026-09-14T19:44:50",
+        "last_event_type": "drowsiness"
+      },
+      {
+        "t": 105.06,
+        "device_status": "online",
+        "trip_id": 157,
+        "state": "level2",
+        "active_alerts": [
+          {
+            "event_type": "drowsiness",
+            "level": 1
+          },
+          {
+            "event_type": "yawning",
+            "level": 2
+          }
+        ],
+        "face_detected": true,
+        "ear": 0.4749,
+        "fps": 13.7,
+        "latency_ms": 57.4,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 157,
+        "updated_at": "2026-09-14T19:44:52",
+        "last_event_type": "drowsiness"
+      },
+      {
+        "t": 107.09,
+        "device_status": "online",
+        "trip_id": 157,
+        "state": "level2",
+        "active_alerts": [
+          {
+            "event_type": "drowsiness",
+            "level": 1
+          },
+          {
+            "event_type": "yawning",
+            "level": 2
+          }
+        ],
+        "face_detected": true,
+        "ear": 0.4229,
+        "fps": 16.6,
+        "latency_ms": 81.4,
+        "model_version": "1.0.0",
+        "telemetry_trip_id": 157,
+        "updated_at": "2026-09-14T19:44:54",
+        "last_event_type": "drowsiness"
+      }
+    ],
+    "fleet_samples_with_telemetry": 36,
+    "fleet_states_seen": [
+      "calibrating",
+      "level2",
+      "level3",
+      "normal"
+    ],
+    "trips": [
+      {
+        "id": 157,
+        "status": "completed",
+        "started_at": "2026-09-14T19:43:14",
+        "ended_at": "2026-09-14T19:44:56",
+        "event_count": 13,
+        "max_level": 3,
+        "driver": {
+          "id": 1,
+          "full_name": "Trần Văn Bình"
+        },
+        "vehicle": {
+          "id": 1,
+          "plate_number": "51B-123.45"
+        },
+        "api_events": 13
+      }
+    ],
+    "events_in_db": 13,
+    "events_logged_by_edge": 13,
+    "local_alerts_logged_by_edge": 21,
+    "unique_client_event_ids": 13,
+    "duplicate_client_event_ids_global": [],
+    "events": [
+      {
+        "id": 611,
+        "trip_id": 157,
+        "event_type": "drowsiness",
+        "event_label": "Buồn ngủ",
+        "level": 3,
+        "level_label": "Nguy hiểm",
+        "confidence": 0.9364,
+        "duration_seconds": 3.0,
+        "started_at": "2026-09-14T19:43:24",
+        "created_at": "2026-09-14T19:43:28",
+        "client_event_id": "5cd19d4f-5065-420b-bc0e-c054facff72b",
+        "snapshot": {
+          "url": "/uploads/snapshots/2026/09/bf1a2b9ac1a3472b9ff48eefde30d5bd.jpg",
+          "status": 200,
+          "content_type": "image/jpeg",
+          "bytes": 35683,
+          "jpeg": true
+        },
+        "metrics": {
+          "ear": 0.0391,
+          "yaw": 2.29,
+          "pitch": 7.73,
+          "perclos": 0.2312,
+          "eye_closed_prob": 0.9805,
+          "eye_closed_seconds": 3.0
+        }
+      },
+      {
+        "id": 612,
+        "trip_id": 157,
+        "event_type": "yawning",
+        "event_label": "Ngáp nhiều lần",
+        "level": 1,
+        "level_label": "Nhắc nhở",
+        "confidence": 0.8808,
+        "duration_seconds": 7.733,
+        "started_at": "2026-09-14T19:43:36",
+        "created_at": "2026-09-14T19:43:44",
+        "client_event_id": "c935bc13-090f-450b-8aff-81dc6283ef8a",
+        "snapshot": {
+          "url": "/uploads/snapshots/2026/09/9c6b4ba1fc9d421eac596f4a3515f017.jpg",
+          "status": 200,
+          "content_type": "image/jpeg",
+          "bytes": 21399,
+          "jpeg": true
+        },
+        "metrics": {
+          "ear": 0.2969,
+          "mar": 1.1048,
+          "yawn_prob": 0.9715,
+          "yawn_count": 2
+        }
+      },
+      {
+        "id": 613,
+        "trip_id": 157,
+        "event_type": "drowsiness",
+        "event_label": "Buồn ngủ",
+        "level": 1,
+        "level_label": "Nhắc nhở",
+        "confidence": 0.5416,
+        "duration_seconds": 11.133,
+        "started_at": "2026-09-14T19:43:44",
+        "created_at": "2026-09-14T19:44:13",
+        "client_event_id": "718dc112-0a80-4cc1-9665-81ab10bb1c2b",
+        "snapshot": {
+          "url": "/uploads/snapshots/2026/09/dfdfbcf4755941e3963893e057685b23.jpg",
+          "status": 200,
+          "content_type": "image/jpeg",
+          "bytes": 36184,
+          "jpeg": true
+        },
+        "metrics": {
+          "ear": 0.3046,
+          "yaw": -1.56,
+          "pitch": 4.81,
+          "perclos": 0.1689,
+          "eye_closed_prob": 0.0213,
+          "eye_closed_seconds": 0.0
+        }
+      },
+      {
+        "id": 614,
+        "trip_id": 157,
+        "event_type": "yawning",
+        "event_label": "Ngáp nhiều lần",
+        "level": 2,
+        "level_label": "Cảnh báo",
+        "confidence": 0.8882,
+        "duration_seconds": 19.667,
+        "started_at": "2026-09-14T19:43:36",
+        "created_at": "2026-09-14T19:44:13",
+        "client_event_id": "00a30890-21c0-47f4-889b-e392736df58e",
+        "snapshot": {
+          "url": "/uploads/snapshots/2026/09/436229a567a04c5ebbe60026c49cf8c3.jpg",
+          "status": 200,
+          "content_type": "image/jpeg",
+          "bytes": 26122,
+          "jpeg": true
+        },
+        "metrics": {
+          "ear": 0.4411,
+          "mar": 1.2752,
+          "yawn_prob": 0.9717,
+          "yawn_count": 4
+        }
+      },
+      {
+        "id": 615,
+        "trip_id": 157,
+        "event_type": "hands_off_wheel",
+        "event_label": "Rời tay khỏi vô lăng",
+        "level": 2,
+        "level_label": "Cảnh báo",
+        "confidence": 0.7865,
+        "duration_seconds": 2.267,
+        "started_at": "2026-09-14T19:43:53",
+        "created_at": "2026-09-14T19:44:13",
+        "client_event_id": "a0a3cba1-909e-42d3-b4e0-08ec253fee51",
+        "snapshot": {
+          "url": "/uploads/snapshots/2026/09/0c624ccd46964ebdb5e364d5946535b5.jpg",
+          "status": 200,
+          "content_type": "image/jpeg",
+          "bytes": 36412,
+          "jpeg": true
+        },
+        "metrics": {
+          "hands_off_wheel_prob": 0.6952
+        }
+      },
+      {
+        "id": 616,
+        "trip_id": 157,
+        "event_type": "head_turned",
+        "event_label": "Quay mặt khỏi hướng đường",
+        "level": 3,
+        "level_label": "Nguy hiểm",
+        "confidence": 0.7205,
+        "duration_seconds": 6.0,
+        "started_at": "2026-09-14T19:43:59",
+        "created_at": "2026-09-14T19:44:13",
+        "client_event_id": "4f76dc86-fd33-4f0c-99e1-69fa28038fdb",
+        "snapshot": {
+          "url": "/uploads/snapshots/2026/09/85026aad8840457da4b3f0692449a22a.jpg",
+          "status": 200,
+          "content_type": "image/jpeg",
+          "bytes": 35072,
+          "jpeg": true
+        },
+        "metrics": {
+          "yaw": 38.02,
+          "pitch": -5.29,
+          "yaw_offset": 37.66,
+          "pitch_offset": -12.84
+        }
+      },
+      {
+        "id": 617,
+        "trip_id": 157,
+        "event_type": "drowsiness",
+        "event_label": "Buồn ngủ",
+        "level": 1,
+        "level_label": "Nhắc nhở",
+        "confidence": 0.7729,
+        "duration_seconds": 0.2,
+        "started_at": "2026-09-14T19:44:16",
+        "created_at": "2026-09-14T19:44:17",
+        "client_event_id": "0002e58a-19c4-45aa-81ea-bca23e46166e",
+        "snapshot": {
+          "url": "/uploads/snapshots/2026/09/70d4b11625c04b9b88ab4388e2b5c830.jpg",
+          "status": 200,
+          "content_type": "image/jpeg",
+          "bytes": 53533,
+          "jpeg": true
+        },
+        "metrics": {
+          "ear": 0.2544,
+          "yaw": -49.26,
+          "pitch": -14.19,
+          "perclos": 0.1512,
+          "eye_closed_prob": 0.7157,
+          "eye_closed_seconds": 0.067
+        }
+      },
+      {
+        "id": 618,
+        "trip_id": 157,
+        "event_type": "phone_usage",
+        "event_label": "Sử dụng điện thoại",
+        "level": 3,
+        "level_label": "Nguy hiểm",
+        "confidence": 0.9085,
+        "duration_seconds": 4.0,
+        "started_at": "2026-09-14T19:44:16",
+        "created_at": "2026-09-14T19:44:20",
+        "client_event_id": "740236b9-c332-4fef-a56e-717f635dc86d",
+        "snapshot": {
+          "url": "/uploads/snapshots/2026/09/d5965e4b389043649e4c285f40cefbac.jpg",
+          "status": 200,
+          "content_type": "image/jpeg",
+          "bytes": 46453,
+          "jpeg": true
+        },
+        "metrics": {
+          "phone_usage_prob": 0.9087
+        }
+      },
+      {
+        "id": 619,
+        "trip_id": 157,
+        "event_type": "no_face",
+        "event_label": "Không nhận diện được tài xế",
+        "level": 2,
+        "level_label": "Cảnh báo",
+        "confidence": 1.0,
+        "duration_seconds": 10.0,
+        "started_at": "2026-09-14T19:44:15",
+        "created_at": "2026-09-14T19:44:25",
+        "client_event_id": "f0c639f3-258b-4326-b52f-6914c609f676",
+        "snapshot": {
+          "url": "/uploads/snapshots/2026/09/262cbe6aa8164e46912ab1af2e90d851.jpg",
+          "status": 200,
+          "content_type": "image/jpeg",
+          "bytes": 50021,
+          "jpeg": true
+        },
+        "metrics": {}
+      },
+      {
+        "id": 620,
+        "trip_id": 157,
+        "event_type": "drinking",
+        "event_label": "Ăn uống khi lái xe",
+        "level": 1,
+        "level_label": "Nhắc nhở",
+        "confidence": 0.8559,
+        "duration_seconds": 2.0,
+        "started_at": "2026-09-14T19:44:26",
+        "created_at": "2026-09-14T19:44:28",
+        "client_event_id": "c2e9ee7d-2715-41a0-b181-500f7f091d38",
+        "snapshot": {
+          "url": "/uploads/snapshots/2026/09/3d588572b3ec46c2befacf46b16852e8.jpg",
+          "status": 200,
+          "content_type": "image/jpeg",
+          "bytes": 61142,
+          "jpeg": true
+        },
+        "metrics": {
+          "mar": 0.1766,
+          "drinking_prob": 0.8685
+        }
+      },
+      {
+        "id": 621,
+        "trip_id": 157,
+        "event_type": "hands_off_wheel",
+        "event_label": "Rời tay khỏi vô lăng",
+        "level": 3,
+        "level_label": "Nguy hiểm",
+        "confidence": 0.8958,
+        "duration_seconds": 5.0,
+        "started_at": "2026-09-14T19:44:34",
+        "created_at": "2026-09-14T19:44:39",
+        "client_event_id": "80d89fa4-d55a-42ed-ae62-9662e2ae661a",
+        "snapshot": {
+          "url": "/uploads/snapshots/2026/09/d7c1cfe714e14d96b0dab0b10b5231a8.jpg",
+          "status": 200,
+          "content_type": "image/jpeg",
+          "bytes": 50138,
+          "jpeg": true
+        },
+        "metrics": {
+          "hands_off_wheel_prob": 0.9206
+        }
+      },
+      {
+        "id": 622,
+        "trip_id": 157,
+        "event_type": "drowsiness",
+        "event_label": "Buồn ngủ",
+        "level": 1,
+        "level_label": "Nhắc nhở",
+        "confidence": 0.7103,
+        "duration_seconds": 1.0,
+        "started_at": "2026-09-14T19:44:42",
+        "created_at": "2026-09-14T19:44:44",
+        "client_event_id": "f0b5d1a7-48ad-4669-b52f-4dab85e3b499",
+        "snapshot": {
+          "url": "/uploads/snapshots/2026/09/64b1c9bf83c44c18b8ae83e67e3b7f94.jpg",
+          "status": 200,
+          "content_type": "image/jpeg",
+          "bytes": 57668,
+          "jpeg": true
+        },
+        "metrics": {
+          "ear": 0.4911,
+          "yaw": -43.06,
+          "pitch": -13.0,
+          "perclos": 0.1507,
+          "eye_closed_prob": 0.6913,
+          "eye_closed_seconds": 0.6
+        }
+      },
+      {
+        "id": 623,
+        "trip_id": 157,
+        "event_type": "drowsiness",
+        "event_label": "Buồn ngủ",
+        "level": 1,
+        "level_label": "Nhắc nhở",
+        "confidence": 0.8205,
+        "duration_seconds": 10.933,
+        "started_at": "2026-09-14T19:44:45",
+        "created_at": "2026-09-14T19:44:56",
+        "client_event_id": "777017df-9b35-4056-a73f-1935a59e00d4",
+        "snapshot": {
+          "url": "/uploads/snapshots/2026/09/1013ec1f85d24e2f9b3a3365356e4f57.jpg",
+          "status": 200,
+          "content_type": "image/jpeg",
+          "bytes": 26265,
+          "jpeg": true
+        },
+        "metrics": {
+          "ear": 0.4283,
+          "yaw": 26.28,
+          "pitch": -28.26,
+          "perclos": 0.1767,
+          "eye_closed_prob": 0.9503,
+          "eye_closed_seconds": 0.0
+        }
+      }
+    ],
+    "edge_event_lines": [
+      "19:43:28 WARNING edge_client: SỰ KIỆN Buồn ngủ · M3 Nguy hiểm — tin cậy 0,94, thời lượng 3,0 giây, bắt đầu 2026-09-14T19:43:24, chỉ số {'ear': 0.0391, 'perclos': 0.2312, 'eye_closed_seconds': 3.0, 'eye_closed_prob': 0.9805, 'yaw': 2.29, 'pitch': 7.73}",
+      "19:43:44 WARNING edge_client: SỰ KIỆN Ngáp nhiều lần · M1 Nhắc nhở — tin cậy 0,88, thời lượng 7,7 giây, bắt đầu 2026-09-14T19:43:36, chỉ số {'mar': 1.1048, 'ear': 0.2969, 'yawn_prob': 0.9715, 'yawn_count': 2}",
+      "19:43:56 WARNING edge_client: SỰ KIỆN Buồn ngủ · M1 Nhắc nhở — tin cậy 0,54, thời lượng 11,1 giây, bắt đầu 2026-09-14T19:43:44, chỉ số {'ear': 0.3046, 'perclos': 0.1689, 'eye_closed_seconds': 0.0, 'eye_closed_prob': 0.0213, 'yaw': -1.56, 'pitch': 4.81}",
+      "19:43:56 WARNING edge_client: SỰ KIỆN Ngáp nhiều lần · M2 Cảnh báo — tin cậy 0,89, thời lượng 19,7 giây, bắt đầu 2026-09-14T19:43:36, chỉ số {'mar': 1.2752, 'ear': 0.4411, 'yawn_prob': 0.9717, 'yawn_count': 4}",
+      "19:43:56 WARNING edge_client: SỰ KIỆN Rời tay khỏi vô lăng · M2 Cảnh báo — tin cậy 0,79, thời lượng 2,3 giây, bắt đầu 2026-09-14T19:43:53, chỉ số {'hands_off_wheel_prob': 0.6952}",
+      "19:44:05 WARNING edge_client: SỰ KIỆN Quay mặt khỏi hướng đường · M3 Nguy hiểm — tin cậy 0,72, thời lượng 6,0 giây, bắt đầu 2026-09-14T19:43:59, chỉ số {'yaw': 38.02, 'pitch': -5.29, 'yaw_offset': 37.66, 'pitch_offset': -12.84}",
+      "19:44:17 WARNING edge_client: SỰ KIỆN Buồn ngủ · M1 Nhắc nhở — tin cậy 0,77, thời lượng 0,2 giây, bắt đầu 2026-09-14T19:44:16, chỉ số {'ear': 0.2544, 'perclos': 0.1512, 'eye_closed_seconds': 0.067, 'eye_closed_prob': 0.7157, 'yaw': -49.26, 'pitch': -14.19}",
+      "19:44:20 WARNING edge_client: SỰ KIỆN Sử dụng điện thoại · M3 Nguy hiểm — tin cậy 0,91, thời lượng 4,0 giây, bắt đầu 2026-09-14T19:44:16, chỉ số {'phone_usage_prob': 0.9087}",
+      "19:44:25 WARNING edge_client: SỰ KIỆN Không nhận diện được tài xế · M2 Cảnh báo — tin cậy 1,00, thời lượng 10,0 giây, bắt đầu 2026-09-14T19:44:15, chỉ số {}",
+      "19:44:28 WARNING edge_client: SỰ KIỆN Ăn uống khi lái xe · M1 Nhắc nhở — tin cậy 0,86, thời lượng 2,0 giây, bắt đầu 2026-09-14T19:44:26, chỉ số {'drinking_prob': 0.8685, 'mar': 0.1766}",
+      "19:44:39 WARNING edge_client: SỰ KIỆN Rời tay khỏi vô lăng · M3 Nguy hiểm — tin cậy 0,90, thời lượng 5,0 giây, bắt đầu 2026-09-14T19:44:34, chỉ số {'hands_off_wheel_prob': 0.9206}",
+      "19:44:44 WARNING edge_client: SỰ KIỆN Buồn ngủ · M1 Nhắc nhở — tin cậy 0,71, thời lượng 1,0 giây, bắt đầu 2026-09-14T19:44:42, chỉ số {'ear': 0.4911, 'perclos': 0.1507, 'eye_closed_seconds': 0.6, 'eye_closed_prob': 0.6913, 'yaw': -43.06, 'pitch': -13.0}",
+      "19:44:56 WARNING edge_client: SỰ KIỆN Buồn ngủ · M1 Nhắc nhở — tin cậy 0,82, thời lượng 10,9 giây, bắt đầu 2026-09-14T19:44:45, chỉ số {'ear': 0.4283, 'perclos': 0.1767, 'eye_closed_seconds': 0.0, 'eye_closed_prob': 0.9503, 'yaw': 26.28, 'pitch': -28.26}"
+    ],
+    "edge_summary_lines": [
+      "19:43:14 INFO    edge_client.backend: Bắt đầu hành trình #157",
+      "19:43:28 INFO    edge_client.backend: Đã gửi 1 sự kiện lên trung tâm (còn chờ 0)",
+      "19:43:44 INFO    edge_client.backend: Đã gửi 1 sự kiện lên trung tâm (còn chờ 0)",
+      "19:44:13 INFO    edge_client.backend: Đã gửi 4 sự kiện lên trung tâm (còn chờ 0)",
+      "19:44:17 INFO    edge_client.backend: Đã gửi 1 sự kiện lên trung tâm (còn chờ 0)",
+      "19:44:20 INFO    edge_client.backend: Đã gửi 1 sự kiện lên trung tâm (còn chờ 0)",
+      "19:44:25 INFO    edge_client.backend: Đã gửi 1 sự kiện lên trung tâm (còn chờ 0)",
+      "19:44:28 INFO    edge_client.backend: Đã gửi 1 sự kiện lên trung tâm (còn chờ 0)",
+      "19:44:40 INFO    edge_client.backend: Đã gửi 1 sự kiện lên trung tâm (còn chờ 0)",
+      "19:44:44 INFO    edge_client.backend: Đã gửi 1 sự kiện lên trung tâm (còn chờ 0)",
+      "19:44:56 INFO    edge_client.backend: Đã gửi 1 sự kiện lên trung tâm (còn chờ 0)",
+      "19:44:56 INFO    edge_client.backend: Đã kết thúc hành trình #157",
+      "19:44:56 INFO    edge_client: Tổng kết: 1530 khung trong 102,1 giây (15,0 khung/giây), phát hiện mặt 68,3%, trễ trung bình 34,8 ms, 21 cảnh báo tại chỗ, 13 sự kiện",
+      "19:44:56 INFO    edge_client: Đồng bộ backend: {'heartbeats': 73, 'heartbeat_failures': 2, 'frames': 131, 'events_sent': 13, 'events_rejected': 0}"
+    ]
+  },
+  "step4_duplicate_resend": {
+    "trip_id": 157,
+    "client_event_id": "5cd19d4f-5065-420b-bc0e-c054facff72b",
+    "events_before": 13,
+    "resend_http_status": 200,
+    "resend_returned_event_id": 611,
+    "original_event_id": 611,
+    "resend_via_outbox": {
+      "sent": 1,
+      "rejected": 0,
+      "remaining": 0
+    },
+    "events_after": 13,
+    "rows_with_same_client_event_id": 1
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "train": {
+    "arkaya_bakma": {
+      "nguon": {
+        "khac:aug": 1507,
+        "statefarm": 1493
+      },
+      "lop_state_farm_goc": {
+        "c7": 1493
+      },
+      "so_tai_xe_state_farm": 20
+    },
+    "esneme": {
+      "nguon": {
+        "khac:adv": 547,
+        "khac:aug": 2453
+      },
+      "lop_state_farm_goc": {},
+      "so_tai_xe_state_farm": 0
+    },
+    "etrafa_bakinma": {
+      "nguon": {
+        "statefarm": 4774
+      },
+      "lop_state_farm_goc": {
+        "c8": 1423,
+        "c5": 1708,
+        "c9": 1643
+      },
+      "so_tai_xe_state_farm": 20
+    },
+    "sigara_icme": {
+      "nguon": {},
+      "lop_state_farm_goc": {},
+      "so_tai_xe_state_farm": 0
+    },
+    "su_icme": {
+      "nguon": {
+        "khac:aug": 1276,
+        "statefarm": 1724
+      },
+      "lop_state_farm_goc": {
+        "c6": 1724
+      },
+      "so_tai_xe_state_farm": 20
+    },
+    "telefonla_konusma": {
+      "nguon": {
+        "statefarm": 6875
+      },
+      "lop_state_farm_goc": {
+        "c1": 1688,
+        "c2": 1721,
+        "c4": 1721,
+        "c3": 1745
+      },
+      "so_tai_xe_state_farm": 20
+    }
+  },
+  "validation": {
+    "arkaya_bakma": {
+      "nguon": {
+        "statefarm": 509
+      },
+      "lop_state_farm_goc": {
+        "c7": 509
+      },
+      "so_tai_xe_state_farm": 6
+    },
+    "esneme": {
+      "nguon": {
+        "khac:adv": 90
+      },
+      "lop_state_farm_goc": {},
+      "so_tai_xe_state_farm": 0
+    },
+    "etrafa_bakinma": {
+      "nguon": {
+        "statefarm": 1578
+      },
+      "lop_state_farm_goc": {
+        "c8": 488,
+        "c5": 604,
+        "c9": 486
+      },
+      "so_tai_xe_state_farm": 6
+    },
+    "sigara_icme": {
+      "nguon": {},
+      "lop_state_farm_goc": {},
+      "so_tai_xe_state_farm": 0
+    },
+    "su_icme": {
+      "nguon": {
+        "statefarm": 601
+      },
+      "lop_state_farm_goc": {
+        "c6": 601
+      },
+      "so_tai_xe_state_farm": 6
+    },
+    "telefonla_konusma": {
+      "nguon": {
+        "statefarm": 2381
+      },
+      "lop_state_farm_goc": {
+        "c2": 596,
+        "c4": 605,
+        "c3": 601,
+        "c1": 579
+      },
+      "so_tai_xe_state_farm": 6
+    }
+  }
+}

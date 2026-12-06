@@ -51,6 +51,10 @@ screenshots/
 decuong/
 baocao/
 slide/
+slides/
+create_slides.py
+main_report.py
+update_toc.py
 report/
 reports/*.docx
 yeucau/

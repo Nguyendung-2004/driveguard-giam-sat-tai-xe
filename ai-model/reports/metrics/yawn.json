@@ -1,0 +1,733 @@
+{
+  "name": "yawn",
+  "version": "3.0.0",
+  "architecture": "small_cnn",
+  "dataset": "DMD Drowsiness (Vicomtech, video tài xế thật, chia theo người) + c3rl/yawning-people (ảnh AI) + bigamma cabin videos (video AI, chia theo nhóm danh tính)",
+  "data_note": "DMD là video tài xế THẬT (camera RealSense cận mặt, 13 người, chia theo người); yawning-people là ảnh AI, bigamma là video AI",
+  "evaluation": "ONNX FP32 onnxruntime CPU; vùng miệng cắt bằng dgcore.face_geometry.crop_regions trên khung gốc",
+  "classes": [
+    "no_yawn",
+    "yawn"
+  ],
+  "accuracy": 0.996787,
+  "precision_macro": 0.997575,
+  "recall_macro": 0.98366,
+  "f1_macro": 0.990494,
+  "specificity_macro": 0.98366,
+  "roc_auc": 0.999177,
+  "per_class": {
+    "no_yawn": {
+      "precision": 0.99661,
+      "recall": 0.999852,
+      "f1": 0.998229,
+      "specificity": 0.967468,
+      "support": 6763
+    },
+    "yawn": {
+      "precision": 0.99854,
+      "recall": 0.967468,
+      "f1": 0.982759,
+      "specificity": 0.999852,
+      "support": 707
+    }
+  },
+  "confusion_matrix": [
+    [
+      6762,
+      1
+    ],
+    [
+      23,
+      684
+    ]
+  ],
+  "confusion_matrix_labels": {
+    "rows": "thực tế",
+    "columns": "dự đoán",
+    "order": [
+      "no_yawn",
+      "yawn"
+    ]
+  },
+  "top_level_metrics_source": "DMD test (tài xế thật chưa thấy)",
+  "test_by_source_fp32": {
+    "yp": {
+      "accuracy": 0.974044,
+      "precision_macro": 0.974381,
+      "recall_macro": 0.974063,
+      "f1_macro": 0.97404,
+      "specificity_macro": 0.974063,
+      "per_class": {
+        "no_yawn": {
+          "precision": 0.987377,
+          "recall": 0.960437,
+          "f1": 0.973721,
+          "specificity": 0.987688,
+          "support": 733
+        },
+        "yawn": {
+          "precision": 0.961385,
+          "recall": 0.987688,
+          "f1": 0.974359,
+          "specificity": 0.960437,
+          "support": 731
+        }
+      },
+      "confusion_matrix": [
+        [
+          704,
+          29
+        ],
+        [
+          9,
+          722
+        ]
+      ],
+      "confusion_matrix_labels": {
+        "rows": "thực tế",
+        "columns": "dự đoán",
+        "order": [
+          "no_yawn",
+          "yawn"
+        ]
+      },
+      "samples": 1464,
+      "roc_auc": 0.996448
+    },
+    "bigamma": {
+      "accuracy": 0.999054,
+      "precision_macro": 0.973684,
+      "recall_macro": 0.999519,
+      "f1_macro": 0.986246,
+      "specificity_macro": 0.999519,
+      "per_class": {
+        "no_yawn": {
+          "precision": 1.0,
+          "recall": 0.999038,
+          "f1": 0.999519,
+          "specificity": 1.0,
+          "support": 1039
+        },
+        "yawn": {
+          "precision": 0.947368,
+          "recall": 1.0,
+          "f1": 0.972973,
+          "specificity": 0.999038,
+          "support": 18
+        }
+      },
+      "confusion_matrix": [
+        [
+          1038,
+          1
+        ],
+        [
+          0,
+          18
+        ]
+      ],
+      "confusion_matrix_labels": {
+        "rows": "thực tế",
+        "columns": "dự đoán",
+        "order": [
+          "no_yawn",
+          "yawn"
+        ]
+      },
+      "samples": 1057,
+      "roc_auc": 1.0
+    },
+    "dmd": {
+      "accuracy": 0.996787,
+      "precision_macro": 0.997575,
+      "recall_macro": 0.98366,
+      "f1_macro": 0.990494,
+      "specificity_macro": 0.98366,
+      "per_class": {
+        "no_yawn": {
+          "precision": 0.99661,
+          "recall": 0.999852,
+          "f1": 0.998229,
+          "specificity": 0.967468,
+          "support": 6763
+        },
+        "yawn": {
+          "precision": 0.99854,
+          "recall": 0.967468,
+          "f1": 0.982759,
+          "specificity": 0.999852,
+          "support": 707
+        }
+      },
+      "confusion_matrix": [
+        [
+          6762,
+          1
+        ],
+        [
+          23,
+          684
+        ]
+      ],
+      "confusion_matrix_labels": {
+        "rows": "thực tế",
+        "columns": "dự đoán",
+        "order": [
+          "no_yawn",
+          "yawn"
+        ]
+      },
+      "samples": 7470,
+      "roc_auc": 0.999177
+    }
+  },
+  "test_by_source_int8": {
+    "yp": {
+      "accuracy": 0.974044,
+      "precision_macro": 0.974381,
+      "recall_macro": 0.974063,
+      "f1_macro": 0.97404,
+      "specificity_macro": 0.974063,
+      "per_class": {
+        "no_yawn": {
+          "precision": 0.987377,
+          "recall": 0.960437,
+          "f1": 0.973721,
+          "specificity": 0.987688,
+          "support": 733
+        },
+        "yawn": {
+          "precision": 0.961385,
+          "recall": 0.987688,
+          "f1": 0.974359,
+          "specificity": 0.960437,
+          "support": 731
+        }
+      },
+      "confusion_matrix": [
+        [
+          704,
+          29
+        ],
+        [
+          9,
+          722
+        ]
+      ],
+      "confusion_matrix_labels": {
+        "rows": "thực tế",
+        "columns": "dự đoán",
+        "order": [
+          "no_yawn",
+          "yawn"
+        ]
+      },
+      "samples": 1464,
+      "roc_auc": 0.99629
+    },
+    "bigamma": {
+      "accuracy": 0.999054,
+      "precision_macro": 0.973684,
+      "recall_macro": 0.999519,
+      "f1_macro": 0.986246,
+      "specificity_macro": 0.999519,
+      "per_class": {
+        "no_yawn": {
+          "precision": 1.0,
+          "recall": 0.999038,
+          "f1": 0.999519,
+          "specificity": 1.0,
+          "support": 1039
+        },
+        "yawn": {
+          "precision": 0.947368,
+          "recall": 1.0,
+          "f1": 0.972973,
+          "specificity": 0.999038,
+          "support": 18
+        }
+      },
+      "confusion_matrix": [
+        [
+          1038,
+          1
+        ],
+        [
+          0,
+          18
+        ]
+      ],
+      "confusion_matrix_labels": {
+        "rows": "thực tế",
+        "columns": "dự đoán",
+        "order": [
+          "no_yawn",
+          "yawn"
+        ]
+      },
+      "samples": 1057,
+      "roc_auc": 1.0
+    },
+    "dmd": {
+      "accuracy": 0.996653,
+      "precision_macro": 0.996847,
+      "recall_macro": 0.983586,
+      "f1_macro": 0.990104,
+      "specificity_macro": 0.983586,
+      "per_class": {
+        "no_yawn": {
+          "precision": 0.99661,
+          "recall": 0.999704,
+          "f1": 0.998155,
+          "specificity": 0.967468,
+          "support": 6763
+        },
+        "yawn": {
+          "precision": 0.997085,
+          "recall": 0.967468,
+          "f1": 0.982053,
+          "specificity": 0.999704,
+          "support": 707
+        }
+      },
+      "confusion_matrix": [
+        [
+          6761,
+          2
+        ],
+        [
+          23,
+          684
+        ]
+      ],
+      "confusion_matrix_labels": {
+        "rows": "thực tế",
+        "columns": "dự đoán",
+        "order": [
+          "no_yawn",
+          "yawn"
+        ]
+      },
+      "samples": 7470,
+      "roc_auc": 0.999124
+    }
+  },
+  "val_by_source_fp32": {
+    "yp": {
+      "accuracy": 0.968579,
+      "precision_macro": 0.968763,
+      "recall_macro": 0.968623,
+      "f1_macro": 0.968577,
+      "specificity_macro": 0.968623,
+      "per_class": {
+        "no_yawn": {
+          "precision": 0.979138,
+          "recall": 0.957823,
+          "f1": 0.968363,
+          "specificity": 0.979424,
+          "support": 735
+        },
+        "yawn": {
+          "precision": 0.958389,
+          "recall": 0.979424,
+          "f1": 0.968792,
+          "specificity": 0.957823,
+          "support": 729
+        }
+      },
+      "confusion_matrix": [
+        [
+          704,
+          31
+        ],
+        [
+          15,
+          714
+        ]
+      ],
+      "confusion_matrix_labels": {
+        "rows": "thực tế",
+        "columns": "dự đoán",
+        "order": [
+          "no_yawn",
+          "yawn"
+        ]
+      },
+      "samples": 1464,
+      "roc_auc": 0.993593
+    },
+    "bigamma": {
+      "accuracy": 1.0,
+      "precision_macro": 1.0,
+      "recall_macro": 1.0,
+      "f1_macro": 1.0,
+      "specificity_macro": 1.0,
+      "per_class": {
+        "no_yawn": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "specificity": 1.0,
+          "support": 1072
+        },
+        "yawn": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "specificity": 1.0,
+          "support": 18
+        }
+      },
+      "confusion_matrix": [
+        [
+          1072,
+          0
+        ],
+        [
+          0,
+          18
+        ]
+      ],
+      "confusion_matrix_labels": {
+        "rows": "thực tế",
+        "columns": "dự đoán",
+        "order": [
+          "no_yawn",
+          "yawn"
+        ]
+      },
+      "samples": 1090,
+      "roc_auc": 1.0
+    },
+    "dmd": {
+      "accuracy": 0.9964,
+      "precision_macro": 0.996106,
+      "recall_macro": 0.983885,
+      "f1_macro": 0.989898,
+      "specificity_macro": 0.983885,
+      "per_class": {
+        "no_yawn": {
+          "precision": 0.996472,
+          "recall": 0.999538,
+          "f1": 0.998003,
+          "specificity": 0.968232,
+          "support": 6499
+        },
+        "yawn": {
+          "precision": 0.995739,
+          "recall": 0.968232,
+          "f1": 0.981793,
+          "specificity": 0.999538,
+          "support": 724
+        }
+      },
+      "confusion_matrix": [
+        [
+          6496,
+          3
+        ],
+        [
+          23,
+          701
+        ]
+      ],
+      "confusion_matrix_labels": {
+        "rows": "thực tế",
+        "columns": "dự đoán",
+        "order": [
+          "no_yawn",
+          "yawn"
+        ]
+      },
+      "samples": 7223,
+      "roc_auc": 0.999752
+    }
+  },
+  "dmd_test_details_fp32": {
+    "yawn_events": 6,
+    "yawn_events_detected": 6,
+    "event_rule": "một lần ngáp được tính là bắt được khi ≥ 0.33 số khung ngáp của lần đó bị báo ngáp",
+    "false_yawn_rate_all_negatives": 0.000148,
+    "false_yawn_rate_mouth_open_negatives": 0.5,
+    "mouth_open_negative_frames": 2,
+    "hand_covered_frames": 1044,
+    "hand_covered_predicted_yawn_rate": 0.064176
+  },
+  "dmd_test_details_int8": {
+    "yawn_events": 6,
+    "yawn_events_detected": 6,
+    "event_rule": "một lần ngáp được tính là bắt được khi ≥ 0.33 số khung ngáp của lần đó bị báo ngáp",
+    "false_yawn_rate_all_negatives": 0.000296,
+    "false_yawn_rate_mouth_open_negatives": 0.5,
+    "mouth_open_negative_frames": 2,
+    "hand_covered_frames": 1044,
+    "hand_covered_predicted_yawn_rate": 0.063218
+  },
+  "v2_on_same_tests": {
+    "val_weighted_f1_same_rule": 0.961359,
+    "test_by_source": {
+      "yp": {
+        "accuracy": 0.98429,
+        "precision_macro": 0.984301,
+        "recall_macro": 0.984287,
+        "f1_macro": 0.98429,
+        "specificity_macro": 0.984287,
+        "roc_auc": 0.998354,
+        "yawn_precision": 0.986264,
+        "yawn_recall": 0.982216,
+        "no_yawn_recall": 0.986357,
+        "samples": 1464
+      },
+      "bigamma": {
+        "accuracy": 1.0,
+        "precision_macro": 1.0,
+        "recall_macro": 1.0,
+        "f1_macro": 1.0,
+        "specificity_macro": 1.0,
+        "roc_auc": 1.0,
+        "yawn_precision": 1.0,
+        "yawn_recall": 1.0,
+        "no_yawn_recall": 1.0,
+        "samples": 1057
+      },
+      "dmd": {
+        "accuracy": 0.989826,
+        "precision_macro": 0.994444,
+        "recall_macro": 0.946252,
+        "f1_macro": 0.968806,
+        "specificity_macro": 0.946252,
+        "roc_auc": 0.990654,
+        "yawn_precision": 1.0,
+        "yawn_recall": 0.892504,
+        "no_yawn_recall": 1.0,
+        "samples": 7470
+      }
+    },
+    "dmd_test_details": {
+      "yawn_events": 6,
+      "yawn_events_detected": 6,
+      "event_rule": "một lần ngáp được tính là bắt được khi ≥ 0.33 số khung ngáp của lần đó bị báo ngáp",
+      "false_yawn_rate_all_negatives": 0.0,
+      "false_yawn_rate_mouth_open_negatives": 0.0,
+      "mouth_open_negative_frames": 2,
+      "hand_covered_frames": 1044,
+      "hand_covered_predicted_yawn_rate": 0.019157
+    }
+  },
+  "mar_baseline_dmd_test": {
+    "accuracy": 0.990361,
+    "f1_macro": 0.970527,
+    "yawn_recall": 0.898161,
+    "no_yawn_recall": 1.0
+  },
+  "int8_published": true,
+  "split_dmd": {
+    "source": "DMD - Driver Monitoring Dataset (Vicomtech), phần Drowsiness s5, camera rgb_face Intel RealSense D415 1280×720; bản sao trên HuggingFace nyvantran/drowsy_dataset; giấy phép gốc CC BY-NC 4.0 (chỉ dùng nghiên cứu, phi thương mại)",
+    "split_rule": "Chia THEO TÀI XẾ (13 người, phiên lặp của cùng người vào cùng tập); tìm ngẫu nhiên 40.000 phương án gần 60/20/20 số khung ngáp, không ngáp và mắt nhắm, val/test mỗi tập ≥ 2 tài xế có ngáp; seed 20260914",
+    "yawn_labeling": {
+      "yawn_visible": "Khung trong khoảng 'Yawning without hand' do người gán nhãn DMD, MAR ≥ 0.35 (bỏ pha bắt đầu/kết thúc khi miệng chưa mở)",
+      "no_yawn": "Khung ngoài mọi khoảng ngáp, cách khoảng ngáp > 15 khung; giữ nguyên mọi MAR (nói chuyện, cười là mẫu âm khó thật)",
+      "yawn_hand_covered": "Khoảng 'Yawning with hand': miệng bị tay che, không huấn luyện, chỉ báo cáo tỷ lệ mô hình báo ngáp",
+      "min_mouth_px": 40
+    },
+    "eye_labeling": "eyes_state/close → closed, eyes_state/open → open (bỏ opening/closing/undefined); 2 mắt mỗi khung, xác suất trung bình",
+    "split_cost": 0.059651,
+    "assignment": {
+      "gA_1": "train",
+      "gA_5": "test",
+      "gB_10": "train",
+      "gB_6": "test",
+      "gB_7": "val",
+      "gB_9": "val",
+      "gC_13": "train",
+      "gC_14": "train",
+      "gE_29": "test",
+      "gF_23": "train",
+      "gZ_33": "train",
+      "gZ_36": "train",
+      "gZ_37": "val"
+    },
+    "subjects": {
+      "gA_1": {
+        "yawn": 252,
+        "no_yawn": 2197,
+        "eye_closed": 660,
+        "eye_open": 1593,
+        "sessions": 1
+      },
+      "gA_5": {
+        "yawn": 160,
+        "no_yawn": 2282,
+        "eye_closed": 550,
+        "eye_open": 1212,
+        "sessions": 1
+      },
+      "gB_10": {
+        "yawn": 502,
+        "no_yawn": 4917,
+        "eye_closed": 1664,
+        "eye_open": 3192,
+        "sessions": 2
+      },
+      "gB_6": {
+        "yawn": 246,
+        "no_yawn": 1975,
+        "eye_closed": 176,
+        "eye_open": 1538,
+        "sessions": 1
+      },
+      "gB_7": {
+        "yawn": 380,
+        "no_yawn": 2028,
+        "eye_closed": 616,
+        "eye_open": 1289,
+        "sessions": 1
+      },
+      "gB_9": {
+        "yawn": 165,
+        "no_yawn": 2345,
+        "eye_closed": 646,
+        "eye_open": 1377,
+        "sessions": 1
+      },
+      "gC_13": {
+        "yawn": 158,
+        "no_yawn": 1919,
+        "eye_closed": 165,
+        "eye_open": 1711,
+        "sessions": 1
+      },
+      "gC_14": {
+        "yawn": 64,
+        "no_yawn": 2219,
+        "eye_closed": 477,
+        "eye_open": 1669,
+        "sessions": 1
+      },
+      "gE_29": {
+        "yawn": 301,
+        "no_yawn": 2506,
+        "eye_closed": 953,
+        "eye_open": 1280,
+        "sessions": 1
+      },
+      "gF_23": {
+        "yawn": 784,
+        "no_yawn": 4312,
+        "eye_closed": 938,
+        "eye_open": 4190,
+        "sessions": 2
+      },
+      "gZ_33": {
+        "yawn": 269,
+        "no_yawn": 4343,
+        "eye_closed": 1193,
+        "eye_open": 3426,
+        "sessions": 2
+      },
+      "gZ_36": {
+        "yawn": 155,
+        "no_yawn": 2277,
+        "eye_closed": 373,
+        "eye_open": 1143,
+        "sessions": 1
+      },
+      "gZ_37": {
+        "yawn": 179,
+        "no_yawn": 2126,
+        "eye_closed": 416,
+        "eye_open": 1139,
+        "sessions": 1
+      }
+    },
+    "split_counts": {
+      "train": {
+        "subjects": [
+          "gA_1",
+          "gB_10",
+          "gC_13",
+          "gC_14",
+          "gF_23",
+          "gZ_33",
+          "gZ_36"
+        ],
+        "yawn_frames": 2184,
+        "no_yawn_frames": 22184,
+        "yawn_events": 24,
+        "hand_covered_frames": 4329,
+        "eye_closed_frames": 5470,
+        "eye_open_frames": 16924
+      },
+      "val": {
+        "subjects": [
+          "gB_7",
+          "gB_9",
+          "gZ_37"
+        ],
+        "yawn_frames": 724,
+        "no_yawn_frames": 6499,
+        "yawn_events": 8,
+        "hand_covered_frames": 869,
+        "eye_closed_frames": 1678,
+        "eye_open_frames": 3805
+      },
+      "test": {
+        "subjects": [
+          "gA_5",
+          "gB_6",
+          "gE_29"
+        ],
+        "yawn_frames": 707,
+        "no_yawn_frames": 6763,
+        "yawn_events": 6,
+        "hand_covered_frames": 1044,
+        "eye_closed_frames": 1679,
+        "eye_open_frames": 4030
+      }
+    }
+  },
+  "training": {
+    "learning_rate": 0.002,
+    "weight_decay": 0.02,
+    "label_smoothing": 0.05,
+    "batch_size": 128,
+    "max_epochs": 25,
+    "patience": 7,
+    "samples_per_epoch": 30000,
+    "train_mix": {
+      "yp": 0.4,
+      "bigamma_neg": 0.15,
+      "bigamma_pos": 0.08,
+      "dmd_neg": 0.22,
+      "dmd_pos": 0.15
+    },
+    "val_weights": {
+      "yp": 0.25,
+      "bigamma": 0.25,
+      "dmd": 0.5
+    },
+    "best_epoch": 6,
+    "epochs_run": 13,
+    "train_samples": {
+      "yp_images": 6828,
+      "bigamma_frames": 3060,
+      "bigamma_yawn_frames": 55,
+      "dmd_frames": 24368,
+      "dmd_yawn_frames": 2184
+    }
+  },
+  "model_selection": "Điểm chọn = F1 macro val gộp có trọng số (yawning-people 0.25, bigamma 0.25, DMD 0.5); các kiến trúc cách mức cao nhất ≤ 0.003 coi là tương đương, ưu tiên INT8 đạt (accuracy và F1 val từng nguồn giảm ≤ 2 điểm %), rồi thời gian CPU nhanh nhất. Chỉ dùng val. Kết quả: small_cnn (điểm val 0.9871).",
+  "trained_at": "2026-10-25T10:12:22",
+  "seed": 20260914,
+  "verify_reference": {
+    "source": "yawning-people test (verify_specs chạy lại từ ảnh gốc qua FaceMesh)",
+    "accuracy": 0.974044,
+    "int8_accuracy": 0.974044
+  },
+  "int8_test_metrics": {
+    "accuracy": 0.996653,
+    "precision_macro": 0.996847,
+    "recall_macro": 0.983586,
+    "f1_macro": 0.990104
+  }
+}

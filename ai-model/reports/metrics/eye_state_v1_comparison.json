@@ -1,0 +1,216 @@
+{
+  "name": "eye_state",
+  "selection_rule": "Chọn kiến trúc có F1 macro trên val cao nhất; các kiến trúc trong phạm vi 0.003 so với mức cao nhất được xem là tương đương, trong nhóm đó ưu tiên mô hình có INT8 giảm độ chính xác val <= 2 điểm % (triển khai được bản INT8), rồi đến thời gian suy luận CPU của bản triển khai (INT8 nếu đạt, ngược lại FP32) nhanh nhất. Chỉ dùng số đo val, không dùng test. Kết quả: mobilenet_v3_small (val F1 0.9985).",
+  "crop_selection": "Chỉ huấn luyện với vùng cắt eye.",
+  "selected": {
+    "arch": "mobilenet_v3_small",
+    "crop": "eye"
+  },
+  "timing_note": "Thời gian suy luận là trung vị 200 lần chạy onnxruntime CPUExecutionProvider, 1 luồng, lô bằng số vùng cắt của 1 khung hình (eye = 2, mouth/face = 1), không gồm FaceMesh.",
+  "architectures": [
+    {
+      "arch": "small_cnn",
+      "arch_label": "CNN tự thiết kế",
+      "crop": "eye",
+      "parameters": 293970,
+      "best_epoch": 18,
+      "epochs_run": 25,
+      "train_seconds": 827.4,
+      "val": {
+        "accuracy": 0.998484,
+        "precision_macro": 0.998488,
+        "recall_macro": 0.998482,
+        "f1_macro": 0.998484
+      },
+      "test_fp32": {
+        "accuracy": 0.994241,
+        "precision_macro": 0.994242,
+        "recall_macro": 0.994242,
+        "f1_macro": 0.994241,
+        "specificity_macro": 0.994242,
+        "roc_auc": 0.999868
+      },
+      "test_fp32_per_class": {
+        "closed": {
+          "precision": 0.995146,
+          "recall": 0.993337,
+          "f1": 0.994241,
+          "specificity": 0.995146,
+          "support": 1651
+        },
+        "open": {
+          "precision": 0.993337,
+          "recall": 0.995146,
+          "f1": 0.994241,
+          "specificity": 0.993337,
+          "support": 1648
+        }
+      },
+      "test_int8": {
+        "accuracy": 0.994241,
+        "precision_macro": 0.994242,
+        "recall_macro": 0.994242,
+        "f1_macro": 0.994241
+      },
+      "fp32_mb": 1.1247,
+      "int8_mb": 0.3089,
+      "fp32_ms_per_frame_median": 2.3601,
+      "int8_ms_per_frame_median": 1.0652,
+      "fp32_ms_per_crop_median": 1.1801,
+      "onnx_vs_torch_max_abs_diff": 7.152557373046875e-07
+    },
+    {
+      "arch": "mobilenet_v3_small",
+      "arch_label": "MobileNetV3-Small",
+      "crop": "eye",
+      "parameters": 1519618,
+      "best_epoch": 10,
+      "epochs_run": 17,
+      "train_seconds": 122.9,
+      "val": {
+        "accuracy": 0.998484,
+        "precision_macro": 0.998485,
+        "recall_macro": 0.998483,
+        "f1_macro": 0.998484
+      },
+      "test_fp32": {
+        "accuracy": 0.995453,
+        "precision_macro": 0.995456,
+        "recall_macro": 0.995452,
+        "f1_macro": 0.995453,
+        "specificity_macro": 0.995452,
+        "roc_auc": 0.999877
+      },
+      "test_fp32_per_class": {
+        "closed": {
+          "precision": 0.994559,
+          "recall": 0.996366,
+          "f1": 0.995461,
+          "specificity": 0.994539,
+          "support": 1651
+        },
+        "open": {
+          "precision": 0.996353,
+          "recall": 0.994539,
+          "f1": 0.995445,
+          "specificity": 0.996366,
+          "support": 1648
+        }
+      },
+      "test_int8": {
+        "accuracy": 0.987269,
+        "precision_macro": 0.987416,
+        "recall_macro": 0.987261,
+        "f1_macro": 0.987267
+      },
+      "fp32_mb": 5.8061,
+      "int8_mb": 3.441,
+      "fp32_ms_per_frame_median": 0.5691,
+      "int8_ms_per_frame_median": 0.4598,
+      "fp32_ms_per_crop_median": 0.2846,
+      "onnx_vs_torch_max_abs_diff": 1.049041748046875e-05
+    },
+    {
+      "arch": "resnet18",
+      "arch_label": "ResNet18",
+      "crop": "eye",
+      "parameters": 11171266,
+      "best_epoch": 2,
+      "epochs_run": 9,
+      "train_seconds": 84.2,
+      "val": {
+        "accuracy": 0.997878,
+        "precision_macro": 0.997879,
+        "recall_macro": 0.997877,
+        "f1_macro": 0.997878
+      },
+      "test_fp32": {
+        "accuracy": 0.994544,
+        "precision_macro": 0.994544,
+        "recall_macro": 0.994544,
+        "f1_macro": 0.994544,
+        "specificity_macro": 0.994544,
+        "roc_auc": 0.9999
+      },
+      "test_fp32_per_class": {
+        "closed": {
+          "precision": 0.995149,
+          "recall": 0.993943,
+          "f1": 0.994545,
+          "specificity": 0.995146,
+          "support": 1651
+        },
+        "open": {
+          "precision": 0.993939,
+          "recall": 0.995146,
+          "f1": 0.994542,
+          "specificity": 0.993943,
+          "support": 1648
+        }
+      },
+      "test_int8": {
+        "accuracy": 0.994241,
+        "precision_macro": 0.994242,
+        "recall_macro": 0.994242,
+        "f1_macro": 0.994241
+      },
+      "fp32_mb": 42.6059,
+      "int8_mb": 10.7657,
+      "fp32_ms_per_frame_median": 7.0652,
+      "int8_ms_per_frame_median": 1.5289,
+      "fp32_ms_per_crop_median": 3.5326,
+      "onnx_vs_torch_max_abs_diff": 2.86102294921875e-06
+    },
+    {
+      "arch": "efficientnet_b0",
+      "arch_label": "EfficientNet-B0",
+      "crop": "eye",
+      "parameters": 4009534,
+      "best_epoch": 3,
+      "epochs_run": 10,
+      "train_seconds": 205.1,
+      "val": {
+        "accuracy": 0.998181,
+        "precision_macro": 0.998183,
+        "recall_macro": 0.99818,
+        "f1_macro": 0.998181
+      },
+      "test_fp32": {
+        "accuracy": 0.991816,
+        "precision_macro": 0.991842,
+        "recall_macro": 0.991819,
+        "f1_macro": 0.991815,
+        "specificity_macro": 0.991819,
+        "roc_auc": 0.999834
+      },
+      "test_fp32_per_class": {
+        "closed": {
+          "precision": 0.995726,
+          "recall": 0.987886,
+          "f1": 0.991791,
+          "specificity": 0.995752,
+          "support": 1651
+        },
+        "open": {
+          "precision": 0.987959,
+          "recall": 0.995752,
+          "f1": 0.99184,
+          "specificity": 0.987886,
+          "support": 1648
+        }
+      },
+      "test_int8": {
+        "accuracy": 0.9903,
+        "precision_macro": 0.990329,
+        "recall_macro": 0.990297,
+        "f1_macro": 0.9903
+      },
+      "fp32_mb": 15.2856,
+      "int8_mb": 4.6617,
+      "fp32_ms_per_frame_median": 3.1076,
+      "int8_ms_per_frame_median": 1.5597,
+      "fp32_ms_per_crop_median": 1.5538,
+      "onnx_vs_torch_max_abs_diff": 7.510185241699219e-06
+    }
+  ]
+}

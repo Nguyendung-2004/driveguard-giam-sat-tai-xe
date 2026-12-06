@@ -1,0 +1,665 @@
+{
+  "name": "yawn",
+  "version": "2.0.0",
+  "selection_rule": "Điểm chọn = F1 macro val gộp có trọng số (yawning-people 0.5, bigamma 0.5); các kiến trúc cách mức cao nhất ≤ 0.003 coi là tương đương, ưu tiên INT8 đạt (accuracy và F1 val từng nguồn giảm ≤ 2 điểm %), rồi thời gian CPU bản triển khai nhanh nhất. Chỉ dùng val. Kết quả: small_cnn (điểm val 0.9904).",
+  "selected": "small_cnn",
+  "data_warning": "bigamma là video TỔNG HỢP do AI sinh (VWU AI), không phải quay thật; kết quả trên bigamma không thay thế đánh giá trên video thật",
+  "architectures": [
+    {
+      "arch": "small_cnn",
+      "arch_label": "CNN tự thiết kế",
+      "parameters": 293970,
+      "best_epoch": 19,
+      "epochs_run": 25,
+      "train_seconds": 709.7,
+      "val_weighted_f1": 0.990436,
+      "val_by_source": {
+        "yp": {
+          "accuracy": 0.980874,
+          "precision_macro": 0.980899,
+          "recall_macro": 0.980862,
+          "f1_macro": 0.980873,
+          "specificity_macro": 0.980862,
+          "roc_auc": 0.997262,
+          "yawn_precision": 0.983448,
+          "yawn_recall": 0.978052,
+          "no_yawn_recall": 0.983673,
+          "samples": 1464
+        },
+        "bigamma": {
+          "accuracy": 1.0,
+          "precision_macro": 1.0,
+          "recall_macro": 1.0,
+          "f1_macro": 1.0,
+          "specificity_macro": 1.0,
+          "roc_auc": 1.0,
+          "yawn_precision": 1.0,
+          "yawn_recall": 1.0,
+          "no_yawn_recall": 1.0,
+          "samples": 1090
+        }
+      },
+      "test_fp32_by_source": {
+        "yp": {
+          "accuracy": 0.98429,
+          "precision_macro": 0.984301,
+          "recall_macro": 0.984287,
+          "f1_macro": 0.98429,
+          "specificity_macro": 0.984287,
+          "roc_auc": 0.998354,
+          "yawn_precision": 0.986264,
+          "yawn_recall": 0.982216,
+          "no_yawn_recall": 0.986357,
+          "samples": 1464
+        },
+        "bigamma": {
+          "accuracy": 1.0,
+          "precision_macro": 1.0,
+          "recall_macro": 1.0,
+          "f1_macro": 1.0,
+          "specificity_macro": 1.0,
+          "roc_auc": 1.0,
+          "yawn_precision": 1.0,
+          "yawn_recall": 1.0,
+          "no_yawn_recall": 1.0,
+          "samples": 1057
+        }
+      },
+      "test_int8_by_source": {
+        "yp": {
+          "accuracy": 0.983607,
+          "precision_macro": 0.983612,
+          "recall_macro": 0.983604,
+          "f1_macro": 0.983607,
+          "specificity_macro": 0.983604,
+          "roc_auc": 0.998344,
+          "yawn_precision": 0.984911,
+          "yawn_recall": 0.982216,
+          "no_yawn_recall": 0.984993,
+          "samples": 1464
+        },
+        "bigamma": {
+          "accuracy": 1.0,
+          "precision_macro": 1.0,
+          "recall_macro": 1.0,
+          "f1_macro": 1.0,
+          "specificity_macro": 1.0,
+          "roc_auc": 1.0,
+          "yawn_precision": 1.0,
+          "yawn_recall": 1.0,
+          "no_yawn_recall": 1.0,
+          "samples": 1057
+        }
+      },
+      "test_bigamma_roles_fp32": {
+        "no_yawn_behavior": {
+          "frames": 81,
+          "videos": 7,
+          "predicted_yawn_rate": 0.0,
+          "mean_p_yawn": 0.033592
+        },
+        "no_yawn_passenger": {
+          "frames": 257,
+          "videos": 11,
+          "predicted_yawn_rate": 0.0,
+          "mean_p_yawn": 0.02753
+        },
+        "no_yawn_phone": {
+          "frames": 256,
+          "videos": 30,
+          "predicted_yawn_rate": 0.0,
+          "mean_p_yawn": 0.036593
+        },
+        "no_yawn_safe_drive": {
+          "frames": 149,
+          "videos": 7,
+          "predicted_yawn_rate": 0.0,
+          "mean_p_yawn": 0.026868
+        },
+        "no_yawn_yawn_video_driver": {
+          "frames": 296,
+          "videos": 16,
+          "predicted_yawn_rate": 0.0,
+          "mean_p_yawn": 0.027065
+        },
+        "yawn_visible": {
+          "frames": 18,
+          "videos": 3,
+          "predicted_yawn_rate": 1.0,
+          "mean_p_yawn": 0.884821
+        }
+      },
+      "covered_yawn_fp32": {
+        "tay_che_mieng_khi_ngap": {
+          "train": {
+            "frames": 1261,
+            "predicted_yawn_rate": 0.0
+          },
+          "val": {
+            "frames": 400,
+            "predicted_yawn_rate": 0.0
+          },
+          "test": {
+            "frames": 477,
+            "predicted_yawn_rate": 0.0
+          }
+        },
+        "mieng_mo_khong_phai_ngap_da_loai_khi_duyet": {
+          "train": {
+            "frames": 16,
+            "predicted_yawn_rate": 0.375
+          },
+          "val": {
+            "frames": 3,
+            "predicted_yawn_rate": 0.666667
+          },
+          "test": {
+            "frames": 10,
+            "predicted_yawn_rate": 0.6
+          }
+        }
+      },
+      "int8_meets_threshold_on_val": true,
+      "fp32_mb": 1.1247,
+      "int8_mb": 0.3089,
+      "fp32_ms_per_frame_median": 1.6915,
+      "int8_ms_per_frame_median": 0.812,
+      "onnx_vs_torch_max_abs_diff": {
+        "yp": 1.1920928955078125e-06,
+        "bigamma": 1.1920928955078125e-06
+      }
+    },
+    {
+      "arch": "mobilenet_v3_small",
+      "arch_label": "MobileNetV3-Small",
+      "parameters": 1519618,
+      "best_epoch": 6,
+      "epochs_run": 13,
+      "train_seconds": 216.7,
+      "val_weighted_f1": 0.991804,
+      "val_by_source": {
+        "yp": {
+          "accuracy": 0.983607,
+          "precision_macro": 0.983604,
+          "recall_macro": 0.983612,
+          "f1_macro": 0.983607,
+          "specificity_macro": 0.983612,
+          "roc_auc": 0.997581,
+          "yawn_precision": 0.982216,
+          "yawn_recall": 0.984911,
+          "no_yawn_recall": 0.982313,
+          "samples": 1464
+        },
+        "bigamma": {
+          "accuracy": 1.0,
+          "precision_macro": 1.0,
+          "recall_macro": 1.0,
+          "f1_macro": 1.0,
+          "specificity_macro": 1.0,
+          "roc_auc": 1.0,
+          "yawn_precision": 1.0,
+          "yawn_recall": 1.0,
+          "no_yawn_recall": 1.0,
+          "samples": 1090
+        }
+      },
+      "test_fp32_by_source": {
+        "yp": {
+          "accuracy": 0.98429,
+          "precision_macro": 0.98429,
+          "recall_macro": 0.98429,
+          "f1_macro": 0.98429,
+          "specificity_macro": 0.98429,
+          "roc_auc": 0.998602,
+          "yawn_precision": 0.983607,
+          "yawn_recall": 0.984952,
+          "no_yawn_recall": 0.983629,
+          "samples": 1464
+        },
+        "bigamma": {
+          "accuracy": 0.998108,
+          "precision_macro": 0.99904,
+          "recall_macro": 0.944445,
+          "f1_macro": 0.970107,
+          "specificity_macro": 0.944445,
+          "roc_auc": 0.999893,
+          "yawn_precision": 1.0,
+          "yawn_recall": 0.888889,
+          "no_yawn_recall": 1.0,
+          "samples": 1057
+        }
+      },
+      "test_int8_by_source": {
+        "yp": {
+          "accuracy": 0.977459,
+          "precision_macro": 0.977672,
+          "recall_macro": 0.977445,
+          "f1_macro": 0.977456,
+          "specificity_macro": 0.977445,
+          "roc_auc": 0.997146,
+          "yawn_precision": 0.98743,
+          "yawn_recall": 0.967168,
+          "no_yawn_recall": 0.987722,
+          "samples": 1464
+        },
+        "bigamma": {
+          "accuracy": 0.99527,
+          "precision_macro": 0.964747,
+          "recall_macro": 0.888408,
+          "f1_macro": 0.923041,
+          "specificity_macro": 0.888408,
+          "roc_auc": 0.999786,
+          "yawn_precision": 0.933333,
+          "yawn_recall": 0.777778,
+          "no_yawn_recall": 0.999038,
+          "samples": 1057
+        }
+      },
+      "test_bigamma_roles_fp32": {
+        "no_yawn_behavior": {
+          "frames": 81,
+          "videos": 7,
+          "predicted_yawn_rate": 0.0,
+          "mean_p_yawn": 0.02375
+        },
+        "no_yawn_passenger": {
+          "frames": 257,
+          "videos": 11,
+          "predicted_yawn_rate": 0.0,
+          "mean_p_yawn": 0.01974
+        },
+        "no_yawn_phone": {
+          "frames": 256,
+          "videos": 30,
+          "predicted_yawn_rate": 0.0,
+          "mean_p_yawn": 0.032703
+        },
+        "no_yawn_safe_drive": {
+          "frames": 149,
+          "videos": 7,
+          "predicted_yawn_rate": 0.0,
+          "mean_p_yawn": 0.024915
+        },
+        "no_yawn_yawn_video_driver": {
+          "frames": 296,
+          "videos": 16,
+          "predicted_yawn_rate": 0.0,
+          "mean_p_yawn": 0.026365
+        },
+        "yawn_visible": {
+          "frames": 18,
+          "videos": 3,
+          "predicted_yawn_rate": 0.888889,
+          "mean_p_yawn": 0.85668
+        }
+      },
+      "covered_yawn_fp32": {
+        "tay_che_mieng_khi_ngap": {
+          "train": {
+            "frames": 1261,
+            "predicted_yawn_rate": 0.0
+          },
+          "val": {
+            "frames": 400,
+            "predicted_yawn_rate": 0.0
+          },
+          "test": {
+            "frames": 477,
+            "predicted_yawn_rate": 0.0
+          }
+        },
+        "mieng_mo_khong_phai_ngap_da_loai_khi_duyet": {
+          "train": {
+            "frames": 16,
+            "predicted_yawn_rate": 0.4375
+          },
+          "val": {
+            "frames": 3,
+            "predicted_yawn_rate": 0.333333
+          },
+          "test": {
+            "frames": 10,
+            "predicted_yawn_rate": 0.5
+          }
+        }
+      },
+      "int8_meets_threshold_on_val": false,
+      "fp32_mb": 5.8061,
+      "int8_mb": 3.441,
+      "fp32_ms_per_frame_median": 0.4858,
+      "int8_ms_per_frame_median": 0.4713,
+      "onnx_vs_torch_max_abs_diff": {
+        "yp": 2.384185791015625e-06,
+        "bigamma": 2.7418136596679688e-06
+      }
+    },
+    {
+      "arch": "resnet18",
+      "arch_label": "ResNet18",
+      "parameters": 11171266,
+      "best_epoch": 3,
+      "epochs_run": 10,
+      "train_seconds": 314.7,
+      "val_weighted_f1": 0.99112,
+      "val_by_source": {
+        "yp": {
+          "accuracy": 0.98224,
+          "precision_macro": 0.982249,
+          "recall_macro": 0.982235,
+          "f1_macro": 0.98224,
+          "specificity_macro": 0.982235,
+          "roc_auc": 0.997426,
+          "yawn_precision": 0.983494,
+          "yawn_recall": 0.980796,
+          "no_yawn_recall": 0.983673,
+          "samples": 1464
+        },
+        "bigamma": {
+          "accuracy": 1.0,
+          "precision_macro": 1.0,
+          "recall_macro": 1.0,
+          "f1_macro": 1.0,
+          "specificity_macro": 1.0,
+          "roc_auc": 1.0,
+          "yawn_precision": 1.0,
+          "yawn_recall": 1.0,
+          "no_yawn_recall": 1.0,
+          "samples": 1090
+        }
+      },
+      "test_fp32_by_source": {
+        "yp": {
+          "accuracy": 0.983607,
+          "precision_macro": 0.983612,
+          "recall_macro": 0.983604,
+          "f1_macro": 0.983607,
+          "specificity_macro": 0.983604,
+          "roc_auc": 0.998819,
+          "yawn_precision": 0.984911,
+          "yawn_recall": 0.982216,
+          "no_yawn_recall": 0.984993,
+          "samples": 1464
+        },
+        "bigamma": {
+          "accuracy": 0.998108,
+          "precision_macro": 0.99904,
+          "recall_macro": 0.944445,
+          "f1_macro": 0.970107,
+          "specificity_macro": 0.944445,
+          "roc_auc": 1.0,
+          "yawn_precision": 1.0,
+          "yawn_recall": 0.888889,
+          "no_yawn_recall": 1.0,
+          "samples": 1057
+        }
+      },
+      "test_int8_by_source": {
+        "yp": {
+          "accuracy": 0.98429,
+          "precision_macro": 0.984301,
+          "recall_macro": 0.984287,
+          "f1_macro": 0.98429,
+          "specificity_macro": 0.984287,
+          "roc_auc": 0.998838,
+          "yawn_precision": 0.986264,
+          "yawn_recall": 0.982216,
+          "no_yawn_recall": 0.986357,
+          "samples": 1464
+        },
+        "bigamma": {
+          "accuracy": 0.999054,
+          "precision_macro": 0.999519,
+          "recall_macro": 0.972222,
+          "f1_macro": 0.985474,
+          "specificity_macro": 0.972222,
+          "roc_auc": 1.0,
+          "yawn_precision": 1.0,
+          "yawn_recall": 0.944444,
+          "no_yawn_recall": 1.0,
+          "samples": 1057
+        }
+      },
+      "test_bigamma_roles_fp32": {
+        "no_yawn_behavior": {
+          "frames": 81,
+          "videos": 7,
+          "predicted_yawn_rate": 0.0,
+          "mean_p_yawn": 0.019511
+        },
+        "no_yawn_passenger": {
+          "frames": 257,
+          "videos": 11,
+          "predicted_yawn_rate": 0.0,
+          "mean_p_yawn": 0.022862
+        },
+        "no_yawn_phone": {
+          "frames": 256,
+          "videos": 30,
+          "predicted_yawn_rate": 0.0,
+          "mean_p_yawn": 0.021381
+        },
+        "no_yawn_safe_drive": {
+          "frames": 149,
+          "videos": 7,
+          "predicted_yawn_rate": 0.0,
+          "mean_p_yawn": 0.019094
+        },
+        "no_yawn_yawn_video_driver": {
+          "frames": 296,
+          "videos": 16,
+          "predicted_yawn_rate": 0.0,
+          "mean_p_yawn": 0.02104
+        },
+        "yawn_visible": {
+          "frames": 18,
+          "videos": 3,
+          "predicted_yawn_rate": 0.888889,
+          "mean_p_yawn": 0.785211
+        }
+      },
+      "covered_yawn_fp32": {
+        "tay_che_mieng_khi_ngap": {
+          "train": {
+            "frames": 1261,
+            "predicted_yawn_rate": 0.0
+          },
+          "val": {
+            "frames": 400,
+            "predicted_yawn_rate": 0.0
+          },
+          "test": {
+            "frames": 477,
+            "predicted_yawn_rate": 0.0
+          }
+        },
+        "mieng_mo_khong_phai_ngap_da_loai_khi_duyet": {
+          "train": {
+            "frames": 16,
+            "predicted_yawn_rate": 0.4375
+          },
+          "val": {
+            "frames": 3,
+            "predicted_yawn_rate": 0.666667
+          },
+          "test": {
+            "frames": 10,
+            "predicted_yawn_rate": 0.4
+          }
+        }
+      },
+      "int8_meets_threshold_on_val": true,
+      "fp32_mb": 42.6059,
+      "int8_mb": 10.7657,
+      "fp32_ms_per_frame_median": 5.7186,
+      "int8_ms_per_frame_median": 1.5376,
+      "onnx_vs_torch_max_abs_diff": {
+        "yp": 1.3113021850585938e-06,
+        "bigamma": 1.6689300537109375e-06
+      }
+    },
+    {
+      "arch": "efficientnet_b0",
+      "arch_label": "EfficientNet-B0",
+      "parameters": 4009534,
+      "best_epoch": 8,
+      "epochs_run": 15,
+      "train_seconds": 438.6,
+      "val_weighted_f1": 0.986594,
+      "val_by_source": {
+        "yp": {
+          "accuracy": 0.987705,
+          "precision_macro": 0.987742,
+          "recall_macro": 0.987727,
+          "f1_macro": 0.987705,
+          "specificity_macro": 0.987727,
+          "roc_auc": 0.998682,
+          "yawn_precision": 0.982361,
+          "yawn_recall": 0.993141,
+          "no_yawn_recall": 0.982313,
+          "samples": 1464
+        },
+        "bigamma": {
+          "accuracy": 0.999083,
+          "precision_macro": 0.999534,
+          "recall_macro": 0.972222,
+          "f1_macro": 0.985482,
+          "specificity_macro": 0.972222,
+          "roc_auc": 0.999896,
+          "yawn_precision": 1.0,
+          "yawn_recall": 0.944444,
+          "no_yawn_recall": 1.0,
+          "samples": 1090
+        }
+      },
+      "test_fp32_by_source": {
+        "yp": {
+          "accuracy": 0.986339,
+          "precision_macro": 0.986341,
+          "recall_macro": 0.986341,
+          "f1_macro": 0.986339,
+          "specificity_macro": 0.986341,
+          "roc_auc": 0.998875,
+          "yawn_precision": 0.984993,
+          "yawn_recall": 0.987688,
+          "no_yawn_recall": 0.984993,
+          "samples": 1464
+        },
+        "bigamma": {
+          "accuracy": 0.994324,
+          "precision_macro": 0.899036,
+          "recall_macro": 0.942519,
+          "f1_macro": 0.919608,
+          "specificity_macro": 0.942519,
+          "roc_auc": 0.998289,
+          "yawn_precision": 0.8,
+          "yawn_recall": 0.888889,
+          "no_yawn_recall": 0.99615,
+          "samples": 1057
+        }
+      },
+      "test_int8_by_source": {
+        "yp": {
+          "accuracy": 0.972678,
+          "precision_macro": 0.972978,
+          "recall_macro": 0.97266,
+          "f1_macro": 0.972673,
+          "specificity_macro": 0.97266,
+          "roc_auc": 0.997516,
+          "yawn_precision": 0.984572,
+          "yawn_recall": 0.960328,
+          "no_yawn_recall": 0.984993,
+          "samples": 1464
+        },
+        "bigamma": {
+          "accuracy": 0.989593,
+          "precision_macro": 0.994762,
+          "recall_macro": 0.694445,
+          "f1_macro": 0.777367,
+          "specificity_macro": 0.694445,
+          "roc_auc": 0.997166,
+          "yawn_precision": 1.0,
+          "yawn_recall": 0.388889,
+          "no_yawn_recall": 1.0,
+          "samples": 1057
+        }
+      },
+      "test_bigamma_roles_fp32": {
+        "no_yawn_behavior": {
+          "frames": 81,
+          "videos": 7,
+          "predicted_yawn_rate": 0.0,
+          "mean_p_yawn": 0.022041
+        },
+        "no_yawn_passenger": {
+          "frames": 257,
+          "videos": 11,
+          "predicted_yawn_rate": 0.003891,
+          "mean_p_yawn": 0.02241
+        },
+        "no_yawn_phone": {
+          "frames": 256,
+          "videos": 30,
+          "predicted_yawn_rate": 0.011719,
+          "mean_p_yawn": 0.041219
+        },
+        "no_yawn_safe_drive": {
+          "frames": 149,
+          "videos": 7,
+          "predicted_yawn_rate": 0.0,
+          "mean_p_yawn": 0.021875
+        },
+        "no_yawn_yawn_video_driver": {
+          "frames": 296,
+          "videos": 16,
+          "predicted_yawn_rate": 0.0,
+          "mean_p_yawn": 0.022772
+        },
+        "yawn_visible": {
+          "frames": 18,
+          "videos": 3,
+          "predicted_yawn_rate": 0.888889,
+          "mean_p_yawn": 0.65633
+        }
+      },
+      "covered_yawn_fp32": {
+        "tay_che_mieng_khi_ngap": {
+          "train": {
+            "frames": 1261,
+            "predicted_yawn_rate": 0.002379
+          },
+          "val": {
+            "frames": 400,
+            "predicted_yawn_rate": 0.0
+          },
+          "test": {
+            "frames": 477,
+            "predicted_yawn_rate": 0.0
+          }
+        },
+        "mieng_mo_khong_phai_ngap_da_loai_khi_duyet": {
+          "train": {
+            "frames": 16,
+            "predicted_yawn_rate": 0.4375
+          },
+          "val": {
+            "frames": 3,
+            "predicted_yawn_rate": 0.0
+          },
+          "test": {
+            "frames": 10,
+            "predicted_yawn_rate": 0.1
+          }
+        }
+      },
+      "int8_meets_threshold_on_val": true,
+      "fp32_mb": 15.2856,
+      "int8_mb": 4.6616,
+      "fp32_ms_per_frame_median": 2.676,
+      "int8_ms_per_frame_median": 7.2701,
+      "onnx_vs_torch_max_abs_diff": {
+        "yp": 2.7120113372802734e-06,
+        "bigamma": 1.0728836059570312e-06
+      }
+    }
+  ]
+}

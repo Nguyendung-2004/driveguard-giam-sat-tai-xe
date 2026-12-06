@@ -1,0 +1,207 @@
+{
+  "name": "yawn",
+  "protocol": "Cùng tập test: DMD (khung của tài xế thật thuộc tập test, chưa thấy khi huấn luyện), yawning-people test, bigamma test",
+  "v2": {
+    "fp32": {
+      "test": {
+        "yp": {
+          "accuracy": 0.98429,
+          "precision_macro": 0.984301,
+          "recall_macro": 0.984287,
+          "f1_macro": 0.98429,
+          "specificity_macro": 0.984287,
+          "roc_auc": 0.998354,
+          "yawn_precision": 0.986264,
+          "yawn_recall": 0.982216,
+          "no_yawn_recall": 0.986357,
+          "samples": 1464
+        },
+        "bigamma": {
+          "accuracy": 1.0,
+          "precision_macro": 1.0,
+          "recall_macro": 1.0,
+          "f1_macro": 1.0,
+          "specificity_macro": 1.0,
+          "roc_auc": 1.0,
+          "yawn_precision": 1.0,
+          "yawn_recall": 1.0,
+          "no_yawn_recall": 1.0,
+          "samples": 1057
+        },
+        "dmd": {
+          "accuracy": 0.989826,
+          "precision_macro": 0.994444,
+          "recall_macro": 0.946252,
+          "f1_macro": 0.968806,
+          "specificity_macro": 0.946252,
+          "roc_auc": 0.990654,
+          "yawn_precision": 1.0,
+          "yawn_recall": 0.892504,
+          "no_yawn_recall": 1.0,
+          "samples": 7470
+        }
+      },
+      "dmd_test_details": {
+        "yawn_events": 6,
+        "yawn_events_detected": 6,
+        "event_rule": "một lần ngáp được tính là bắt được khi ≥ 0.33 số khung ngáp của lần đó bị báo ngáp",
+        "false_yawn_rate_all_negatives": 0.0,
+        "false_yawn_rate_mouth_open_negatives": 0.0,
+        "mouth_open_negative_frames": 2,
+        "hand_covered_frames": 1044,
+        "hand_covered_predicted_yawn_rate": 0.019157
+      }
+    },
+    "int8": {
+      "test": {
+        "yp": {
+          "accuracy": 0.983607,
+          "precision_macro": 0.983612,
+          "recall_macro": 0.983604,
+          "f1_macro": 0.983607,
+          "specificity_macro": 0.983604,
+          "roc_auc": 0.998344,
+          "yawn_precision": 0.984911,
+          "yawn_recall": 0.982216,
+          "no_yawn_recall": 0.984993,
+          "samples": 1464
+        },
+        "bigamma": {
+          "accuracy": 1.0,
+          "precision_macro": 1.0,
+          "recall_macro": 1.0,
+          "f1_macro": 1.0,
+          "specificity_macro": 1.0,
+          "roc_auc": 1.0,
+          "yawn_precision": 1.0,
+          "yawn_recall": 1.0,
+          "no_yawn_recall": 1.0,
+          "samples": 1057
+        },
+        "dmd": {
+          "accuracy": 0.989826,
+          "precision_macro": 0.994444,
+          "recall_macro": 0.946252,
+          "f1_macro": 0.968806,
+          "specificity_macro": 0.946252,
+          "roc_auc": 0.9905,
+          "yawn_precision": 1.0,
+          "yawn_recall": 0.892504,
+          "no_yawn_recall": 1.0,
+          "samples": 7470
+        }
+      },
+      "dmd_test_details": {
+        "yawn_events": 6,
+        "yawn_events_detected": 6,
+        "event_rule": "một lần ngáp được tính là bắt được khi ≥ 0.33 số khung ngáp của lần đó bị báo ngáp",
+        "false_yawn_rate_all_negatives": 0.0,
+        "false_yawn_rate_mouth_open_negatives": 0.0,
+        "mouth_open_negative_frames": 2,
+        "hand_covered_frames": 1044,
+        "hand_covered_predicted_yawn_rate": 0.020115
+      }
+    }
+  },
+  "v3_fp32": {
+    "test": {
+      "yp": {
+        "accuracy": 0.974044,
+        "precision_macro": 0.974381,
+        "recall_macro": 0.974063,
+        "f1_macro": 0.97404,
+        "specificity_macro": 0.974063,
+        "roc_auc": 0.996448,
+        "yawn_precision": 0.961385,
+        "yawn_recall": 0.987688,
+        "no_yawn_recall": 0.960437,
+        "samples": 1464
+      },
+      "bigamma": {
+        "accuracy": 0.999054,
+        "precision_macro": 0.973684,
+        "recall_macro": 0.999519,
+        "f1_macro": 0.986246,
+        "specificity_macro": 0.999519,
+        "roc_auc": 1.0,
+        "yawn_precision": 0.947368,
+        "yawn_recall": 1.0,
+        "no_yawn_recall": 0.999038,
+        "samples": 1057
+      },
+      "dmd": {
+        "accuracy": 0.996787,
+        "precision_macro": 0.997575,
+        "recall_macro": 0.98366,
+        "f1_macro": 0.990494,
+        "specificity_macro": 0.98366,
+        "roc_auc": 0.999177,
+        "yawn_precision": 0.99854,
+        "yawn_recall": 0.967468,
+        "no_yawn_recall": 0.999852,
+        "samples": 7470
+      }
+    },
+    "dmd_test_details": {
+      "yawn_events": 6,
+      "yawn_events_detected": 6,
+      "event_rule": "một lần ngáp được tính là bắt được khi ≥ 0.33 số khung ngáp của lần đó bị báo ngáp",
+      "false_yawn_rate_all_negatives": 0.000148,
+      "false_yawn_rate_mouth_open_negatives": 0.5,
+      "mouth_open_negative_frames": 2,
+      "hand_covered_frames": 1044,
+      "hand_covered_predicted_yawn_rate": 0.064176
+    }
+  },
+  "v3_int8": {
+    "test": {
+      "yp": {
+        "accuracy": 0.974044,
+        "precision_macro": 0.974381,
+        "recall_macro": 0.974063,
+        "f1_macro": 0.97404,
+        "specificity_macro": 0.974063,
+        "roc_auc": 0.99629,
+        "yawn_precision": 0.961385,
+        "yawn_recall": 0.987688,
+        "no_yawn_recall": 0.960437,
+        "samples": 1464
+      },
+      "bigamma": {
+        "accuracy": 0.999054,
+        "precision_macro": 0.973684,
+        "recall_macro": 0.999519,
+        "f1_macro": 0.986246,
+        "specificity_macro": 0.999519,
+        "roc_auc": 1.0,
+        "yawn_precision": 0.947368,
+        "yawn_recall": 1.0,
+        "no_yawn_recall": 0.999038,
+        "samples": 1057
+      },
+      "dmd": {
+        "accuracy": 0.996653,
+        "precision_macro": 0.996847,
+        "recall_macro": 0.983586,
+        "f1_macro": 0.990104,
+        "specificity_macro": 0.983586,
+        "roc_auc": 0.999124,
+        "yawn_precision": 0.997085,
+        "yawn_recall": 0.967468,
+        "no_yawn_recall": 0.999704,
+        "samples": 7470
+      }
+    },
+    "dmd_test_details": {
+      "yawn_events": 6,
+      "yawn_events_detected": 6,
+      "event_rule": "một lần ngáp được tính là bắt được khi ≥ 0.33 số khung ngáp của lần đó bị báo ngáp",
+      "false_yawn_rate_all_negatives": 0.000296,
+      "false_yawn_rate_mouth_open_negatives": 0.5,
+      "mouth_open_negative_frames": 2,
+      "hand_covered_frames": 1044,
+      "hand_covered_predicted_yawn_rate": 0.063218
+    }
+  },
+  "v3_int8_published": true
+}

@@ -1,0 +1,299 @@
+{
+  "name": "eye_state",
+  "test_images": 3299,
+  "val_images": 3299,
+  "positive_class": "closed",
+  "geometric_feature": "EAR",
+  "geometric_feature_source": "dgcore.face_geometry.extract_features trên landmark FaceMesh của ảnh gốc",
+  "val_optimal_threshold": 0.221116,
+  "default_threshold": 0.21,
+  "logistic_regression": {
+    "features": [
+      "p_closed",
+      "EAR"
+    ],
+    "standardized": true,
+    "coefficients": [
+      5.394274367869542,
+      -1.2328990518055263
+    ],
+    "intercept": 0.17511618471605211
+  },
+  "val_summary": {
+    "EAR_threshold_accuracy": 0.97181,
+    "cnn_accuracy": 0.998484,
+    "or_accuracy": 0.996666,
+    "and_accuracy": 0.973628,
+    "logistic_accuracy": 0.998484,
+    "cnn_val_optimal_probability_threshold": 0.500101
+  },
+  "note": "Mọi phương pháp đánh giá trên cùng tập test (cùng ảnh phát hiện được khuôn mặt). Ngưỡng và bộ kết hợp chỉ fit trên val; tập val cũng đã dùng để chọn epoch CNN nên kết quả kết hợp có thể lạc quan nhẹ.",
+  "approaches": [
+    {
+      "approach": "EAR ngưỡng mặc định",
+      "description": "EAR < 0.21 (DEFAULT_SETTINGS.ear_closed_threshold)",
+      "fitted_on": "không",
+      "accuracy": 0.967869,
+      "precision_macro": 0.96937,
+      "recall_macro": 0.967895,
+      "f1_macro": 0.967845,
+      "specificity_macro": 0.967895,
+      "per_class": {
+        "closed": {
+          "precision": 0.996146,
+          "recall": 0.939431,
+          "f1": 0.966958,
+          "specificity": 0.996359,
+          "support": 1651
+        },
+        "open": {
+          "precision": 0.942595,
+          "recall": 0.996359,
+          "f1": 0.968732,
+          "specificity": 0.939431,
+          "support": 1648
+        }
+      },
+      "confusion_matrix": [
+        [
+          1551,
+          100
+        ],
+        [
+          6,
+          1642
+        ]
+      ],
+      "samples": 3299,
+      "roc_auc_positive_class": 0.986811
+    },
+    {
+      "approach": "EAR ngưỡng tối ưu",
+      "description": "EAR < 0.2211 (tối ưu độ chính xác trên val)",
+      "fitted_on": "val",
+      "accuracy": 0.970294,
+      "precision_macro": 0.971439,
+      "recall_macro": 0.970317,
+      "f1_macro": 0.970277,
+      "specificity_macro": 0.970317,
+      "per_class": {
+        "closed": {
+          "precision": 0.994901,
+          "recall": 0.945488,
+          "f1": 0.969565,
+          "specificity": 0.995146,
+          "support": 1651
+        },
+        "open": {
+          "precision": 0.947977,
+          "recall": 0.995146,
+          "f1": 0.970989,
+          "specificity": 0.945488,
+          "support": 1648
+        }
+      },
+      "confusion_matrix": [
+        [
+          1561,
+          90
+        ],
+        [
+          8,
+          1640
+        ]
+      ],
+      "samples": 3299,
+      "roc_auc_positive_class": 0.986811
+    },
+    {
+      "approach": "CNN",
+      "description": "mobilenet_v3_small ONNX FP32, xác suất lớp closed >= 0.5",
+      "fitted_on": "train (chọn epoch theo val)",
+      "accuracy": 0.995453,
+      "precision_macro": 0.995456,
+      "recall_macro": 0.995452,
+      "f1_macro": 0.995453,
+      "specificity_macro": 0.995452,
+      "per_class": {
+        "closed": {
+          "precision": 0.994559,
+          "recall": 0.996366,
+          "f1": 0.995461,
+          "specificity": 0.994539,
+          "support": 1651
+        },
+        "open": {
+          "precision": 0.996353,
+          "recall": 0.994539,
+          "f1": 0.995445,
+          "specificity": 0.996366,
+          "support": 1648
+        }
+      },
+      "confusion_matrix": [
+        [
+          1645,
+          6
+        ],
+        [
+          9,
+          1639
+        ]
+      ],
+      "samples": 3299,
+      "roc_auc_positive_class": 0.999877
+    },
+    {
+      "approach": "CNN ngưỡng cấu hình",
+      "description": "xác suất lớp closed >= 0.5 (DEFAULT_SETTINGS)",
+      "fitted_on": "không",
+      "accuracy": 0.995453,
+      "precision_macro": 0.995456,
+      "recall_macro": 0.995452,
+      "f1_macro": 0.995453,
+      "specificity_macro": 0.995452,
+      "per_class": {
+        "closed": {
+          "precision": 0.994559,
+          "recall": 0.996366,
+          "f1": 0.995461,
+          "specificity": 0.994539,
+          "support": 1651
+        },
+        "open": {
+          "precision": 0.996353,
+          "recall": 0.994539,
+          "f1": 0.995445,
+          "specificity": 0.996366,
+          "support": 1648
+        }
+      },
+      "confusion_matrix": [
+        [
+          1645,
+          6
+        ],
+        [
+          9,
+          1639
+        ]
+      ],
+      "samples": 3299,
+      "roc_auc_positive_class": 0.999877
+    },
+    {
+      "approach": "Kết hợp OR",
+      "description": "CNN >= 0.5 HOẶC EAR vượt ngưỡng tối ưu",
+      "fitted_on": "val",
+      "accuracy": 0.994544,
+      "precision_macro": 0.994564,
+      "recall_macro": 0.994541,
+      "f1_macro": 0.994544,
+      "specificity_macro": 0.994541,
+      "per_class": {
+        "closed": {
+          "precision": 0.991571,
+          "recall": 0.997577,
+          "f1": 0.994565,
+          "specificity": 0.991505,
+          "support": 1651
+        },
+        "open": {
+          "precision": 0.997558,
+          "recall": 0.991505,
+          "f1": 0.994522,
+          "specificity": 0.997577,
+          "support": 1648
+        }
+      },
+      "confusion_matrix": [
+        [
+          1647,
+          4
+        ],
+        [
+          14,
+          1634
+        ]
+      ],
+      "samples": 3299,
+      "roc_auc_positive_class": 0.997395
+    },
+    {
+      "approach": "Kết hợp AND",
+      "description": "CNN >= 0.5 VÀ EAR vượt ngưỡng tối ưu",
+      "fitted_on": "val",
+      "accuracy": 0.971203,
+      "precision_macro": 0.972557,
+      "recall_macro": 0.971228,
+      "f1_macro": 0.971184,
+      "specificity_macro": 0.971228,
+      "per_class": {
+        "closed": {
+          "precision": 0.998079,
+          "recall": 0.944276,
+          "f1": 0.970433,
+          "specificity": 0.99818,
+          "support": 1651
+        },
+        "open": {
+          "precision": 0.947035,
+          "recall": 0.99818,
+          "f1": 0.971935,
+          "specificity": 0.944276,
+          "support": 1648
+        }
+      },
+      "confusion_matrix": [
+        [
+          1559,
+          92
+        ],
+        [
+          3,
+          1645
+        ]
+      ],
+      "samples": 3299,
+      "roc_auc_positive_class": 0.972584
+    },
+    {
+      "approach": "Kết hợp hồi quy logistic",
+      "description": "LogisticRegression trên [p_closed, EAR] chuẩn hóa, fit trên val, ngưỡng 0.5",
+      "fitted_on": "val",
+      "accuracy": 0.995453,
+      "precision_macro": 0.995456,
+      "recall_macro": 0.995452,
+      "f1_macro": 0.995453,
+      "specificity_macro": 0.995452,
+      "per_class": {
+        "closed": {
+          "precision": 0.994559,
+          "recall": 0.996366,
+          "f1": 0.995461,
+          "specificity": 0.994539,
+          "support": 1651
+        },
+        "open": {
+          "precision": 0.996353,
+          "recall": 0.994539,
+          "f1": 0.995445,
+          "specificity": 0.996366,
+          "support": 1648
+        }
+      },
+      "confusion_matrix": [
+        [
+          1645,
+          6
+        ],
+        [
+          9,
+          1639
+        ]
+      ],
+      "samples": 3299,
+      "roc_auc_positive_class": 0.999782
+    }
+  ]
+}

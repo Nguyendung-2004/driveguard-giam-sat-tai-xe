@@ -1,0 +1,647 @@
+{
+  "run": "dmd_yolo11n",
+  "onnx_io": {
+    "inputs": [
+      [
+        "images",
+        [
+          1,
+          3,
+          640,
+          640
+        ]
+      ]
+    ],
+    "outputs": [
+      [
+        "output0",
+        [
+          1,
+          7,
+          8400
+        ]
+      ]
+    ]
+  },
+  "opset": 17,
+  "verification_dgcore_vs_ultralytics": {
+    "summary": {
+      "pt": {
+        "reference_boxes": 31,
+        "matched_same_class_iou_ge_0_9": 28,
+        "images_same_box_count": 29,
+        "images": 30,
+        "iou_min": 0.8331,
+        "iou_median": 0.9853
+      },
+      "onnx": {
+        "reference_boxes": 30,
+        "matched_same_class_iou_ge_0_9": 30,
+        "images_same_box_count": 30,
+        "images": 30,
+        "iou_min": 1.0,
+        "iou_median": 1.0
+      }
+    },
+    "rows": [
+      {
+        "image": "anyway__Side-2_3_0.jpg",
+        "dgcore_boxes": 1,
+        "pt_boxes": 1,
+        "pt_matched_iou_0_9": 1,
+        "onnx_boxes": 1,
+        "onnx_matched_iou_0_9": 1
+      },
+      {
+        "image": "kien__smoking-655-_jpg.rf.ee0259963d5bd3a670c7dd4dbd6e34bc.jpg",
+        "dgcore_boxes": 1,
+        "pt_boxes": 1,
+        "pt_matched_iou_0_9": 1,
+        "onnx_boxes": 1,
+        "onnx_matched_iou_0_9": 1
+      },
+      {
+        "image": "manuka_phone__20260415_191120_img_0120.jpg",
+        "dgcore_boxes": 1,
+        "pt_boxes": 1,
+        "pt_matched_iou_0_9": 1,
+        "onnx_boxes": 1,
+        "onnx_matched_iou_0_9": 1
+      },
+      {
+        "image": "smoking_web__train-00004-of-00006_3_134__b00064.jpg",
+        "dgcore_boxes": 1,
+        "pt_boxes": 1,
+        "pt_matched_iou_0_9": 1,
+        "onnx_boxes": 1,
+        "onnx_matched_iou_0_9": 1
+      },
+      {
+        "image": "vibrant__ipylot_train_img_21447_jpg.rf.5c8ddfa631c189eb2c1ba754266a35fc.jpg",
+        "dgcore_boxes": 1,
+        "pt_boxes": 1,
+        "pt_matched_iou_0_9": 0,
+        "onnx_boxes": 1,
+        "onnx_matched_iou_0_9": 1
+      },
+      {
+        "image": "anyway__Top-3_44_1.jpg",
+        "dgcore_boxes": 1,
+        "pt_boxes": 1,
+        "pt_matched_iou_0_9": 1,
+        "onnx_boxes": 1,
+        "onnx_matched_iou_0_9": 1
+      },
+      {
+        "image": "kien__smoking-711-_jpg.rf.7271e33a674fa057485147814ffeb6a7.jpg",
+        "dgcore_boxes": 1,
+        "pt_boxes": 1,
+        "pt_matched_iou_0_9": 1,
+        "onnx_boxes": 1,
+        "onnx_matched_iou_0_9": 1
+      },
+      {
+        "image": "manuka_phone__20260415_191120_img_0151.jpg",
+        "dgcore_boxes": 1,
+        "pt_boxes": 1,
+        "pt_matched_iou_0_9": 1,
+        "onnx_boxes": 1,
+        "onnx_matched_iou_0_9": 1
+      },
+      {
+        "image": "smoking_web__smoking_bb0459.jpg",
+        "dgcore_boxes": 1,
+        "pt_boxes": 1,
+        "pt_matched_iou_0_9": 1,
+        "onnx_boxes": 1,
+        "onnx_matched_iou_0_9": 1
+      },
+      {
+        "image": "vibrant__ipylot_train_img_6835_jpg.rf.efef3f9f857493534500c391a6840dfc.jpg",
+        "dgcore_boxes": 1,
+        "pt_boxes": 1,
+        "pt_matched_iou_0_9": 1,
+        "onnx_boxes": 1,
+        "onnx_matched_iou_0_9": 1
+      },
+      {
+        "image": "anyway__Side-1_36_0.jpg",
+        "dgcore_boxes": 1,
+        "pt_boxes": 1,
+        "pt_matched_iou_0_9": 1,
+        "onnx_boxes": 1,
+        "onnx_matched_iou_0_9": 1
+      },
+      {
+        "image": "kien__WIN_20220722_11_25_05_Pro_jpg.rf.f8a3032beae1c13878215273d067c3e6.jpg",
+        "dgcore_boxes": 1,
+        "pt_boxes": 1,
+        "pt_matched_iou_0_9": 1,
+        "onnx_boxes": 1,
+        "onnx_matched_iou_0_9": 1
+      },
+      {
+        "image": "manuka_phone__20260415_191120_img_0137.jpg",
+        "dgcore_boxes": 1,
+        "pt_boxes": 1,
+        "pt_matched_iou_0_9": 1,
+        "onnx_boxes": 1,
+        "onnx_matched_iou_0_9": 1
+      },
+      {
+        "image": "smoking_web__train-00001-of-00006_3_179__c00289.jpg",
+        "dgcore_boxes": 1,
+        "pt_boxes": 1,
+        "pt_matched_iou_0_9": 1,
+        "onnx_boxes": 1,
+        "onnx_matched_iou_0_9": 1
+      },
+      {
+        "image": "vibrant__drbehav_valid_images28_jpg.rf.85a25af1f894ef85a6a7853ba0a73894.jpg",
+        "dgcore_boxes": 1,
+        "pt_boxes": 1,
+        "pt_matched_iou_0_9": 1,
+        "onnx_boxes": 1,
+        "onnx_matched_iou_0_9": 1
+      },
+      {
+        "image": "anyway__Side-1_2_0.jpg",
+        "dgcore_boxes": 1,
+        "pt_boxes": 1,
+        "pt_matched_iou_0_9": 1,
+        "onnx_boxes": 1,
+        "onnx_matched_iou_0_9": 1
+      },
+      {
+        "image": "kien__danger24_jpg.rf.ed325897845bdae3b9ac6f285a5d3bd3.jpg",
+        "dgcore_boxes": 1,
+        "pt_boxes": 1,
+        "pt_matched_iou_0_9": 1,
+        "onnx_boxes": 1,
+        "onnx_matched_iou_0_9": 1
+      },
+      {
+        "image": "manuka_phone__20260415_190910_img_0055.jpg",
+        "dgcore_boxes": 1,
+        "pt_boxes": 1,
+        "pt_matched_iou_0_9": 1,
+        "onnx_boxes": 1,
+        "onnx_matched_iou_0_9": 1
+      },
+      {
+        "image": "smoking_web__0000_9_95__smoking_0546.jpg",
+        "dgcore_boxes": 1,
+        "pt_boxes": 1,
+        "pt_matched_iou_0_9": 1,
+        "onnx_boxes": 1,
+        "onnx_matched_iou_0_9": 1
+      },
+      {
+        "image": "vibrant__drbehav_train_images170_jpg.rf.ca29f4246490ee4bdcd97a6f09b5fc73.jpg",
+        "dgcore_boxes": 1,
+        "pt_boxes": 1,
+        "pt_matched_iou_0_9": 1,
+        "onnx_boxes": 1,
+        "onnx_matched_iou_0_9": 1
+      },
+      {
+        "image": "anyway__Side-1_8_1.jpg",
+        "dgcore_boxes": 1,
+        "pt_boxes": 1,
+        "pt_matched_iou_0_9": 1,
+        "onnx_boxes": 1,
+        "onnx_matched_iou_0_9": 1
+      },
+      {
+        "image": "kien__smoking-117-_jpg.rf.b5bce1075a1fbb01d2af138fb46bb918.jpg",
+        "dgcore_boxes": 1,
+        "pt_boxes": 1,
+        "pt_matched_iou_0_9": 1,
+        "onnx_boxes": 1,
+        "onnx_matched_iou_0_9": 1
+      },
+      {
+        "image": "manuka_phone__20260415_191120_img_0179.jpg",
+        "dgcore_boxes": 0,
+        "pt_boxes": 0,
+        "pt_matched_iou_0_9": 0,
+        "onnx_boxes": 0,
+        "onnx_matched_iou_0_9": 0
+      },
+      {
+        "image": "smoking_web__smoking_a00035-0.jpg",
+        "dgcore_boxes": 1,
+        "pt_boxes": 1,
+        "pt_matched_iou_0_9": 1,
+        "onnx_boxes": 1,
+        "onnx_matched_iou_0_9": 1
+      },
+      {
+        "image": "vibrant__drbehav_train_WIN_20220418_10_24_06_Pro_jpg.rf.a96c3f499e2fdc9511cecbba9c3ea29d.jpg",
+        "dgcore_boxes": 1,
+        "pt_boxes": 1,
+        "pt_matched_iou_0_9": 1,
+        "onnx_boxes": 1,
+        "onnx_matched_iou_0_9": 1
+      },
+      {
+        "image": "anyway__Top-1_44_0.jpg",
+        "dgcore_boxes": 1,
+        "pt_boxes": 1,
+        "pt_matched_iou_0_9": 1,
+        "onnx_boxes": 1,
+        "onnx_matched_iou_0_9": 1
+      },
+      {
+        "image": "kien__smoking-542-_jpg.rf.f4f5e9c8322e2390bff8b1723e6e1d4b.jpg",
+        "dgcore_boxes": 1,
+        "pt_boxes": 1,
+        "pt_matched_iou_0_9": 1,
+        "onnx_boxes": 1,
+        "onnx_matched_iou_0_9": 1
+      },
+      {
+        "image": "manuka_phone__20260415_190910_img_0029.jpg",
+        "dgcore_boxes": 1,
+        "pt_boxes": 1,
+        "pt_matched_iou_0_9": 1,
+        "onnx_boxes": 1,
+        "onnx_matched_iou_0_9": 1
+      },
+      {
+        "image": "smoking_web__train-00004-of-00006_3_38__bb0485.jpg",
+        "dgcore_boxes": 2,
+        "pt_boxes": 3,
+        "pt_matched_iou_0_9": 1,
+        "onnx_boxes": 2,
+        "onnx_matched_iou_0_9": 2
+      },
+      {
+        "image": "vibrant__sirasafe_train_img_3358_jpg.rf.63393bb1bc132c4ab684a3d9e28b8713.jpg",
+        "dgcore_boxes": 1,
+        "pt_boxes": 1,
+        "pt_matched_iou_0_9": 1,
+        "onnx_boxes": 1,
+        "onnx_matched_iou_0_9": 1
+      }
+    ]
+  },
+  "verification_dgcore_vs_ultralytics_conf_0_1": {
+    "summary": {
+      "pt": {
+        "reference_boxes": 35,
+        "matched_same_class_iou_ge_0_9": 31,
+        "images_same_box_count": 29,
+        "images": 30,
+        "iou_min": 0.8331,
+        "iou_median": 0.9824
+      },
+      "onnx": {
+        "reference_boxes": 34,
+        "matched_same_class_iou_ge_0_9": 34,
+        "images_same_box_count": 30,
+        "images": 30,
+        "iou_min": 1.0,
+        "iou_median": 1.0
+      }
+    },
+    "rows": [
+      {
+        "image": "anyway__Side-2_3_0.jpg",
+        "dgcore_boxes": 1,
+        "pt_boxes": 1,
+        "pt_matched_iou_0_9": 1,
+        "onnx_boxes": 1,
+        "onnx_matched_iou_0_9": 1
+      },
+      {
+        "image": "kien__smoking-655-_jpg.rf.ee0259963d5bd3a670c7dd4dbd6e34bc.jpg",
+        "dgcore_boxes": 1,
+        "pt_boxes": 1,
+        "pt_matched_iou_0_9": 1,
+        "onnx_boxes": 1,
+        "onnx_matched_iou_0_9": 1
+      },
+      {
+        "image": "manuka_phone__20260415_191120_img_0120.jpg",
+        "dgcore_boxes": 1,
+        "pt_boxes": 1,
+        "pt_matched_iou_0_9": 1,
+        "onnx_boxes": 1,
+        "onnx_matched_iou_0_9": 1
+      },
+      {
+        "image": "smoking_web__train-00004-of-00006_3_134__b00064.jpg",
+        "dgcore_boxes": 1,
+        "pt_boxes": 1,
+        "pt_matched_iou_0_9": 1,
+        "onnx_boxes": 1,
+        "onnx_matched_iou_0_9": 1
+      },
+      {
+        "image": "vibrant__ipylot_train_img_21447_jpg.rf.5c8ddfa631c189eb2c1ba754266a35fc.jpg",
+        "dgcore_boxes": 1,
+        "pt_boxes": 1,
+        "pt_matched_iou_0_9": 0,
+        "onnx_boxes": 1,
+        "onnx_matched_iou_0_9": 1
+      },
+      {
+        "image": "anyway__Top-3_44_1.jpg",
+        "dgcore_boxes": 1,
+        "pt_boxes": 1,
+        "pt_matched_iou_0_9": 1,
+        "onnx_boxes": 1,
+        "onnx_matched_iou_0_9": 1
+      },
+      {
+        "image": "kien__smoking-711-_jpg.rf.7271e33a674fa057485147814ffeb6a7.jpg",
+        "dgcore_boxes": 1,
+        "pt_boxes": 1,
+        "pt_matched_iou_0_9": 1,
+        "onnx_boxes": 1,
+        "onnx_matched_iou_0_9": 1
+      },
+      {
+        "image": "manuka_phone__20260415_191120_img_0151.jpg",
+        "dgcore_boxes": 1,
+        "pt_boxes": 1,
+        "pt_matched_iou_0_9": 1,
+        "onnx_boxes": 1,
+        "onnx_matched_iou_0_9": 1
+      },
+      {
+        "image": "smoking_web__smoking_bb0459.jpg",
+        "dgcore_boxes": 1,
+        "pt_boxes": 1,
+        "pt_matched_iou_0_9": 1,
+        "onnx_boxes": 1,
+        "onnx_matched_iou_0_9": 1
+      },
+      {
+        "image": "vibrant__ipylot_train_img_6835_jpg.rf.efef3f9f857493534500c391a6840dfc.jpg",
+        "dgcore_boxes": 1,
+        "pt_boxes": 1,
+        "pt_matched_iou_0_9": 1,
+        "onnx_boxes": 1,
+        "onnx_matched_iou_0_9": 1
+      },
+      {
+        "image": "anyway__Side-1_36_0.jpg",
+        "dgcore_boxes": 1,
+        "pt_boxes": 1,
+        "pt_matched_iou_0_9": 1,
+        "onnx_boxes": 1,
+        "onnx_matched_iou_0_9": 1
+      },
+      {
+        "image": "kien__WIN_20220722_11_25_05_Pro_jpg.rf.f8a3032beae1c13878215273d067c3e6.jpg",
+        "dgcore_boxes": 1,
+        "pt_boxes": 1,
+        "pt_matched_iou_0_9": 1,
+        "onnx_boxes": 1,
+        "onnx_matched_iou_0_9": 1
+      },
+      {
+        "image": "manuka_phone__20260415_191120_img_0137.jpg",
+        "dgcore_boxes": 1,
+        "pt_boxes": 1,
+        "pt_matched_iou_0_9": 1,
+        "onnx_boxes": 1,
+        "onnx_matched_iou_0_9": 1
+      },
+      {
+        "image": "smoking_web__train-00001-of-00006_3_179__c00289.jpg",
+        "dgcore_boxes": 2,
+        "pt_boxes": 2,
+        "pt_matched_iou_0_9": 1,
+        "onnx_boxes": 2,
+        "onnx_matched_iou_0_9": 2
+      },
+      {
+        "image": "vibrant__drbehav_valid_images28_jpg.rf.85a25af1f894ef85a6a7853ba0a73894.jpg",
+        "dgcore_boxes": 1,
+        "pt_boxes": 1,
+        "pt_matched_iou_0_9": 1,
+        "onnx_boxes": 1,
+        "onnx_matched_iou_0_9": 1
+      },
+      {
+        "image": "anyway__Side-1_2_0.jpg",
+        "dgcore_boxes": 1,
+        "pt_boxes": 1,
+        "pt_matched_iou_0_9": 1,
+        "onnx_boxes": 1,
+        "onnx_matched_iou_0_9": 1
+      },
+      {
+        "image": "kien__danger24_jpg.rf.ed325897845bdae3b9ac6f285a5d3bd3.jpg",
+        "dgcore_boxes": 2,
+        "pt_boxes": 2,
+        "pt_matched_iou_0_9": 2,
+        "onnx_boxes": 2,
+        "onnx_matched_iou_0_9": 2
+      },
+      {
+        "image": "manuka_phone__20260415_190910_img_0055.jpg",
+        "dgcore_boxes": 1,
+        "pt_boxes": 1,
+        "pt_matched_iou_0_9": 1,
+        "onnx_boxes": 1,
+        "onnx_matched_iou_0_9": 1
+      },
+      {
+        "image": "smoking_web__0000_9_95__smoking_0546.jpg",
+        "dgcore_boxes": 1,
+        "pt_boxes": 1,
+        "pt_matched_iou_0_9": 1,
+        "onnx_boxes": 1,
+        "onnx_matched_iou_0_9": 1
+      },
+      {
+        "image": "vibrant__drbehav_train_images170_jpg.rf.ca29f4246490ee4bdcd97a6f09b5fc73.jpg",
+        "dgcore_boxes": 1,
+        "pt_boxes": 1,
+        "pt_matched_iou_0_9": 1,
+        "onnx_boxes": 1,
+        "onnx_matched_iou_0_9": 1
+      },
+      {
+        "image": "anyway__Side-1_8_1.jpg",
+        "dgcore_boxes": 1,
+        "pt_boxes": 1,
+        "pt_matched_iou_0_9": 1,
+        "onnx_boxes": 1,
+        "onnx_matched_iou_0_9": 1
+      },
+      {
+        "image": "kien__smoking-117-_jpg.rf.b5bce1075a1fbb01d2af138fb46bb918.jpg",
+        "dgcore_boxes": 1,
+        "pt_boxes": 1,
+        "pt_matched_iou_0_9": 1,
+        "onnx_boxes": 1,
+        "onnx_matched_iou_0_9": 1
+      },
+      {
+        "image": "manuka_phone__20260415_191120_img_0179.jpg",
+        "dgcore_boxes": 0,
+        "pt_boxes": 0,
+        "pt_matched_iou_0_9": 0,
+        "onnx_boxes": 0,
+        "onnx_matched_iou_0_9": 0
+      },
+      {
+        "image": "smoking_web__smoking_a00035-0.jpg",
+        "dgcore_boxes": 1,
+        "pt_boxes": 2,
+        "pt_matched_iou_0_9": 1,
+        "onnx_boxes": 1,
+        "onnx_matched_iou_0_9": 1
+      },
+      {
+        "image": "vibrant__drbehav_train_WIN_20220418_10_24_06_Pro_jpg.rf.a96c3f499e2fdc9511cecbba9c3ea29d.jpg",
+        "dgcore_boxes": 1,
+        "pt_boxes": 1,
+        "pt_matched_iou_0_9": 1,
+        "onnx_boxes": 1,
+        "onnx_matched_iou_0_9": 1
+      },
+      {
+        "image": "anyway__Top-1_44_0.jpg",
+        "dgcore_boxes": 2,
+        "pt_boxes": 2,
+        "pt_matched_iou_0_9": 2,
+        "onnx_boxes": 2,
+        "onnx_matched_iou_0_9": 2
+      },
+      {
+        "image": "kien__smoking-542-_jpg.rf.f4f5e9c8322e2390bff8b1723e6e1d4b.jpg",
+        "dgcore_boxes": 1,
+        "pt_boxes": 1,
+        "pt_matched_iou_0_9": 1,
+        "onnx_boxes": 1,
+        "onnx_matched_iou_0_9": 1
+      },
+      {
+        "image": "manuka_phone__20260415_190910_img_0029.jpg",
+        "dgcore_boxes": 1,
+        "pt_boxes": 1,
+        "pt_matched_iou_0_9": 1,
+        "onnx_boxes": 1,
+        "onnx_matched_iou_0_9": 1
+      },
+      {
+        "image": "smoking_web__train-00004-of-00006_3_38__bb0485.jpg",
+        "dgcore_boxes": 3,
+        "pt_boxes": 3,
+        "pt_matched_iou_0_9": 2,
+        "onnx_boxes": 3,
+        "onnx_matched_iou_0_9": 3
+      },
+      {
+        "image": "vibrant__sirasafe_train_img_3358_jpg.rf.63393bb1bc132c4ab684a3d9e28b8713.jpg",
+        "dgcore_boxes": 1,
+        "pt_boxes": 1,
+        "pt_matched_iou_0_9": 1,
+        "onnx_boxes": 1,
+        "onnx_matched_iou_0_9": 1
+      }
+    ]
+  },
+  "verification_rule": "Cùng ảnh test, cùng ngưỡng conf/iou; box Ultralytics (model.predict của .pt và của chính file ONNX) được ghép với box dgcore cùng lớp theo IoU lớn nhất, mỗi box dgcore dùng một lần; đạt khi IoU ≥ 0,9",
+  "fp32": {
+    "size_mb": 10.09,
+    "timing": [
+      {
+        "threads": 1,
+        "model_ms_median": 63.48,
+        "pipeline_ms_median": 71.59,
+        "runs": 60
+      },
+      {
+        "threads": 4,
+        "model_ms_median": 26.23,
+        "pipeline_ms_median": 34.76,
+        "runs": 60
+      }
+    ],
+    "test_metrics_onnx_cpu": {
+      "map50": 0.8779,
+      "map50_95": 0.5576,
+      "precision": 0.8661,
+      "recall": 0.811,
+      "per_class": {
+        "phone": {
+          "precision": 0.8782,
+          "recall": 0.8652,
+          "map50": 0.913,
+          "map50_95": 0.6108
+        },
+        "cigarette": {
+          "precision": 0.8178,
+          "recall": 0.7329,
+          "map50": 0.8043,
+          "map50_95": 0.4333
+        },
+        "drink": {
+          "precision": 0.9024,
+          "recall": 0.8348,
+          "map50": 0.9164,
+          "map50_95": 0.6286
+        }
+      },
+      "instances_per_class": {}
+    }
+  },
+  "int8_attempts": [
+    {
+      "method": "minmax",
+      "per_channel": true,
+      "size_mb": 3.0,
+      "test_metrics_onnx_cpu": {
+        "map50": 0.8757,
+        "map50_95": 0.5581,
+        "precision": 0.861,
+        "recall": 0.8109,
+        "per_class": {
+          "phone": {
+            "precision": 0.8691,
+            "recall": 0.8712,
+            "map50": 0.9096,
+            "map50_95": 0.6071
+          },
+          "cigarette": {
+            "precision": 0.808,
+            "recall": 0.7391,
+            "map50": 0.8047,
+            "map50_95": 0.4365
+          },
+          "drink": {
+            "precision": 0.9059,
+            "recall": 0.8223,
+            "map50": 0.9128,
+            "map50_95": 0.6307
+          }
+        },
+        "instances_per_class": {}
+      },
+      "timing": [
+        {
+          "threads": 1,
+          "model_ms_median": 43.75,
+          "pipeline_ms_median": 53.46,
+          "runs": 60
+        },
+        {
+          "threads": 4,
+          "model_ms_median": 23.14,
+          "pipeline_ms_median": 33.08,
+          "runs": 60
+        }
+      ],
+      "map50_95_drop_points": -0.05
+    }
+  ],
+  "int8_rule": "Chọn INT8 nếu mAP50-95 test (ONNX CPU) giảm ≤ 2 điểm % và nhanh hơn FP32 khi chạy 1 luồng; nếu không đạt thì onnx_int8 = null",
+  "int8_chosen": "minmax"
+}

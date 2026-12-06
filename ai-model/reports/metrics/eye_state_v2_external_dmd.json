@@ -1,0 +1,200 @@
+{
+  "name": "eye_state",
+  "model_version": "2.0.0",
+  "dataset": "DMD Drowsiness (Vicomtech) camera rgb_face, 16 phiên, 13 tài xế thật; mô hình KHÔNG huấn luyện trên DMD nên mọi tài xế đều là người chưa thấy",
+  "labels": "eyes_state/close → closed, eyes_state/open → open (bỏ opening/closing/undefined); 2 mắt cắt bằng dgcore crop_regions('eye') trên khung gốc, xác suất trung bình 2 mắt",
+  "fp32": {
+    "all_subjects": {
+      "accuracy": 0.965521,
+      "precision_macro": 0.945047,
+      "recall_macro": 0.970746,
+      "f1_macro": 0.956792,
+      "specificity_macro": 0.970746,
+      "per_class": {
+        "closed": {
+          "precision": 0.896823,
+          "recall": 0.981761,
+          "f1": 0.937372,
+          "specificity": 0.959732,
+          "support": 8827
+        },
+        "open": {
+          "precision": 0.99327,
+          "recall": 0.959732,
+          "f1": 0.976213,
+          "specificity": 0.981761,
+          "support": 24759
+        }
+      },
+      "confusion_matrix": [
+        [
+          8666,
+          161
+        ],
+        [
+          997,
+          23762
+        ]
+      ],
+      "confusion_matrix_labels": {
+        "rows": "thực tế",
+        "columns": "dự đoán",
+        "order": [
+          "closed",
+          "open"
+        ]
+      },
+      "samples": 33586,
+      "roc_auc": 0.995127
+    },
+    "by_session": {
+      "gA_1_s5_2019-03-14T14;26;17+01;00": {
+        "accuracy": 0.958722,
+        "f1_macro": 0.951946,
+        "closed_recall": 0.995455,
+        "closed_precision": 0.879518,
+        "open_recall": 0.943503,
+        "samples": 2253
+      },
+      "gA_5_s5_2019-03-13T09;06;49+01;00": {
+        "accuracy": 0.998297,
+        "f1_macro": 0.99802,
+        "closed_recall": 1.0,
+        "closed_precision": 0.994575,
+        "open_recall": 0.997525,
+        "samples": 1762
+      },
+      "gB_10_s5_2019-03-12T10;35;20+01;00": {
+        "accuracy": 0.993556,
+        "f1_macro": 0.993294,
+        "closed_recall": 1.0,
+        "closed_precision": 0.984067,
+        "open_recall": 0.989295,
+        "samples": 2638
+      },
+      "gB_10_s5_2019-03-13T14;17;28+01;00": {
+        "accuracy": 0.979711,
+        "f1_macro": 0.975212,
+        "closed_recall": 1.0,
+        "closed_precision": 0.931715,
+        "open_recall": 0.971945,
+        "samples": 2218
+      },
+      "gB_6_s5_2019-03-13T13;37;11+01;00": {
+        "accuracy": 0.995333,
+        "f1_macro": 0.987075,
+        "closed_recall": 0.954545,
+        "closed_precision": 1.0,
+        "open_recall": 1.0,
+        "samples": 1714
+      },
+      "gB_7_s5_2019-03-13T13;55;52+01;00": {
+        "accuracy": 0.852493,
+        "f1_macro": 0.84336,
+        "closed_recall": 0.944805,
+        "closed_precision": 0.702051,
+        "open_recall": 0.808379,
+        "samples": 1905
+      },
+      "gB_9_s5_2019-03-07T16;31;48+01;00": {
+        "accuracy": 0.993574,
+        "f1_macro": 0.992647,
+        "closed_recall": 1.0,
+        "closed_precision": 0.980273,
+        "open_recall": 0.990559,
+        "samples": 2023
+      },
+      "gC_13_s5_2019-03-12T10;03;00+01;00": {
+        "accuracy": 0.966418,
+        "f1_macro": 0.91047,
+        "closed_recall": 1.0,
+        "closed_precision": 0.723684,
+        "open_recall": 0.963179,
+        "samples": 1876
+      },
+      "gC_14_s5_2019-03-12T09;18;58+01;00": {
+        "accuracy": 0.991612,
+        "f1_macro": 0.98803,
+        "closed_recall": 1.0,
+        "closed_precision": 0.963636,
+        "open_recall": 0.989215,
+        "samples": 2146
+      },
+      "gE_29_s5_2019-03-15T13;51;09+01;00": {
+        "accuracy": 0.9588,
+        "f1_macro": 0.95751,
+        "closed_recall": 0.919203,
+        "closed_precision": 0.983165,
+        "open_recall": 0.988281,
+        "samples": 2233
+      },
+      "gF_23_s5_2019-03-11T10;19;19+01;00": {
+        "accuracy": 0.996553,
+        "f1_macro": 0.993432,
+        "closed_recall": 1.0,
+        "closed_precision": 0.978049,
+        "open_recall": 0.995928,
+        "samples": 2611
+      },
+      "gF_23_s5_2019-03-14T13;49;53+01;00": {
+        "accuracy": 0.991657,
+        "f1_macro": 0.987614,
+        "closed_recall": 0.985102,
+        "closed_precision": 0.976015,
+        "open_recall": 0.993434,
+        "samples": 2517
+      },
+      "gZ_33_s5_2019-04-04T09;29;07+02;00": {
+        "accuracy": 0.918333,
+        "f1_macro": 0.897643,
+        "closed_recall": 1.0,
+        "closed_precision": 0.741588,
+        "open_recall": 0.893333,
+        "samples": 2351
+      },
+      "gZ_33_s5_2019-04-04T15;02;29+02;00": {
+        "accuracy": 0.912698,
+        "f1_macro": 0.900782,
+        "closed_recall": 1.0,
+        "closed_precision": 0.764286,
+        "open_recall": 0.878229,
+        "samples": 2268
+      },
+      "gZ_36_s5_2019-04-09T10;49;32+02;00": {
+        "accuracy": 0.96372,
+        "f1_macro": 0.953342,
+        "closed_recall": 1.0,
+        "closed_precision": 0.871495,
+        "open_recall": 0.951881,
+        "samples": 1516
+      },
+      "gZ_37_s5_2019-04-29T12;06;35+02;00": {
+        "accuracy": 0.967846,
+        "f1_macro": 0.958595,
+        "closed_recall": 0.925481,
+        "closed_precision": 0.95297,
+        "open_recall": 0.983319,
+        "samples": 1555
+      }
+    }
+  },
+  "int8": {
+    "all_subjects": {
+      "accuracy": 0.964985,
+      "f1_macro": 0.956144,
+      "closed_recall": 0.981647,
+      "closed_precision": 0.895237,
+      "open_recall": 0.959045,
+      "samples": 33586
+    }
+  },
+  "ear_baseline": {
+    "threshold": 0.21,
+    "accuracy": 0.918002,
+    "f1_macro": 0.902719,
+    "closed_recall": 0.99241,
+    "closed_precision": 0.765266,
+    "open_recall": 0.891474,
+    "samples": 33586
+  }
+}

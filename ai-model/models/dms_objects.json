@@ -1,0 +1,125 @@
+{
+  "name": "dms_objects",
+  "task": "detection",
+  "version": "2.0.0",
+  "architecture": "yolo11n",
+  "onnx_fp32": "dms_objects_fp32.onnx",
+  "onnx_int8": "dms_objects_int8.onnx",
+  "input_name": "images",
+  "output_name": "output0",
+  "input_crop": "full_frame",
+  "input_size": [
+    640,
+    640
+  ],
+  "letterbox": true,
+  "color": "rgb",
+  "mean": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "std": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "output_format": "yolov8",
+  "classes": [
+    "phone",
+    "cigarette",
+    "drink"
+  ],
+  "conf_threshold": 0.25,
+  "iou_threshold": 0.45,
+  "class_to_signal": {
+    "phone": "phone_usage",
+    "cigarette": "smoking",
+    "drink": "drinking"
+  },
+  "signal_region": {
+    "phone": "any",
+    "cigarette": "any",
+    "drink": "any"
+  },
+  "signal_region_without_face": {},
+  "max_box_face_ratio": {
+    "phone": 2.0,
+    "cigarette": 2.0,
+    "drink": 2.5
+  },
+  "near_face_signals": true,
+  "run_every_n_frames": 4,
+  "dataset": "Gộp 7 nguồn mở (DMS_dataset, AnywayLabs, Manuka, vibrantturtle, ảnh web hút thuốc QoDe/ccclllwww, video tổng hợp bigamma); train/val/test = 10123 / 2569 / 1998 ảnh, chia theo nhóm video/phiên/gần trùng; nhãn người cho cigarette/drink (DMS_dataset) và phone (Manuka), còn lại nhãn giả OWLv2 đã lọc; bản 2.0.0 thêm DMD Distraction (Vicomtech, camera mặt rgb_face, tài xế thật, CC BY-NC-ND 4.0): train +4376 ảnh / val +1127 ảnh (chia theo tài xế 9/2, giữ riêng 3 tài xế gB_6, gB_7, gE_28 làm holdout 2152 khung), box OWLv2 ≥ 0,4 đúng lớp của hành động người gán; tập test cũ giữ nguyên",
+  "metrics": {
+    "map50": 0.876,
+    "map50_95": 0.5698,
+    "precision": 0.8573,
+    "recall": 0.8118,
+    "map50_95_int8": 0.5581,
+    "map50_int8": 0.8757,
+    "scope": "test_all: 1998 ảnh test gộp mọi nguồn, trong đó 591 ảnh (29,6%) có nhãn giả OWLv2 (vibrantturtle, ảnh web hút thuốc, AnywayLabs, box phone trong vùng của DMS_dataset); map50/map50_95/precision/recall là PyTorch GPU lúc báo cáo, *_int8 là ONNX CPU",
+    "dmd_holdout": {
+      "rule": "Khung camera mặt của 3 tài xế không có trong train/val, nhãn hành động người gán; hit_rate = tỉ lệ khung hành động có box đúng lớp ≥ ngưỡng tín hiệu (phone 0,4, drink 0,4), false_object_rate = tỉ lệ khung có box lớp khác (khung âm: bất kỳ box nào)",
+      "v2_fp32": null,
+      "v1_fp32": null,
+      "v1_int8": null
+    },
+    "v1": {
+      "map50": 0.8773,
+      "map50_95": 0.5682,
+      "precision": 0.8553,
+      "recall": 0.8204,
+      "map50_int8": 0.8732,
+      "map50_95_int8": 0.5595
+    },
+    "test_human": {
+      "images": 1407,
+      "map50": 0.8919,
+      "map50_95": 0.5633,
+      "precision": 0.8633,
+      "recall": 0.8513,
+      "map50_per_class": {
+        "phone": 0.924,
+        "cigarette": 0.8465,
+        "drink": 0.9051
+      }
+    },
+    "test_human_onnx_fp32_cpu": {
+      "map50": 0.8965,
+      "map50_95": 0.5587,
+      "precision": 0.8808,
+      "recall": 0.8317,
+      "map50_per_class": {
+        "phone": 0.9318,
+        "cigarette": 0.8404,
+        "drink": 0.9172
+      }
+    },
+    "test_human_v1": {
+      "images": 1407,
+      "map50": 0.9031,
+      "map50_95": 0.5743,
+      "precision": 0.8662,
+      "recall": 0.8514,
+      "map50_per_class": {
+        "phone": 0.9724,
+        "cigarette": 0.8567,
+        "drink": 0.8802
+      }
+    },
+    "test_human_v1_onnx_fp32_cpu": {
+      "map50": 0.9058,
+      "map50_95": 0.5662,
+      "precision": 0.8812,
+      "recall": 0.8334,
+      "map50_per_class": {
+        "phone": 0.9774,
+        "cigarette": 0.8504,
+        "drink": 0.8896
+      }
+    }
+  },
+  "trained_at": "2026-10-25T19:11:19",
+  "previous_version": "1.0.0 lưu ở models/_archive/dms_objects_v1*"
+}
